@@ -14,6 +14,7 @@
 - `Lecture 19 on 221 F26.pdf` (5쪽) — 11/17 추가. p.1 Last Time(Def 2.38·Thm 2.41·Prop 2.39·Thm 2.45 복습, 카드 없음)·Today, p.1 아래–p.4 = Unit 2.3 pp.7–10("Isoms and Invertibility"부터), p.4 끝–p.5 = Unit 2.4. 내용 차이 없음 → 판독 대조용.
 - `Lecture 15/16/17/20/21 on 221 F26.pdf` (8 · 9 · 8 · 7 · 7쪽) — 11/21 Desktop에 추가. **L15** = Thm 2.12 증명의 WTS(pp.1–2)·Cor 2.13–Cor 2.20·≅ 동치관계(§2.1 합성·동형사상). **L16** pp.1–6 위 = Ex 2.21–Thm 2.27·Rmk(§2.1 끝), p.6 "§2.2" 제목부터 p.9 = Unit 2.2 노트 pp.1–4와 동일(대조 결과 차이 없음). **L17** = Prop 2.31 (c)(d) 증명·Lem 2.32–Prop 2.37·Warning(§2.2 끝). **L20** pp.1–6 = Prop 2.54–Rmk 2.60(§2.4 끝), p.6 아래부터 Unit 3 시작. **L21** = Unit 3 §3.1(p.1 Last Time·Today + Unit 3.1 노트 p.1 "For Ex"–p.8과 같은 내용; Def 3.6 (2)만 "(0≠)c"로 괄호 — 2026-11-24 ch09 반영). **Lecture 14·18 파일은 없음** — L14는 L13→L15 사이(L15 Last Time이 L13의 R-N까지 복습하므로 빠진 번호 없음), L18은 Unit 2.3 노트 pp.1–7과 같은 내용으로 추정(번호 2.38–2.47이 연속).
 - `Unit 3.1 of Linear Algebra I (non-math major) Notes at KU.pdf` (8쪽, 11/19) — §3.1 연립일차방정식과 가우스 소거(Def 3.1–3.9). L20 p.6 아래–p.7·L21과 같은 내용 → ch09의 판독 대조용(전사 원본은 Lecture).
+- `Unit 3.2 of Linear Algebra I (non-math major) Notes at KU.pdf` (4쪽, PDF 작성 12/3 14:35 = 12/3 수업 전 게시, Downloads에만 있던 것을 복사) — §3.2 기본행렬·계수(Def 3.23–Prop 3.30). 해당 Lecture PDF 없음 → **ch10의 전사 원본.** 번호가 3.23부터라 **3.10–3.22번 항목(§3.1 뒷부분, Lecture 22 이후 — 가우스 소거 절차·[A|b] 풀이 'Steps 1–8'로 추정)이 빈 구간**. Unit 3.1 노트(8쪽)에도 없음.
 - `Unit 1.x / 2.1 of Linear Algebra I (non-math major) Notes at KU*.pdf` — 강의자가 정리한 단원 노트(1.1 8쪽, 1.2 6쪽, 1.3 2쪽, 2.1 4쪽(p4 빈 쪽); 강의노트와 같은 손글씨).
   강의 슬라이드와 내용·번호 동일 → **전사 원본은 Lecture PDF**, Unit 노트는 판독 보조. Unit 1.3은 Def 1.30까지만 있음. Unit 2.1은 L12 pp.4–7과 같고 Ex 2.3(1)의 "Pf:" 뒤가 비어 있음(L12는 "Pf: Next Class!").
 
@@ -21,7 +22,8 @@
 **규칙 요약:** 각 강의 첫머리 "Last Time" 복습은 카드로 만들지 않음(새 내용이 있을 때만 RECALL 카드). 손그림은 `p.fig-note` 한 줄 설명. 증명 중간 끝 표시 ▨ = `span.part-end`. 노트에 증명이 없는 진술("Pf: Exercise", "See FIS", "Unit notes", "Math-Major Only", "Pf Idea")은 자체 증명(마커 → 증명 토글; 노트 증명이 이미 있으면 "보충 증명" 토글). en = verbatim(오타 포함), ko = 바른 뜻.
 **퀴즈 복습·기출:** `la1/quiz1.html` — Lecture 1–9 개념 복습·연습 13세트와 Fall 2025 Quiz 1·2 기출 4문항(소문항별 5블록). 영어 답안·한국어 해설, 원본 PDF 링크. MathJax 4.1.3.
 **중간고사 기출:** `la1/midterm.html` — Fall 2025·2024 중간고사 9문항(소문항별 11블록), quiz1과 같은 qs-block 형식. 영어 모범답안·한국어 해설·원본 해설 정정. 아래 "중간고사 기출 반영" 절 참조.
-**진행 상태 (2026-11-24):** Unit 3 시작 — 새 ch09 "3.1 연립일차방정식과 가우스 소거법"(L20 p.6 아래–p.7 + L21 전체; note09-1 Unit 3 도입, note09-2 목표, c9-1 예시(좌표벡터 = 연립방정식) … c9-12 Def 3.9 rref, note09-99) → 환경 12 · note 6 · 토글 각 5. ERRATA 38–41. 다음 강의(가우스 소거 알고리즘 등)는 ch09 끝(note09-99 앞).
+**진행 상태 (2026-12-03):** Unit 3.2 노트 반영 — 새 ch10 "3.2 기본행렬, 계수, 역행렬"(편집 안내 note10-1, Q, note10-2 Idea, Def 3.23 … Prop 3.30, note10-99) → 환경 12 · note 3 · 한·영 토글 각 8. ERRATA 42–44. note09-99에 3.10–3.22 미수록 안내 추가. **빈 구간:** 3.10–3.22 → 자료가 오면 ch09 끝(note09-99 앞), note10-1의 추정 문단(G-E 절차, Steps 7 & 8, 행렬의 ker/rk 표기)은 실제 카드 링크로 교체. §3.2의 A⁻¹ 부분(동기 질문의 답)은 ch10 끝(note10-99 앞)에.
+**이전 상태 (2026-11-24):** Unit 3 시작 — 새 ch09 "3.1 연립일차방정식과 가우스 소거법"(L20 p.6 아래–p.7 + L21 전체; note09-1 Unit 3 도입, note09-2 목표, c9-1 예시(좌표벡터 = 연립방정식) … c9-12 Def 3.9 rref, note09-99) → 환경 12 · note 6 · 토글 각 5. ERRATA 38–41. 다음 강의(가우스 소거 알고리즘 등)는 ch09 끝(note09-99 앞).
 **이전 상태 (2026-11-21):** Lecture 15·16·17·20 반영 — ch05에 Thm 2.12 증명 원문 완결(L15 pp.1–2; 보충 증명은 (i) 첫 단계·(ii) 무한차원만 남김)과 c5-20 Cor 2.13 – c5-41 Rmk(L15 전체, L16 pp.1–6 위: 합성·동형사상·좌표사상 φ_β·Thm 2.27) → 환경 41 · note 8 · 토글 각 34. ch06에 c6-4 Prop 2.31 (c)(d) 원문 증명(L17)과 c6-5 Lem 2.32 – c6-12 Warning(L17) → 환경 12 · note 4 · 토글 각 9. ch08에 c8-3 Prop 2.54 – c8-9 Rmk 2.60(L20 pp.1–6) → 환경 9 · note 4 · 토글 각 9. note06-1·note07-1의 추정 문단을 실제 카드 링크로 교체, ch07 보충 증명의 "§2.2 뒷부분 미수록" 문구를 Def 2.36·Prop 2.37 링크로 교체. **빈 구간 해소**(2.13–2.27, 2.32–2.37, §2.4 끝). 3개 단원을 병렬 에이전트가 전사·번역, Opus 적대적 검증 1회. Unit 3(§3.1, L20 p.6 아래·L21·Unit 3.1 노트)은 아직 미반영.
 **이전 상태 (2026-11-17):** Unit 2.3·2.4 노트와 Lecture 19 반영 — 새 ch07 "2.3 일반 선형사상의 행렬표현"(편집 안내 note07-1, Def 2.38–Ex 2.52; 환경 20 · note 5 · 한·영 토글 각 14), 새 ch08 "2.4 기저변환과 닮음"(동기 note08-1, Q, Def 2.53; 환경 2 · note 2). **빈 구간이 하나 늘었다:** Unit 2.3이 §2.2 뒷부분의 2.32–2.37번 항목(행렬곱, 단위행렬, $L_{AB}=L_A L_B$, 정리 2.33 $\mathcal{L}(\mathbb{R}^n,\mathbb{R}^m)\cong M_{m\times n}(\mathbb{R})$)과 §2.1 뒷부분의 명제 2.15·주의 2.16·좌표사상 $\phi_\beta$를 인용 → note07-1이 쓰임에서 읽히는 내용을 안내, note06-99에도 2.32–2.37 미수록을 적음. 자료가 오면: 2.13–2.27은 ch05 끝(note05-99 앞), 2.32–2.37은 ch06 끝(note06-99 앞)에 이어 붙이고 note06-1·note07-1의 추정 문단을 카드 링크로 바꾼다. ch08은 Def 2.53에서 멈춤(진행 중) — 다음 강의는 ch08 끝(note08-99 앞)에.
 **이전 상태 (2026-11-03):** Unit 2.2 노트 반영 — 새 ch06 "2.2 행렬과 ℝⁿ 사이의 선형사상"(편집 안내 note06-1, 동기 note06-2, Def 2.28 · Ex 2.29 · Def 2.30 · Prop 2.31, note06-99; 환경 4 · note 3 · 토글 각 2). **빈 구간:** Unit 2.2 동기가 Thm 2.27을 인용 → Thm 2.12 증명의 WTS 원문부터 2.27번 항목까지(Lecture 14 이후, 중간고사 뒤 강의)의 Lecture PDF·Unit 2.1 개정 노트가 아직 없음. note06-1이 노트의 쓰임에서 읽히는 Thm 2.27의 내용(기저의 상이 선형사상을 유일하게 결정·존재 — FIS Thm 2.6과 따름정리)을 근거와 함께 안내하고, ch05 note05-99에도 빈 구간을 적었다. 자료가 오면 ch05 끝(note05-99 앞)에 2.13–2.27번 항목을 이어 붙이고, note06-1의 추정 문단은 c5 카드 링크로 바꾼다.
@@ -42,6 +44,7 @@
 | ch07 | 2.3 일반 선형사상의 행렬표현 | Unit 2.3 노트 pp.1–10 (pp.7–10 = Lecture 19 pp.1–4) |
 | ch08 | 2.4 기저변환과 닮음 | Unit 2.4 노트 p.1 (= Lecture 19 p.5) · Lecture 20 pp.1–6 |
 | ch09 | 3.1 연립일차방정식과 가우스 소거법 | Lecture 20 p.6 아래–p.7 · Lecture 21 (= Unit 3.1 노트 pp.1–8) |
+| ch10 | 3.2 기본행렬, 계수, 역행렬 | Unit 3.2 노트 pp.1–4 |
 | quiz1 | 퀴즈 복습과 기출 연습 | Lecture 1–9 · Fall 2025 Quiz 1·2 |
 | midterm | 중간고사 기출 | Fall 2025·2024 Midterm + 공식 해설 |
 
@@ -87,6 +90,9 @@
 39. L21 p3 (= Unit 3.1 p3) Def 3.4: "auguemented" → augmented (철자; en verbatim).
 40. L20 p7 "how algos … fits in this foundations", L21 p4 "These operations … changes" — 수 일치 문법 오류(en verbatim, ko는 바른 문장).
 41. (판본 차이, 오류 아님) Def 3.6 (2): L21 p5는 "(0≠)c ∈ ℝ"(괄호 — c = 0도 허용되나 무의미), Unit 3.1 노트 p5는 "0≠c ∈ ℝ". 강의본을 따르고 fig-note로 표시. c9-11 보충 증명 (2)는 c = 0이어도 성립함을 적음.
+42. Unit 3.2 p.3 Lem 3.28: "P ∈ M_{m×n}(ℝ) invertible" → P ∈ M_m(ℝ) (PA가 정의되고 가역이려면 m×m). en verbatim + fig-note, ko는 M_m(ℝ).
+43. Unit 3.2 p.4 Prop 3.30: "J ⊆ {1,..,m}" → {1,…,n} (J는 열 번호 집합). en verbatim + fig-note, ko는 {1,…,n}.
+44. Unit 3.2 p.3 Cor 3.29 증명 끝: "rk(A) = rk(rref(A)) b Lem 3.28" → by (철자; en verbatim).
 
 ## 챕터별 인벤토리 (빌드 시점 기록)
 
@@ -651,4 +657,32 @@ ERRATA 후보 없음. 표기만 주의: Def 2.28 "Visually"에서 v의 성분을
 - 연립방정식 단계의 식 번호 라벨((1), (3) = 4(2) 등)은 노트에서 식 왼쪽에 있으나 좁은 화면 줄바꿈 때문에 aligned의 오른쪽 칸으로 옮기고 en fig-note로 적음. 각 단계의 첨가행렬은 별도 display.
 - 행렬 그림의 "— R_i —" 행은 \text{—} 로, 물결 화살표 ⇝는 \rightsquigarrow(위 첨자로 연산 표시)로 옮김. 빨간 행 위치 라벨은 fig-note.
 - 약어 위 주황 글씨(assoc, aug, rref)는 규약대로 옮기지 않음.
+
+
+### Unit 3.2 노트 반영 (2026-12-03) — la1/ch10.html
+
+소스: `Unit 3.2 of Linear Algebra I (non-math major) Notes at KU.pdf` 4쪽(전사 원본; Lecture PDF 없음). 메인 루프가 직접 전사·번역(카드 12개), Opus 적대적 검증 1회. 렌더 점검 1280/916/390 merror 0·넘침 0(c10-8 4단계 식은 \, 를 빼서 390px에 맞춤). 쪽 경계 주석은 Unit 노트 기준.
+
+| id | 배지 | 노트 쪽 | 내용 | 증명 |
+|---|---|---|---|---|
+| note10-1 | NOTE | – | 편집 안내: 3.10–3.22 미수록, G-E·"Steps 7 & 8"·행렬의 ker/rk/nullity(= L_A의 것) | – |
+| c10-1 | Q | p.1 | Motivating Q: G-E로 가역 판정·A⁻¹ 계산? | – |
+| note10-2 | NOTE | p.1 | Idea: Each ERO is a lin map ⇓ | – |
+| c10-2 | DEF 3.23 | p.1 | 기본행렬: I_n ⇝(single ERO) E | – |
+| c10-3 | EXAM 3.24 | p.1 | n = 3: R₂↦3R₂, R₃↦R₃−5R₁, R₂↔R₃ | – |
+| c10-4 | NOTE | p.1 | E를 왼쪽에 곱하면 ERO가 일어남(예 2개) | – |
+| c10-5 | PROP 3.25 | p.2 | A ⇝(single ERO) B ⟺ B = EA, I_m ⇝(same ERO) E | 자체(Pf: FIS Thm 3.1 or Exercise) |
+| c10-6 | PROP 3.26 | p.2 | 기본행렬은 가역, 역행렬도 기본행렬(되돌리는 ERO) | 자체(Pf: FIS Thm 3.2 or Exercise; 주의 3.7·2.49 (2)) |
+| c10-7 | COR 3.27 | p.2 | G-E에 쓴 E₁,…,E_k → A' = E_k⋯E₁A = PA, P 가역 | 자체(노트 힌트: k에 대한 귀납, 3.25·3.26) |
+| c10-8 | FACT | p.2–3 | rref는 ERO 열에 무관 → rref(A) := A' | 자체(노트: FIS §3.4; 같은 핵 → 피벗 열 → 나머지 열) |
+| c10-9 | Q | p.3 | rk(A) 계산? rref(A)와의 관계? ⇓ | – |
+| c10-10 | LEM 3.28 | p.3 | P 가역 ⇒ ker(PA) = ker(A), rk(PA) = rk(A) | 원문 |
+| c10-11 | COR 3.29 | p.3 | ERO는 rk 보존, rk(A) = rk(rref(A)) | 원문(▨ 포함) |
+| c10-12 | PROP 3.30 | p.4 | rk(A) = 피벗 개수, nullity(A) = #J(자유변수 개수) | 원문 + 보충(w_j 직접 구성, J = ∅ 포함) |
+| note10-99 | NOTE | – | 진행 안내(A⁻¹ 부분 미도착, 3.10–3.22는 ch09로) | – |
+
+#### Transcription choices
+- Prop 3.30 증명 마지막 등호 위의 빨간 곁말 "≤1 pivots per col"은 넓은 overset 대신 (†) 표시 + 식 아래 한 줄로 옮김.
+- Cor 3.29 증명의 두 부분(▨ / □)은 원문대로 두 문단.
+- "Fact:"는 번호 없는 진술 → thm-card, 배지 FACT(새 배지).
 

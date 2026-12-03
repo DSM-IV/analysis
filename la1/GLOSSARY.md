@@ -96,6 +96,7 @@
 | ch07 | 2.3 일반 선형사상의 행렬표현 | §2.3 Matrix Representations of General Linear Maps |
 | ch08 | 2.4 기저변환과 닮음 | §2.4 Change of Basis and Similarity |
 | ch09 | 3.1 연립일차방정식과 가우스 소거법 | §3.1 Systems of Linear Equations and Gaussian Elimination |
+| ch10 | 3.2 기본행렬, 계수, 역행렬 | §3.2 Elementary Matrices, Rank, and A⁻¹ |
 | identity map $I_V = \mathbb{1}_V$ | 항등사상 |
 | zero map $T_0$ (written $0 \in \mathcal{L}(V,W)$) | 영사상 |
 | linear operator ($T \in \mathcal{L}(V)$) | 선형연산자 |
@@ -150,3 +151,14 @@
 | Gaussian elimination | 가우스 소거법 |
 | reduced row echelon form (rref) / pivot | 기약행사다리꼴 / 피벗 |
 | span-membership check / independence test | 생성 여부 확인 / 일차독립 판정 |
+| elementary matrix | 기본행렬 |
+| G-E (Gaussian elimination) | 가우스 소거법 |
+| $\operatorname{rref}(A)$ | $A$의 기약행사다리꼴 |
+| $\ker(A)$, $\operatorname{rk}(A)$, $\operatorname{nullity}(A)$ (of a matrix) | 행렬의 핵·계수·퇴화차수 ($L_A$의 것으로 읽는다) |
+| free variable(s) (free vars) | 자유변수 |
+| column with a pivot / without a pivot | 피벗이 있는 열 / 피벗이 없는 열 |
+| reverse ERO | 되돌리는 기본행연산 |
+| (by) induction on $k$ | $k$에 대한 귀납법(으로) |
+| by construction (by constr) | 만든 방식에 의해 |
+| tutorial | 튜토리얼 |
+| Fact | 사실 (배지 FACT) |
