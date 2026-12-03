@@ -661,7 +661,7 @@ ERRATA 후보 없음. 표기만 주의: Def 2.28 "Visually"에서 v의 성분을
 
 ### Unit 3.2 노트 반영 (2026-12-03) — la1/ch10.html
 
-소스: `Unit 3.2 of Linear Algebra I (non-math major) Notes at KU.pdf` 4쪽(전사 원본; Lecture PDF 없음). 메인 루프가 직접 전사·번역(카드 12개), Opus 적대적 검증 1회. 렌더 점검 1280/916/390 merror 0·넘침 0(c10-8 4단계 식은 \, 를 빼서 390px에 맞춤). 쪽 경계 주석은 Unit 노트 기준.
+소스: `Unit 3.2 of Linear Algebra I (non-math major) Notes at KU.pdf` 4쪽(전사 원본; Lecture PDF 없음). 메인 루프가 직접 전사·번역(카드 12개), Opus 적대적 검증 1회(수학 오류 0; MUST 1 — p.2 첫머리 빨간 ⇓ 누락, SHOULD 5 — FACT 1단계를 뒤 항목(보조정리 3.28) 대신 명제 3.8로, 정의 3.9 (b)(c) 인용, k = 0 설명, note10-1 추정 표현, 390px 2px 넘침; NIT 8 반영). 렌더 점검 1280/916/390 merror 0·넘침 0(c10-8 4단계 식은 \, 를 빼서 390px에 맞춤). 쪽 경계 주석은 Unit 노트 기준.
 
 | id | 배지 | 노트 쪽 | 내용 | 증명 |
 |---|---|---|---|---|
