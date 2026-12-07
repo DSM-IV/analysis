@@ -97,6 +97,7 @@
 | ch08 | 2.4 기저변환과 닮음 | §2.4 Change of Basis and Similarity |
 | ch09 | 3.1 연립일차방정식과 가우스 소거법 | §3.1 Systems of Linear Equations and Gaussian Elimination |
 | ch10 | 3.2 기본행렬, 계수, 역행렬 | §3.2 Elementary Matrices, Rank, and A⁻¹ |
+| ch11 | 4.1 행렬식: 정의와 계산 | §4.1 Determinants: Definition and Computation |
 | identity map $I_V = \mathbb{1}_V$ | 항등사상 |
 | zero map $T_0$ (written $0 \in \mathcal{L}(V,W)$) | 영사상 |
 | linear operator ($T \in \mathcal{L}(V)$) | 선형연산자 |
@@ -162,3 +163,13 @@
 | by construction (by constr) | 만든 방식에 의해 |
 | tutorial | 튜토리얼 |
 | Fact | 사실 (배지 FACT) |
+| determinant $\det(A)$, $|A|$ | 행렬식 |
+| parallelotope / parallelogram / parallelepiped | 평행다면체 / 평행사변형 / 평행육면체 |
+| signed length / signed area / signed volume | 부호 있는 길이 / 넓이 / 부피 |
+| transpose $A^t$, $v^t$ | 전치(행렬) $A^t$ (노트 표기 그대로 위첨자 t) |
+| $\tilde{A}_{ij}$ (delete row $i$ and column $j$) | $A$에서 $i$행과 $j$열을 지운 행렬 |
+| cofactor / cofactor expansion (along row $i$ / column $j$) | 여인수 / 여인수 전개 ($i$행 / $j$열을 따라) |
+| upper / lower triangular | 상삼각 / 하삼각 (행렬) |
+| shear | 층밀림 |
+| linear in each row | 각 행에 대하여 선형 |
+| Discovery / Warning / Strategy / Goal (labels) | 발견 / 경고 / 전략 / 목표 (배지 DISCOVERY / WARNING / STRATEGY / GOAL) |
