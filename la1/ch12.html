@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N702T3QW76"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-N702T3QW76');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4.2 행렬식의 성질과 응용 (§4.2 Properties and Applications of Determinants) | 선형대수학 1 학습 가이드</title>
+<meta name="description" content="선형대수학 1 (MATH221) 12단원 행렬식의 성질과 응용 — 가역 ⟺ det ≠ 0, 기본행렬의 행렬식과 det(AB) = det(A) det(B), 역행렬과 닮은 행렬의 행렬식, 선형연산자의 행렬식, 평행다면체의 부피 = |det|, 행렬식 요약, 수반행렬(adjugate)로 역행렬 구하기와 크래머 공식을 한국어·영어 대조로 정리했습니다.">
+<meta name="keywords" content="선형대수학1, Linear Algebra I, MATH221, 행렬식, determinant, 곱의 행렬식, multiplicativity, 기본행렬, elementary matrix, 닮은 행렬, similar matrices, 선형연산자의 행렬식, 평행다면체 부피, volume, 수반행렬, adjugate, classical adjoint, 크래머 공식, Cramer's rule, 프리드버그, Friedberg">
+<meta name="author" content="DDALKKAK">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://univmathsurvive.com/la1/ch12.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="4.2 행렬식의 성질과 응용 (§4.2 Properties and Applications of Determinants) — 선형대수학 1 한·영 대조">
+<meta property="og:description" content="가역성 판정, det(AB) = det(A) det(B), 선형연산자의 행렬식, 부피, 수반행렬과 크래머 공식까지 — 선형대수학 1 행렬식 응용 단원을 한국어·영어 대조로 정리한 교육용 학습 가이드.">
+<meta property="og:url" content="https://univmathsurvive.com/la1/ch12.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="선형대수학 1 학습 가이드">
+<meta name="google-adsense-account" content="ca-pub-1269032424784987">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1269032424784987" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "4.2 행렬식의 성질과 응용 (§4.2 Properties and Applications of Determinants) — 선형대수학 1 한·영 대조",
+  "author": { "@type": "Organization", "name": "DDALKKAK" },
+  "publisher": { "@type": "Organization", "name": "DDALKKAK" },
+  "description": "선형대수학 1 행렬식의 성질과 응용 — 가역성, 곱의 행렬식, 선형연산자의 행렬식, 부피, 수반행렬과 크래머 공식을 한국어·영어 대조로 정리한 교육용 학습 가이드.",
+  "inLanguage": ["ko", "en"],
+  "url": "https://univmathsurvive.com/la1/ch12.html",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "mainEntityOfPage": "https://univmathsurvive.com/la1/ch12.html"
+}
+</script>
+<script>
+MathJax = {
+  loader: { load: ['ui/lazy'] },
+  tex: {
+    inlineMath: [['$', '$']],
+    displayMath: [['$$', '$$']],
+    packages: {'[+]': ['ams']}
+  },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] },
+  output: { displayOverflow: 'linebreak', linebreaks: { inline: true } }
+};
+</script>
+<!-- la1은 MathJax 4: 좁은 화면에서 긴 인라인·디스플레이 수식 자동 줄바꿈 (ui/lazy: 화면에 들어온 수식만 조판 — v4 전체 조판은 v3보다 ~7배 느림) -->
+<script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">본문으로 건너뛰기</a>
+
+<nav class="site-nav" aria-label="사이트 탐색">
+  <div class="nav-inner">
+    <a class="logo" href="../index.html" aria-label="대학수학생존 홈"><span class="logo-mark" aria-hidden="true">√</span>대학수학생존</a>
+    <div class="nav-links">
+      <a href="../settheory/index.html">집합론</a>
+      <a href="../analysis2/index.html">해석학2</a>
+      <a href="index.html">선형대수학1</a>
+      <a href="../la2/index.html">선형대수학2</a>
+      <a href="../numtheory/index.html">응용정수론</a>
+      <a href="../stewart/index.html">Stewart</a>
+      <span class="nav-sep">·</span>
+      <a href="ch01.html">01</a>
+      <a href="ch02.html">02</a>
+      <a href="ch03.html">03</a>
+      <a href="ch04.html">04</a>
+      <a href="ch05.html">05</a>
+      <a href="ch06.html">06</a>
+      <a href="ch07.html">07</a>
+      <a href="ch08.html">08</a>
+      <a href="ch09.html">09</a>
+      <a href="ch10.html">10</a>
+      <a href="ch11.html">11</a>
+      <a href="ch12.html" class="active">12</a>
+      <a href="quiz1.html">퀴즈 복습·기출</a>
+      <a href="midterm.html">중간고사 기출</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <p class="subtitle">Linear Algebra I — Unit 12</p>
+  <h1>4.2 행렬식의 성질과 응용<span>§4.2 Properties and Applications of Determinants</span></h1>
+  <div class="lang-badge">
+    <span class="ko">한국어</span>
+    <span class="en">English</span>
+  </div>
+</header>
+
+<!-- LANG TOGGLE BAR -->
+<div class="lang-toggle-bar">
+  <label>
+    <input type="checkbox" id="toggle-ko" checked onchange="toggleLang()">
+    한국어 표시
+  </label>
+  <span class="sep">|</span>
+  <label>
+    <input type="checkbox" id="toggle-en" checked onchange="toggleLang()">
+    English 표시
+  </label>
+  <span class="sep">|</span>
+  <span style="color:var(--ink-faint); font-size:.7rem;">왼쪽: 한국어 &nbsp;·&nbsp; 오른쪽: English</span>
+</div>
+
+<main id="main-content" role="main">
+
+<!-- TOC -->
+<nav class="toc" aria-label="목차">
+  <h3>환경 목차 · Table of Contents</h3>
+  <ol>
+    <li><a href="#c12-1"><span class="toc-num">THM 4.22</span> 가역 ⟺ det ≠ 0 <em>Invertible iff det ≠ 0</em></a></li>
+    <li><a href="#c12-2"><span class="toc-num">EXAM 4.23</span> 행렬식으로 가역성 다시 판정하기 <em>Invertibility via det, Revisited</em></a></li>
+    <li><a href="#c12-3"><span class="toc-num">Q</span> 곱의 행렬식은? <em>What About Products?</em></a></li>
+    <li><a href="#c12-4"><span class="toc-num">LEM 4.24</span> 기본행렬의 행렬식 <em>Determinants of Elementary Matrices</em></a></li>
+    <li><a href="#c12-5"><span class="toc-num">THM 4.25</span> det(AB) = det(A) det(B) <em>The Determinant Is Multiplicative</em></a></li>
+    <li><a href="#c12-6"><span class="toc-num">EXAM 4.26</span> 곱의 행렬식 확인 <em>Checking det(AB) = det(A) det(B)</em></a></li>
+    <li><a href="#c12-7"><span class="toc-num">NOTE</span> det(AB) = det(BA) <em>det(AB) = det(BA)</em></a></li>
+    <li><a href="#c12-8"><span class="toc-num">COR 4.27</span> 역행렬의 행렬식 <em>The Determinant of the Inverse</em></a></li>
+    <li><a href="#c12-9"><span class="toc-num">RECALL</span> 닮은 행렬 <em>Similar Matrices</em></a></li>
+    <li><a href="#c12-10"><span class="toc-num">COR 4.28</span> 닮은 행렬은 행렬식이 같다 <em>Similar Matrices Have the Same Determinant</em></a></li>
+    <li><a href="#c12-11"><span class="toc-num">DEF 4.29</span> 선형연산자의 행렬식 <em>The Determinant of a Linear Operator</em></a></li>
+    <li><a href="#c12-12"><span class="toc-num">PROP 4.30</span> 동형사상 ⟺ det(T) ≠ 0 <em>Isomorphism iff det(T) ≠ 0</em></a></li>
+    <li><a href="#c12-13"><span class="toc-num">EXAM 4.31</span> 대칭이동의 행렬식 <em>The Determinant of a Reflection</em></a></li>
+    <li><a href="#c12-14"><span class="toc-num">DEF</span> 평행다면체 P(v₁, …, vₙ) <em>The Parallelotope P(v₁, …, vₙ)</em></a></li>
+    <li><a href="#c12-15"><span class="toc-num">PROP 4.32</span> 평행다면체의 부피는 행렬식의 절댓값이다 <em>Volume of a Parallelotope = |det|</em></a></li>
+    <li><a href="#c12-16"><span class="toc-num">EXAM 4.33</span> 평행육면체의 부피 계산 <em>Computing the Volume of a Parallelepiped</em></a></li>
+    <li><a href="#c12-17"><span class="toc-num">REM 4.34</span> L<sub>A</sub>는 부피를 |det(A)|배 한다 <em>L<sub>A</sub> Multiplies Volumes by |det(A)|</em></a></li>
+    <li><a href="#c12-18"><span class="toc-num">SUMMARY 4.35</span> 4단원 요약 <em>Summary of Unit 4</em></a></li>
+    <li><a href="#c12-19"><span class="toc-num">DEF 4.36</span> 수반행렬 <em>The Adjugate</em></a></li>
+    <li><a href="#c12-20"><span class="toc-num">THM 4.37</span> 수반행렬로 쓴 역행렬 공식 <em>The Inverse via the Adjugate</em></a></li>
+    <li><a href="#c12-21"><span class="toc-num">EXAM 4.38</span> 수반행렬로 3×3 역행렬 구하기 <em>Computing a 3×3 Inverse via the Adjugate</em></a></li>
+    <li><a href="#c12-22"><span class="toc-num">THM 4.39</span> 크래머 공식 <em>Cramer’s Rule</em></a></li>
+    <li><a href="#c12-23"><span class="toc-num">EXAM 4.40</span> 크래머 공식으로 2×2 연립방정식 풀기 <em>Solving a 2×2 System by Cramer’s Rule</em></a></li>
+  </ol>
+</nav>
+
+<!-- Ad: after TOC -->
+<div style="text-align:center; margin: 2rem 0;">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1269032424784987" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!--
+  ═══════════════════════════════════════════════════════════════════════
+  선형대수학 1 (MATH221) 카드 작성 규약 (ch01 이후 공통) · CARD CONVENTIONS
+  ═══════════════════════════════════════════════════════════════════════
+  1) 강의 노트(손글씨 태블릿 노트)의 환경 하나 = 카드 하나. id는 단원 안의 자체 순번으로
+     id="c{단원}-{순번}" (예: id="c4-10"), 노트 등장 순서대로 배치한다.
+     배지는 강의 노트의 전역 번호(1.1, 1.2, … 1.55)를 그대로 따른다:
+     Def 1.45 → DEF 1.45, Notation → NOTATION, Thm 1.53 → THM 1.53, Prop 1.48 → PROP 1.48,
+     Lem → LEM, Cor 1.55 → COR 1.55, Rmk 1.50 → REM 1.50, Note → NOTE,
+     Ex 1.46 (= Example) → EXAM 1.46, Exercise 1.54 → EX 1.54.
+     번호 없는 항목은 유형 배지만 둔다 (DEF / REM / NOTE / Q / RECALL / CLAIM / EXAM / EX).
+     Comment 와 Guiding Principle 은 REM, Q … A 또는 Q … ⇓ Yes! 는 Q.
+  2) 환경 유형 → 카드 클래스 · 배지
+       Def / Notation                      → card def-card  · DEF n / NOTATION n
+       Thm / Prop / Lem / Cor / Claim      → card thm-card  · THM n / PROP n / LEM n / COR n / CLAIM
+       Rmk / Note / Recall / Q / Comment   → card rem-card  · REM n / NOTE n / RECALL / Q / REM
+       Ex (Example)                        → card exam-card · EXAM n
+       Exercise                            → card ex-card   · EX n
+     헤드 마크업: def-card는 .def-num/.def-title, thm-card는 .thm-num/.thm-title,
+     rem-card는 .rem-num/.rem-title, exam-card는 .exam-num/.exam-title,
+     ex-card는 .ex-num/.ex-title, note-card는 .note-num 만 둔다.
+  3) 각 강의 첫머리의 Last Time 복습과 Today 안내는 카드로 만들지 않는다
+     (복습에 새 내용이 있을 때만 그 내용만 담은 RECALL 카드 하나).
+     강의·쪽 경계는 Lecture N · p.M 형식의 주석 구분선으로 표시한다.
+     노트의 주제 표제(Properties of bases 등)는 div.section-title 로 옮긴다.
+  4) 카드 제목 span은 `[번역 예정]` 다음에 em 태그로 감싼 영문 제목.
+     노트에 표제가 없으면 간결한 편집 제목을 붙이고, 노트가 괄호 안에 준 이름
+     (Replacement Thm 등)이 있으면 그 이름을 쓴다.
+  5) 카드 본문은 ko-panel(div.formal) / en-panel(div.en-formal) 2단.
+       en-formal : 손글씨 본문의 verbatim 전사. 강의자의 약어(v.s., subsp, l.c., l.i., l.d.,
+                   fin, std, coeffs, coords, elts, w/, b/c, s.t., iff, Pf 등)와 오탈자까지 그대로 둔다.
+                   약어 위에 작게 적힌 색 글씨 풀이는 옮기지 않고, 수학적 내용이 있는
+                   색 글씨 곁말은 괄호에 넣어 제자리에 둔다.
+       ko-formal : 번역 단계 전까지 p 태그 하나에 `[번역 예정]` 만 둔다.
+     노트의 색, 밑줄, 동그라미는 옮기지 않는다. 손그림은 fig-note 한 줄 설명으로 대신한다.
+  6) 노트에 증명(Pf: … □)이 적힌 명제·예제는 진술 뒤에
+     proof-toggle + proof-content(한국어) / proof-toggle + en-proof-content(영어)를 두고
+     en 쪽은 원문 증명을 verbatim 전사한 뒤 div.qed(□)로 닫는다.
+     증명 안에서 소단계 끝에 그린 빗금 상자는 span.part-end(▨)로 옮긴다.
+  7) 증명이 노트에 없는 진술(Pf: Exercise, Pf: Unit 1.4 notes, Pf: Math-Major Only,
+     Exercise 1.54 등)은 진술과 Pf 줄만 en-formal 에 옮기고, 나중에 증명을 쓸 자리에
+     숨은 마커만 남긴다. ko-panel 안 div.formal 뒤에 PROOF-KO 마커, en-panel 안
+     div.en-formal 뒤에 PROOF-EN 마커를 각각 HTML 주석으로 둔다.
+  8) Motivation 같은 번호 없는 서술 단락은 버리지 않는다. 연속된 서술 덩어리마다
+     div.card.note-card 를 만들고 id는 note{단원 2자리}-{순번} (예: note04-1),
+     배지는 NOTE, 본문은 동일한 2단 구조(en verbatim / ko `[번역 예정]`)로 둔다.
+     note 카드는 목차(TOC)에 넣지 않는다.
+  9) 수식은 $...$ / $$...$$. 열벡터는 bmatrix, span 은 operatorname 으로 쓴다.
+     ⊊ 는 subsetneq, ∄ 는 nexists, ∃! 는 exists!, #S 는 백슬래시를 붙인 #S,
+     모순 표시 ※ 는 문자 그대로 둔다.
+     수식 안에서 여는 부등호 뒤에 바로 영문자가 오는 표기는 금지(HTML 파싱 위험)
+     — \lt 를 쓰거나 공백을 넣는다. 수식 밖의 맨 앰퍼샌드는 &amp; 로 쓴다.
+     소스의 항목 라벨이 (1)/(2) 또는 (a)/(b)처럼 적힌 경우 ol 대신
+     p 태그 앞에 strong 으로 라벨을 그대로 적어 원문 표기를 보존한다.
+ 10) 이 주석 블록 안에는 HTML 주석 기호나 태그를 그대로 적지 말 것
+     (주석이 조기 종료되어 규약 본문이 페이지에 노출된다).
+  ═══════════════════════════════════════════════════════════════════════
+-->
+
+<!-- 이 단원은 단원 노트 "Unit 4.2 of Linear Algebra I (non-math major) Notes at KU.pdf"(8쪽, PDF 작성 12/8 01:22)를 옮긴 것이다. Lecture PDF는 없다.
+     11단원과 같은 LaTeX 조판본이다 — en 패널은 타이핑된 원문을 그대로 옮기고, 색 글씨·상자는 옮기지 않으며 그림은 fig-note로 대신한다. -->
+
+<div class="card note-card" id="note12-1">
+  <div class="card-head">
+    <span class="note-num">NOTE</span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p><strong>읽기 전에.</strong> 이 단원은 12/8에 올라온 단원 노트 Unit 4.2(8쪽)를 옮긴 것이다. <a href="ch11.html">11단원</a>과 마찬가지로 조판본이어서 영어 패널은 노트의 문장을 그대로 옮겼다.</p>
+        <p><strong>아직 없는 §3 항목.</strong> 노트는 정리 3.32, 알고리즘 3.33(<a href="ch11.html#note11-1">11단원 첫머리 안내</a> 참고)과 예시 3.34·3.35를 인용한다. 예시 3.34는 문맥상 $\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 5 &amp; 3 \\ 1 &amp; 0 &amp; 8 \end{bmatrix}$의 역행렬을 알고리즘 3.33으로 구한 예이고(예시 4.38이 같은 답을 수반행렬로 다시 얻는다), 예시 3.35는 $\begin{bmatrix} 1 &amp; 6 &amp; 4 \\ 2 &amp; 4 &amp; -1 \\ -1 &amp; 2 &amp; 5 \end{bmatrix}$가 가역이 아님을 확인한 예로 보인다. 정리 3.32를 쓰는 곳(정리 4.22·4.25, 요약 4.35)에는 이 사이트에 있는 항목만으로 빈칸을 채운 보충 증명을 붙였다.</p>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p><strong>Before reading.</strong> This unit transcribes the Unit 4.2 notes (8 pages), posted on 12/8. As in <a href="ch11.html">Unit 11</a>, the notes are typeset, so the English panels reproduce their text as is.</p>
+        <p><strong>Items from §3 not yet on this site.</strong> The notes cite Thm 3.32 and Algorithm 3.33 (see the <a href="ch11.html#note11-1">note at the start of Unit 11</a>) and Ex 3.34 and 3.35. From the context, Ex 3.34 presumably computes the inverse of $\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 5 &amp; 3 \\ 1 &amp; 0 &amp; 8 \end{bmatrix}$ by Algorithm 3.33 (Ex 4.38 recovers the same answer with the adjugate), and Ex 3.35 shows that $\begin{bmatrix} 1 &amp; 6 &amp; 4 \\ 2 &amp; 4 &amp; -1 \\ -1 &amp; 2 &amp; 5 \end{bmatrix}$ is not invertible. Where Thm 3.32 is used (Thms 4.22, 4.25 and Summary 4.35), a supplementary proof fills the gap with items already on this site.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ Unit 4.2 notes · p.1 ═══════════ -->
+
+<div class="section-title"><h2>§4.2 Properties and applications of determinants · 4.2 행렬식의 성질과 응용</h2></div>
+
+<div class="card note-card" id="note12-2">
+  <div class="card-head">
+    <span class="note-num">NOTE</span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>(주로 FIS §4.3을 바탕으로 한다.)</p>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>(Drawing primarily from FIS §4.3.)</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-title"><h2>Invertibility · 가역성</h2></div>
+
+<div class="card thm-card" id="c12-1">
+  <div class="card-head">
+    <span class="thm-num">THM 4.22</span>
+    <span class="thm-title">가역 ⟺ det ≠ 0 <em>Invertible iff det ≠ 0</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>모든 $n$과 모든 $A \in M_n(\mathbb{R})$에 대하여</p>
+        <div class="math-display">$$A\text{가 가역} \iff \det(A) \neq 0$$</div>
+        <p>이다.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="증명 보기" data-hide="증명 접기">
+        <span class="arrow">&#9654;</span> 증명 보기
+      </button>
+      <div class="proof-content">
+        <p><em>이유:</em> <a href="ch11.html#c11-25">명제 4.19</a>에 의해 각 기본행연산은 $\det$에 <em>0이 아닌</em> 수($-1$, $c$, 또는 $1$)를 곱한다. 가우스 소거법은 기본행연산으로 $A$를 $\operatorname{rref}(A)$로 바꾸므로</p>
+        <div class="math-display">$$\det(A) \neq 0 \iff \det\bigl(\operatorname{rref}(A)\bigr) \neq 0$$</div>
+        <p>이다. 이제 $\operatorname{rref}(A)$는 기약행사다리꼴인 정사각행렬이므로 두 경우가 있다.</p>
+        <p>• $\operatorname{rref}(A) = I_n$: 그러면 $\det(\operatorname{rref}(A)) = 1 \neq 0$이고, $A$는 가역이다(정리 3.32).</p>
+        <p>• $\operatorname{rref}(A) \neq I_n$: 그러면 $\operatorname{rref}(A)$에 영행이 있으므로 $\det(\operatorname{rref}(A)) = 0$이고(<a href="ch11.html#c11-23">따름정리 4.17</a>), $A$는 가역이 아니다(정리 3.32).</p>
+        <div class="qed">□</div>
+        <p>(FIS 정리 4.7의 따름정리도 보라.)</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="보충 증명 보기" data-hide="보충 증명 접기">
+        <span class="arrow">&#9654;</span> 보충 증명 보기
+      </button>
+      <div class="proof-content">
+        <p><em>보충.</em> 원문은 아직 이 사이트에 없는 정리 3.32를 두 번 쓰고, "$\operatorname{rref}(A) \neq I_n$이면 영행이 있다"를 설명 없이 쓴다. 이 부분을 사이트의 항목으로 채운다. $R := \operatorname{rref}(A)$라 하자. (가우스 소거법이 언제나 기약행사다리꼴에 도달한다는 것은 §3.1 뒷부분의 내용이다; <a href="ch10.html#note10-1">10단원 안내</a>.)</p>
+        <p><strong>(i) $R = I_n$이거나 $R$에 영행이 있다.</strong> $R$의 피벗이 $n$개이면 모든 행에 피벗이 있고, <a href="ch09.html#c9-12">정의 3.9</a> (c)에 의해 피벗의 열 번호가 순증가하므로 $i$번째 피벗이 $i$열에 있다. 그러면 (b)(c)에 의해 $R = I_n$이다. 피벗이 $n$개보다 적으면 영이 아닌 행이 $n$개보다 적으므로 정의 3.9 (a)에 의해 $R$의 마지막 행은 영행이다. 특히 $R = I_n$ $\iff$ $R$의 피벗이 $n$개이다.</p>
+        <p><strong>(ii) $A$가 가역 $\iff R = I_n$ (정리 3.32 대신).</strong> <a href="ch07.html#c7-16">주의 2.48</a>에 의해 $A$가 가역 $\iff \operatorname{rk}(A) = n$이다. <a href="ch10.html#c10-12">명제 3.30</a>에 의해 $\operatorname{rk}(A)$는 $R = \operatorname{rref}(A)$의 피벗 개수이다. 따라서 $A$가 가역 $\iff$ $R$의 피벗이 $n$개 $\iff R = I_n$ ((i)에 의해)이다.</p>
+        <p>이 두 사실을 원문의 두 경우에 넣으면 증명이 완성된다.</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>For every $n$ and every $A \in M_n(\mathbb{R})$:</p>
+        <div class="math-display">$$A \text{ is invertible} \iff \det(A) \neq 0.$$</div>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="Proof" data-hide="Hide Proof">
+        <span class="arrow">&#9654;</span> Proof
+      </button>
+      <div class="en-proof-content">
+        <p><em>Reason:</em> By Prop 4.19, each ERO multiplies det by a <em>nonzero</em> number ($-1$, $c$, or $1$). Gaussian elimination turns $A$ into $\operatorname{rref}(A)$ by EROs, so</p>
+        <div class="math-display">$$\det(A) \neq 0 \iff \det\bigl(\operatorname{rref}(A)\bigr) \neq 0.$$</div>
+        <p>Now $\operatorname{rref}(A)$ is a square matrix in reduced row echelon form, so there are two cases:</p>
+        <p>• $\operatorname{rref}(A) = I_n$: then $\det(\operatorname{rref}(A)) = 1 \neq 0$, and $A$ is invertible (Thm 3.32);</p>
+        <p>• $\operatorname{rref}(A) \neq I_n$: then $\operatorname{rref}(A)$ has a zero row, so $\det(\operatorname{rref}(A)) = 0$ (Cor 4.17), and $A$ is not invertible (Thm 3.32).</p>
+        <div class="qed">□</div>
+        <p>(See also FIS, corollary to Thm 4.7.)</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="Supplementary Proof" data-hide="Hide Supplementary Proof">
+        <span class="arrow">&#9654;</span> Supplementary Proof
+      </button>
+      <div class="en-proof-content">
+        <p><em>Supplement.</em> The notes use Thm 3.32, not yet on this site, twice, and use "if $\operatorname{rref}(A) \neq I_n$ it has a zero row" without comment. We fill these in with items on the site. Let $R := \operatorname{rref}(A)$. (That Gaussian elimination always reaches an rref belongs to the rest of §3.1; see the <a href="ch10.html#note10-1">note in Unit 10</a>.)</p>
+        <p><strong>(i) Either $R = I_n$ or $R$ has a zero row.</strong> If $R$ has $n$ pivots, every row has one, and by <a href="ch09.html#c9-12">Def 3.9</a> (c) their columns strictly increase, so the $i$th pivot is in column $i$; then $R = I_n$ by (b)(c). If $R$ has fewer than $n$ pivots, fewer than $n$ rows are nonzero, so by Def 3.9 (a) the last row of $R$ is a zero row. In particular, $R = I_n$ $\iff$ $R$ has $n$ pivots.</p>
+        <p><strong>(ii) $A$ is invertible $\iff R = I_n$ (in place of Thm 3.32).</strong> By <a href="ch07.html#c7-16">Rmk 2.48</a>, $A$ is invertible $\iff \operatorname{rk}(A) = n$. By <a href="ch10.html#c10-12">Prop 3.30</a>, $\operatorname{rk}(A)$ is the number of pivots of $R = \operatorname{rref}(A)$. So $A$ is invertible $\iff$ $R$ has $n$ pivots $\iff R = I_n$ (by (i)).</p>
+        <p>Putting these two facts into the two cases of the notes completes the proof.</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card exam-card" id="c12-2">
+  <div class="card-head">
+    <span class="exam-num">EXAM 4.23</span>
+    <span class="exam-title">행렬식으로 가역성 다시 판정하기 <em>Invertibility via det, Revisited</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>예시 3.34와 예시 3.35로 돌아가자. 거기서 (행을 상수배하기 전까지) 쓴 기본행연산은 모두 $R_j \mapsto R_j + cR_i$ 유형이어서 $\det$를 바꾸지 않는다.</p>
+        <div class="math-display">$$\begin{vmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 5 &amp; 3 \\ 1 &amp; 0 &amp; 8 \end{vmatrix} = \begin{vmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 1 &amp; -3 \\ 0 &amp; 0 &amp; -1 \end{vmatrix}$$</div>
+        <div class="math-display">$$= \boxed{-1} \neq 0,$$</div>
+        <div class="math-display">$$\begin{vmatrix} 1 &amp; 6 &amp; 4 \\ 2 &amp; 4 &amp; -1 \\ -1 &amp; 2 &amp; 5 \end{vmatrix} = \begin{vmatrix} 1 &amp; 6 &amp; 4 \\ 0 &amp; -8 &amp; -9 \\ 0 &amp; 0 &amp; 0 \end{vmatrix}$$</div>
+        <div class="math-display">$$= \boxed{0}$$</div>
+        <p>따라서 첫째 행렬은 가역이고 둘째 행렬은 가역이 아니다. 앞에서 찾은 대로이다.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="풀이 보기" data-hide="풀이 접기">
+        <span class="arrow">&#9654;</span> 풀이 보기
+      </button>
+      <div class="proof-content">
+        <p>예시 3.34·3.35가 아직 이 사이트에 없으므로 그런 기본행연산을 하나 적는다. 모두 $R_j \mapsto R_j + cR_i$ 유형이므로 <a href="ch11.html#c11-25">명제 4.19</a> (c)에 의해 행렬식이 바뀌지 않는다.</p>
+        <p><strong>첫째 행렬.</strong> $R_2 \mapsto R_2 - 2R_1$, $R_3 \mapsto R_3 - R_1$로 $\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 1 &amp; -3 \\ 0 &amp; -2 &amp; 5 \end{bmatrix}$, 이어서 $R_3 \mapsto R_3 + 2R_2$로 위의 상삼각행렬을 얻는다. <a href="ch11.html#c11-20">명제 4.15</a>에 의해 행렬식은 대각성분의 곱 $1 \cdot 1 \cdot (-1) = -1$이다.</p>
+        <p><strong>둘째 행렬.</strong> $R_2 \mapsto R_2 - 2R_1$, $R_3 \mapsto R_3 + R_1$로 $\begin{bmatrix} 1 &amp; 6 &amp; 4 \\ 0 &amp; -8 &amp; -9 \\ 0 &amp; 8 &amp; 9 \end{bmatrix}$, 이어서 $R_3 \mapsto R_3 + R_2$로 셋째 행이 영행이 된다. <a href="ch11.html#c11-23">따름정리 4.17</a>에 의해 행렬식은 $0$이다.</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>Back to Ex 3.34 and Ex 3.35. The EROs used there (before any scaling) were all of type $R_j \mapsto R_j + cR_i$, which do not change det:</p>
+        <div class="math-display">$$\begin{vmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 5 &amp; 3 \\ 1 &amp; 0 &amp; 8 \end{vmatrix} = \begin{vmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 1 &amp; -3 \\ 0 &amp; 0 &amp; -1 \end{vmatrix}$$</div>
+        <div class="math-display">$$= \boxed{-1} \neq 0,$$</div>
+        <div class="math-display">$$\begin{vmatrix} 1 &amp; 6 &amp; 4 \\ 2 &amp; 4 &amp; -1 \\ -1 &amp; 2 &amp; 5 \end{vmatrix} = \begin{vmatrix} 1 &amp; 6 &amp; 4 \\ 0 &amp; -8 &amp; -9 \\ 0 &amp; 0 &amp; 0 \end{vmatrix}$$</div>
+        <div class="math-display">$$= \boxed{0}.$$</div>
+        <p>So the first matrix is invertible and the second is not, as we found.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="Solution" data-hide="Hide Solution">
+        <span class="arrow">&#9654;</span> Solution
+      </button>
+      <div class="en-proof-content">
+        <p>Ex 3.34 and 3.35 are not yet on this site, so here is one such sequence of EROs. All are of type $R_j \mapsto R_j + cR_i$, so by <a href="ch11.html#c11-25">Prop 4.19</a> (c) they do not change the determinant.</p>
+        <p><strong>First matrix.</strong> $R_2 \mapsto R_2 - 2R_1$, $R_3 \mapsto R_3 - R_1$ give $\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 0 &amp; 1 &amp; -3 \\ 0 &amp; -2 &amp; 5 \end{bmatrix}$, then $R_3 \mapsto R_3 + 2R_2$ gives the upper triangular matrix above. By <a href="ch11.html#c11-20">Prop 4.15</a> its determinant is the product of the diagonal entries, $1 \cdot 1 \cdot (-1) = -1$.</p>
+        <p><strong>Second matrix.</strong> $R_2 \mapsto R_2 - 2R_1$, $R_3 \mapsto R_3 + R_1$ give $\begin{bmatrix} 1 &amp; 6 &amp; 4 \\ 0 &amp; -8 &amp; -9 \\ 0 &amp; 8 &amp; 9 \end{bmatrix}$, then $R_3 \mapsto R_3 + R_2$ makes the third row zero. By <a href="ch11.html#c11-23">Cor 4.17</a> the determinant is $0$.</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ Unit 4.2 notes · p.2 ═══════════ -->
+
+<div class="section-title"><h2>Determinant of a product · 곱의 행렬식</h2></div>
+
+<div class="card rem-card" id="c12-3">
+  <div class="card-head">
+    <span class="rem-num">Q</span>
+    <span class="rem-title">곱의 행렬식은? <em>What About Products?</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>$\det$는 선형이 아니다: $\det(A + B) \neq \det(A) + \det(B)$ (<a href="ch11.html#c11-8">경고 4.6</a>). 곱은 어떨까?</p>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>det is not linear: $\det(A + B) \neq \det(A) + \det(B)$ (Warning 4.6). What about products?</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card thm-card" id="c12-4">
+  <div class="card-head">
+    <span class="thm-num">LEM 4.24</span>
+    <span class="thm-title">기본행렬의 행렬식 <em>Determinants of Elementary Matrices</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>$E \in M_n(\mathbb{R})$를 기본행렬, $B \in M_n(\mathbb{R})$라 하자.</p>
+        <p><strong>(a)</strong> $E$가 맞바꾸기 $R_i \leftrightarrow R_j$에서 나왔으면 $\det(E) = -1$,</p>
+        <p>$E$가 $R_i \mapsto cR_i$에서 나왔으면 $\det(E) = c$,</p>
+        <p>$E$가 $R_j \mapsto R_j + cR_i$에서 나왔으면 $\det(E) = 1$이다.</p>
+        <p>특히 $\det(E) \neq 0$이다.</p>
+        <p><strong>(b)</strong> $\det(EB) = \det(E)\det(B)$.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="증명 보기" data-hide="증명 접기">
+        <span class="arrow">&#9654;</span> 증명 보기
+      </button>
+      <div class="proof-content">
+        <p><strong>(a)</strong> $I_n \overset{\text{기본행연산 한 번}}{\rightsquigarrow} E$에 <a href="ch11.html#c11-25">명제 4.19</a>를 적용하고 $\det(I_n) = 1$을 쓴다.</p>
+        <p><strong>(b)</strong> <a href="ch10.html#c10-5">명제 3.25</a>에 의해 $EB$는 $B$에 같은 기본행연산을 적용한 것이다. 명제 4.19에 의해 $\det(EB)$는 $-\det(B)$, $c\det(B)$, 또는 $\det(B)$이고, (a)에 의해 이것은 $\det(E)\det(B)$이다.</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>Let $E \in M_n(\mathbb{R})$ be an elementary matrix and $B \in M_n(\mathbb{R})$.</p>
+        <p><strong>(a)</strong> $\det(E) = -1$ if $E$ comes from a swap $R_i \leftrightarrow R_j$,</p>
+        <p>$c$ if $E$ comes from $R_i \mapsto cR_i$,</p>
+        <p>$1$ if $E$ comes from $R_j \mapsto R_j + cR_i$.</p>
+        <p>In particular $\det(E) \neq 0$.</p>
+        <p><strong>(b)</strong> $\det(EB) = \det(E)\det(B)$.</p>
+        <p class="fig-note">[The notes write (a) as one display with a brace over the three cases.]</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="Proof" data-hide="Hide Proof">
+        <span class="arrow">&#9654;</span> Proof
+      </button>
+      <div class="en-proof-content">
+        <p><strong>(a)</strong> Apply Prop 4.19 to $I_n \overset{\text{single ERO}}{\rightsquigarrow} E$, using $\det(I_n) = 1$.</p>
+        <p><strong>(b)</strong> By Prop 3.25, $EB$ is obtained from $B$ by the same ERO. By Prop 4.19, $\det(EB)$ is $-\det(B)$, $c\det(B)$ or $\det(B)$, which is $\det(E)\det(B)$ by (a).</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card thm-card" id="c12-5">
+  <div class="card-head">
+    <span class="thm-num">THM 4.25</span>
+    <span class="thm-title">det(AB) = det(A) det(B) <em>The Determinant Is Multiplicative</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>모든 $A, B \in M_n(\mathbb{R})$에 대하여</p>
+        <div class="math-display">$$\det(AB) = \det(A)\det(B)$$</div>
+        <p>이다.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="증명 보기" data-hide="증명 접기">
+        <span class="arrow">&#9654;</span> 증명 보기
+      </button>
+      <div class="proof-content">
+        <p>(선택; FIS 정리 4.7도 보라)</p>
+        <p><em>경우 1: $A$가 가역이 아니다.</em> 그러면 $\operatorname{rk}(A) \lt n$이다. $\operatorname{im}(L_{AB}) = \operatorname{im}(L_A \circ L_B) \subseteq \operatorname{im}(L_A)$이므로 $\operatorname{rk}(AB) \le \operatorname{rk}(A) \lt n$이고, 따라서 $AB$도 가역이 아니다. <a href="#c12-1">정리 4.22</a>에 의해 양변이 모두 $0$이다.</p>
+        <p><em>경우 2: $A$가 가역이다.</em> 정리 3.32에 의해 $E_i$가 기본행렬인 $A = E_1E_2\cdots E_k$로 쓸 수 있다. <a href="#c12-4">보조정리 4.24</a> (b)를 $k$번 쓰면</p>
+        <div class="math-display">$$\det(AB) = \det(E_1E_2\cdots E_kB)$$</div>
+        <div class="math-display">$$= \det(E_1)\det(E_2\cdots E_kB)$$</div>
+        <div class="math-display">$$= \cdots = \det(E_1)\cdots\det(E_k)\det(B)$$</div>
+        <p>이다. $B = I_n$으로 두면 $\det(A) = \det(E_1)\cdots\det(E_k)$이다. 따라서 $\det(AB) = \det(A)\det(B)$이다.</p>
+        <div class="qed">□</div>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="보충 증명 보기" data-hide="보충 증명 접기">
+        <span class="arrow">&#9654;</span> 보충 증명 보기
+      </button>
+      <div class="proof-content">
+        <p><em>보충.</em> 원문이 쓰는 사실 가운데 아직 이 사이트에 없는 것을 채운다.</p>
+        <p><strong>경우 1.</strong> <a href="ch07.html#c7-16">주의 2.48</a>에 의해 $A$가 가역이 아니면 $\operatorname{rk}(A) \lt n$이고, $\operatorname{rk}(AB) \lt n$이면 $AB$는 가역이 아니다. $L_{AB} = L_A \circ L_B$는 <a href="ch06.html#c6-9">정의 2.36</a>이고, $\operatorname{im}(L_A \circ L_B) \subseteq \operatorname{im}(L_A)$에서 부분공간의 차원 비교(<a href="ch04.html#c4-26">정리 1.60</a> (1))로 $\operatorname{rk}(AB) \le \operatorname{rk}(A)$가 나온다.</p>
+        <p><strong>경우 2 (정리 3.32 대신).</strong> $A$가 가역이면 <a href="#c12-1">정리 4.22</a>의 보충 증명 (ii)에 의해 $\operatorname{rref}(A) = I_n$이다. <a href="ch10.html#c10-7">따름정리 3.27</a>에 의해 가우스 소거법에 쓴 기본행렬 $F_1, \dots, F_k$에 대하여 $I_n = F_k\cdots F_1A$이다. 왼쪽에 $F_k^{-1}$, …, $F_1^{-1}$을 차례로 곱하면</p>
+        <div class="math-display">$$A = F_1^{-1}F_2^{-1}\cdots F_k^{-1}$$</div>
+        <p>이고, <a href="ch10.html#c10-6">명제 3.26</a>에 의해 각 $F_i^{-1}$은 기본행렬이다. $E_i := F_i^{-1}$로 두면 원문의 $A = E_1\cdots E_k$이다. ($k = 0$, 즉 $A = I_n$이면 $\det(AB) = \det(B) = \det(I_n)\det(B)$로 바로 성립한다.)</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>For all $A, B \in M_n(\mathbb{R})$:</p>
+        <div class="math-display">$$\det(AB) = \det(A)\det(B).$$</div>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="Proof" data-hide="Hide Proof">
+        <span class="arrow">&#9654;</span> Proof
+      </button>
+      <div class="en-proof-content">
+        <p>(optional; see also FIS Thm 4.7)</p>
+        <p><em>Case 1: $A$ is not invertible.</em> Then $\operatorname{rk}(A) \lt n$. Since $\operatorname{im}(L_{AB}) = \operatorname{im}(L_A \circ L_B) \subseteq \operatorname{im}(L_A)$, also $\operatorname{rk}(AB) \le \operatorname{rk}(A) \lt n$, so $AB$ is not invertible. By Thm 4.22, both sides are $0$.</p>
+        <p><em>Case 2: $A$ is invertible.</em> By Thm 3.32, $A = E_1E_2\cdots E_k$ with $E_i$ elementary. Using Lem 4.24 (b) $k$ times,</p>
+        <div class="math-display">$$\det(AB) = \det(E_1E_2\cdots E_kB)$$</div>
+        <div class="math-display">$$= \det(E_1)\det(E_2\cdots E_kB)$$</div>
+        <div class="math-display">$$= \cdots = \det(E_1)\cdots\det(E_k)\det(B).$$</div>
+        <p>Taking $B = I_n$ gives $\det(A) = \det(E_1)\cdots\det(E_k)$. So $\det(AB) = \det(A)\det(B)$.</p>
+        <div class="qed">□</div>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="Supplementary Proof" data-hide="Hide Supplementary Proof">
+        <span class="arrow">&#9654;</span> Supplementary Proof
+      </button>
+      <div class="en-proof-content">
+        <p><em>Supplement.</em> We fill in the facts the notes use that are not yet on this site.</p>
+        <p><strong>Case 1.</strong> By <a href="ch07.html#c7-16">Rmk 2.48</a>, if $A$ is not invertible then $\operatorname{rk}(A) \lt n$, and if $\operatorname{rk}(AB) \lt n$ then $AB$ is not invertible. $L_{AB} = L_A \circ L_B$ is <a href="ch06.html#c6-9">Def 2.36</a>, and $\operatorname{im}(L_A \circ L_B) \subseteq \operatorname{im}(L_A)$ gives $\operatorname{rk}(AB) \le \operatorname{rk}(A)$ by comparing dimensions of subspaces (<a href="ch04.html#c4-26">Thm 1.60</a> (1)).</p>
+        <p><strong>Case 2 (in place of Thm 3.32).</strong> If $A$ is invertible, then $\operatorname{rref}(A) = I_n$ by (ii) of the supplementary proof of <a href="#c12-1">Thm 4.22</a>. By <a href="ch10.html#c10-7">Cor 3.27</a>, $I_n = F_k\cdots F_1A$ for the elementary matrices $F_1, \dots, F_k$ of the Gaussian elimination. Multiplying on the left by $F_k^{-1}, \dots, F_1^{-1}$ in turn,</p>
+        <div class="math-display">$$A = F_1^{-1}F_2^{-1}\cdots F_k^{-1},$$</div>
+        <p>and each $F_i^{-1}$ is elementary by <a href="ch10.html#c10-6">Prop 3.26</a>. With $E_i := F_i^{-1}$ this is the notes' $A = E_1\cdots E_k$. (If $k = 0$, i.e., $A = I_n$, then $\det(AB) = \det(B) = \det(I_n)\det(B)$ directly.)</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ Unit 4.2 notes · p.3 ═══════════ -->
+
+<div class="card exam-card" id="c12-6">
+  <div class="card-head">
+    <span class="exam-num">EXAM 4.26</span>
+    <span class="exam-title">곱의 행렬식 확인 <em>Checking det(AB) = det(A) det(B)</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>$A = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 3 \end{bmatrix}$, $B = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; -1 \end{bmatrix}$에 대하여 $\det(A) = 5$, $\det(B) = -1$이고</p>
+        <div class="math-display">$$AB = \begin{bmatrix} 2 &amp; 3 \\ 1 &amp; -1 \end{bmatrix},$$</div>
+        <div class="math-display">$$\det(AB) = 2 \cdot (-1) - 3 \cdot 1 = \boxed{-5} = 5 \cdot (-1)$$</div>
+        <p>이다. ✓</p>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>For $A = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 3 \end{bmatrix}$ and $B = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; -1 \end{bmatrix}$: $\det(A) = 5$, $\det(B) = -1$, and</p>
+        <div class="math-display">$$AB = \begin{bmatrix} 2 &amp; 3 \\ 1 &amp; -1 \end{bmatrix},$$</div>
+        <div class="math-display">$$\det(AB) = 2 \cdot (-1) - 3 \cdot 1 = \boxed{-5} = 5 \cdot (-1).$$</div>
+        <p>✓</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card rem-card" id="c12-7">
+  <div class="card-head">
+    <span class="rem-num">NOTE</span>
+    <span class="rem-title">det(AB) = det(BA) <em>det(AB) = det(BA)</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p><em>참고:</em> 일반적으로 $AB \neq BA$이지만, 언제나 $\det(AB) = \det(BA)$이다.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="증명 보기" data-hide="증명 접기">
+        <span class="arrow">&#9654;</span> 증명 보기
+      </button>
+      <div class="proof-content">
+        <p><a href="#c12-5">정리 4.25</a>와 실수 곱셈의 교환법칙에 의해 $\det(AB) = \det(A)\det(B) = \det(B)\det(A) = \det(BA)$이다.</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p><em>Note:</em> $AB \neq BA$ in general, but always $\det(AB) = \det(BA)$.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="Proof" data-hide="Hide Proof">
+        <span class="arrow">&#9654;</span> Proof
+      </button>
+      <div class="en-proof-content">
+        <p>By <a href="#c12-5">Thm 4.25</a> and commutativity of multiplication of real numbers, $\det(AB) = \det(A)\det(B) = \det(B)\det(A) = \det(BA)$.</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card thm-card" id="c12-8">
+  <div class="card-head">
+    <span class="thm-num">COR 4.27</span>
+    <span class="thm-title">역행렬의 행렬식 <em>The Determinant of the Inverse</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>$A \in M_n(\mathbb{R})$가 가역이면 $\det(A^{-1}) = \dfrac{1}{\det(A)}$이다.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="증명 보기" data-hide="증명 접기">
+        <span class="arrow">&#9654;</span> 증명 보기
+      </button>
+      <div class="proof-content">
+        <p>$\det(A)\det(A^{-1}) = \det(AA^{-1}) = \det(I_n) = 1$이고, <a href="#c12-1">정리 4.22</a>에 의해 $\det(A) \neq 0$이다.</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>If $A \in M_n(\mathbb{R})$ is invertible, then $\det(A^{-1}) = \dfrac{1}{\det(A)}$.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="Proof" data-hide="Hide Proof">
+        <span class="arrow">&#9654;</span> Proof
+      </button>
+      <div class="en-proof-content">
+        <p>$\det(A)\det(A^{-1}) = \det(AA^{-1}) = \det(I_n) = 1$, and $\det(A) \neq 0$ by Thm 4.22.</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card rem-card" id="c12-9">
+  <div class="card-head">
+    <span class="rem-num">RECALL</span>
+    <span class="rem-title">닮은 행렬 <em>Similar Matrices</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>(Unit 2.4, <a href="ch08.html#c8-8">정의 2.59</a>) 어떤 가역행렬 $Q \in M_n(\mathbb{R})$에 대하여 $B = Q^{-1}AQ$이면 $A, B \in M_n(\mathbb{R})$는 <strong>닮았다</strong>고 한다.</p>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>(Unit 2.4) $A, B \in M_n(\mathbb{R})$ are <strong>similar</strong> if $B = Q^{-1}AQ$ for some invertible $Q \in M_n(\mathbb{R})$.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card thm-card" id="c12-10">
+  <div class="card-head">
+    <span class="thm-num">COR 4.28</span>
+    <span class="thm-title">닮은 행렬은 행렬식이 같다 <em>Similar Matrices Have the Same Determinant</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>닮은 행렬은 행렬식이 같다: $B = Q^{-1}AQ$이면 $\det(B) = \det(A)$이다.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="증명 보기" data-hide="증명 접기">
+        <span class="arrow">&#9654;</span> 증명 보기
+      </button>
+      <div class="proof-content">
+        <p>(필수)</p>
+        <div class="math-display">$$\det(B) = \det(Q^{-1}AQ) = \det(Q^{-1})\det(A)\det(Q)$$</div>
+        <p>(<a href="#c12-5">정리 4.25</a>를 두 번)</p>
+        <div class="math-display">$$= \frac{1}{\det(Q)}\det(A)\det(Q)$$</div>
+        <p>(<a href="#c12-8">따름정리 4.27</a>)</p>
+        <div class="math-display">$$= \det(A).$$</div>
+        <div class="qed">□</div>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>Similar matrices have the same determinant: if $B = Q^{-1}AQ$, then $\det(B) = \det(A)$.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="Proof" data-hide="Hide Proof">
+        <span class="arrow">&#9654;</span> Proof
+      </button>
+      <div class="en-proof-content">
+        <p>(required)</p>
+        <div class="math-display">$$\det(B) = \det(Q^{-1}AQ) = \det(Q^{-1})\det(A)\det(Q)$$</div>
+        <p>(Thm 4.25, twice)</p>
+        <div class="math-display">$$= \frac{1}{\det(Q)}\det(A)\det(Q)$$</div>
+        <p>(Cor 4.27)</p>
+        <div class="math-display">$$= \det(A).$$</div>
+        <p class="fig-note">[The notes put "Thm 4.25, twice" and "Cor 4.27" in a column to the right of the equalities.]</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-title"><h2>Determinant of a linear operator · 선형연산자의 행렬식</h2></div>
+
+<div class="card note-card" id="note12-3">
+  <div class="card-head">
+    <span class="note-num">NOTE</span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p><strong>동기:</strong> $V$를 유한차원 벡터공간, $T \in \mathcal{L}(V)$라 하자. $V$의 서로 다른 기저 $\beta, \gamma$는 서로 다른 행렬 $[T]_\beta$, $[T]_\gamma$를 준다. <a href="ch08.html#c8-6">따름정리 2.57</a>에 의해 이 둘은 닮았다.</p>
+        <div class="math-display">$$[T]_\gamma = Q^{-1}[T]_\beta Q, \qquad Q = [I_V]_\gamma^\beta$$</div>
+        <p>따라서 <a href="#c12-10">따름정리 4.28</a>에 의해 $\det([T]_\gamma) = \det([T]_\beta)$이다. 즉 행렬식은 기저에 의존하지 않는다.</p>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p><strong>Motivation:</strong> Let $V$ be a finite-dimensional vector space and $T \in \mathcal{L}(V)$. Different bases $\beta, \gamma$ of $V$ give different matrices $[T]_\beta$, $[T]_\gamma$. By Cor 2.57 they are similar:</p>
+        <div class="math-display">$$[T]_\gamma = Q^{-1}[T]_\beta Q, \qquad Q = [I_V]_\gamma^\beta.$$</div>
+        <p>So by Cor 4.28, $\det([T]_\gamma) = \det([T]_\beta)$: the determinant does not depend on the basis.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card def-card" id="c12-11">
+  <div class="card-head">
+    <span class="def-num">DEF 4.29</span>
+    <span class="def-title">선형연산자의 행렬식 <em>The Determinant of a Linear Operator</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>$V$를 유한차원 벡터공간, $T \in \mathcal{L}(V)$라 하자. $T$의 <strong>행렬식</strong>은</p>
+        <div class="math-display">$$\det(T) := \det([T]_\beta) \qquad (\beta\text{는 } V\text{의 아무 기저})$$</div>
+        <p>이다.</p>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>Let $V$ be a finite-dimensional vector space and $T \in \mathcal{L}(V)$. The <strong>determinant</strong> of $T$ is</p>
+        <div class="math-display">$$\det(T) := \det([T]_\beta) \quad \text{for any basis } \beta \text{ of } V.$$</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card thm-card" id="c12-12">
+  <div class="card-head">
+    <span class="thm-num">PROP 4.30</span>
+    <span class="thm-title">동형사상 ⟺ det(T) ≠ 0 <em>Isomorphism iff det(T) ≠ 0</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>$T$가 동형사상 $\iff \det(T) \neq 0$.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="증명 보기" data-hide="증명 접기">
+        <span class="arrow">&#9654;</span> 증명 보기
+      </button>
+      <div class="proof-content">
+        <p>$\beta$를 $V$의 기저라 하자. 그러면</p>
+        <div class="math-display">$$T\text{가 동형사상} \iff [T]_\beta\text{가 가역}$$</div>
+        <p>(Unit 2.3, <a href="ch07.html#c7-19">명제 2.51</a>)</p>
+        <div class="math-display">$$\iff \det([T]_\beta) \neq 0$$</div>
+        <p>(<a href="#c12-1">정리 4.22</a>)</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>$T$ is an isomorphism $\iff \det(T) \neq 0$.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="Proof" data-hide="Hide Proof">
+        <span class="arrow">&#9654;</span> Proof
+      </button>
+      <div class="en-proof-content">
+        <!-- ═══════════ Unit 4.2 notes · p.4 ═══════════ -->
+        <p>Let $\beta$ be a basis of $V$. Then</p>
+        <div class="math-display">$$T \text{ is an isomorphism} \iff [T]_\beta \text{ is invertible}$$</div>
+        <p>(Unit 2.3)</p>
+        <div class="math-display">$$\iff \det([T]_\beta) \neq 0.$$</div>
+        <p>(Thm 4.22)</p>
+        <p class="fig-note">[The notes put "Unit 2.3" and "Thm 4.22" in a column to the right of the equivalences.]</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card exam-card" id="c12-13">
+  <div class="card-head">
+    <span class="exam-num">EXAM 4.31</span>
+    <span class="exam-title">대칭이동의 행렬식 <em>The Determinant of a Reflection</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>(<a href="ch08.html#c8-7">예시 2.58</a> 다시) $T \in \mathcal{L}(\mathbb{R}^2)$는 직선 $y = -\tfrac{1}{2}x$에 대한 대칭이동이다. $\gamma = (u_1, u_2) = \left(\begin{bmatrix} 1 \\ 2 \end{bmatrix}, \begin{bmatrix} -2 \\ 1 \end{bmatrix}\right)$에 대하여 $[T]_\gamma = \begin{bmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}$을 구했으므로</p>
+        <div class="math-display">$$\det(T) = \begin{vmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{vmatrix} = \boxed{-1}$$</div>
+        <p>이다. 표준기저 $\beta = (e_1, e_2)$에서는 $[T]_\beta = \dfrac{1}{5}\begin{bmatrix} 3 &amp; -4 \\ -4 &amp; -3 \end{bmatrix}$이고, 실제로</p>
+        <div class="math-display">$$\det([T]_\beta) = \frac{3}{5} \cdot \frac{-3}{5} - \frac{-4}{5} \cdot \frac{-4}{5}$$</div>
+        <div class="math-display">$$= \frac{-9 - 16}{25} = -1$$</div>
+        <p>이다. ✓</p>
+        <p><em>교훈:</em> $[T]$가 가장 간단해지는 기저를 고르라. 또 $\det(T) = -1 \neq 0$이므로 $T$는 동형사상이다(<a href="#c12-12">명제 4.30</a>).</p>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>(Ex 2.58 again) $T \in \mathcal{L}(\mathbb{R}^2)$ is the reflection along the line $y = -\tfrac{1}{2}x$. With $\gamma = (u_1, u_2) = \left(\begin{bmatrix} 1 \\ 2 \end{bmatrix}, \begin{bmatrix} -2 \\ 1 \end{bmatrix}\right)$ we found $[T]_\gamma = \begin{bmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}$, so</p>
+        <div class="math-display">$$\det(T) = \begin{vmatrix} -1 &amp; 0 \\ 0 &amp; 1 \end{vmatrix} = \boxed{-1}.$$</div>
+        <p>In the standard basis $\beta = (e_1, e_2)$ one computes $[T]_\beta = \dfrac{1}{5}\begin{bmatrix} 3 &amp; -4 \\ -4 &amp; -3 \end{bmatrix}$, and indeed</p>
+        <div class="math-display">$$\det([T]_\beta) = \frac{3}{5} \cdot \frac{-3}{5} - \frac{-4}{5} \cdot \frac{-4}{5}$$</div>
+        <div class="math-display">$$= \frac{-9 - 16}{25} = -1.$$</div>
+        <p>✓</p>
+        <p><em>Moral:</em> choose the basis in which $[T]$ is simplest. Also $\det(T) = -1 \neq 0$, so $T$ is an isomorphism (Prop 4.30).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-title"><h2>Volume · 부피</h2></div>
+
+<div class="card def-card" id="c12-14">
+  <div class="card-head">
+    <span class="def-num">DEF</span>
+    <span class="def-title">평행다면체 P(v₁, …, vₙ) <em>The Parallelotope P(v₁, …, vₙ)</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p><strong>복습:</strong> <a href="ch11.html#c11-1">4단원의 목표</a> (1)과 $n = 2$일 때의 <a href="ch11.html#c11-11">명제 4.8</a>. $v_1, \dots, v_n \in \mathbb{R}^n$에 대하여, 이 벡터들이 이루는 <strong>평행다면체</strong>는</p>
+        <div class="math-display">$$P(v_1, \dots, v_n)$$</div>
+        <div class="math-display">$$:= \{\, t_1v_1 + \cdots + t_nv_n : 0 \le t_1, \dots, t_n \le 1 \,\} \subseteq \mathbb{R}^n$$</div>
+        <p>이다.</p>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p><strong>Recall:</strong> Goal (1) of Unit 4, and Prop 4.8 for $n = 2$. For $v_1, \dots, v_n \in \mathbb{R}^n$, the <strong>parallelotope</strong> formed by them is</p>
+        <div class="math-display">$$P(v_1, \dots, v_n)$$</div>
+        <div class="math-display">$$:= \{\, t_1v_1 + \cdots + t_nv_n : 0 \le t_1, \dots, t_n \le 1 \,\} \subseteq \mathbb{R}^n.$$</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card thm-card" id="c12-15">
+  <div class="card-head">
+    <span class="thm-num">PROP 4.32</span>
+    <span class="thm-title">평행다면체의 부피는 행렬식의 절댓값이다 <em>Volume of a Parallelotope = |det|</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>$v_1, \dots, v_n \in \mathbb{R}^n$에 대하여</p>
+        <div class="math-display">$$\text{부피}\bigl(P(v_1, \dots, v_n)\bigr)$$</div>
+        <div class="math-display">$$= \left|\det \begin{bmatrix} \text{—}\, v_1^t \,\text{—} \\ \vdots \\ \text{—}\, v_n^t \,\text{—} \end{bmatrix}\right|$$</div>
+        <p>이다.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="증명 보기" data-hide="증명 접기">
+        <span class="arrow">&#9654;</span> 증명 보기
+      </button>
+      <div class="proof-content">
+        <p><em>이유:</em> $n = 2$일 때(<a href="ch11.html#c11-11">명제 4.8</a> 뒤의 설명)와 같다. 한 변을 $c$배 하면 부피는 $|c|$배가 되고, 층밀림 $R_j \mapsto R_j + cR_i$는 밑면과 높이를 그대로 두며, 맞바꾸기는 평행다면체를 바꾸지 않는다. <a href="ch11.html#c11-25">명제 4.19</a>에 의해 $|\det|$도 정확히 같은 방식으로 바뀌고, 단위정육면체의 부피는 $1 = \det(I_n)$이다. ($\mathbb{R}^n$의 부피를 정의해야 완전한 증명이 되며, 이는 이 강의의 범위를 넘는다.)</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>For $v_1, \dots, v_n \in \mathbb{R}^n$,</p>
+        <div class="math-display">$$\operatorname{volume}\bigl(P(v_1, \dots, v_n)\bigr)$$</div>
+        <div class="math-display">$$= \left|\det \begin{bmatrix} \text{—}\, v_1^t \,\text{—} \\ \vdots \\ \text{—}\, v_n^t \,\text{—} \end{bmatrix}\right|.$$</div>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="Proof" data-hide="Hide Proof">
+        <span class="arrow">&#9654;</span> Proof
+      </button>
+      <div class="en-proof-content">
+        <p><em>Reason:</em> The same as for $n = 2$ (after Prop 4.8). Scaling one side by $c$ multiplies the volume by $|c|$; a shear $R_j \mapsto R_j + cR_i$ keeps the base and the height; a swap does not change the parallelotope. By Prop 4.19, $|\det|$ changes in exactly the same way, and the unit cube has volume $1 = \det(I_n)$. (A full proof needs a definition of volume in $\mathbb{R}^n$ and is beyond this course.)</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ Unit 4.2 notes · p.5 ═══════════ -->
+
+<div class="card exam-card" id="c12-16">
+  <div class="card-head">
+    <span class="exam-num">EXAM 4.33</span>
+    <span class="exam-title">평행육면체의 부피 계산 <em>Computing the Volume of a Parallelepiped</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>(FIS §4.3) $v_1 = (1, -2, 1)$, $v_2 = (1, 0, -1)$, $v_3 = (1, 1, 1)$이 이루는 평행육면체의 부피는</p>
+        <div class="math-display">$$\left|\det \begin{bmatrix} 1 &amp; -2 &amp; 1 \\ 1 &amp; 0 &amp; -1 \\ 1 &amp; 1 &amp; 1 \end{bmatrix}\right|$$</div>
+        <div class="math-display">$$= \biggl|\, 1\begin{vmatrix} 0 &amp; -1 \\ 1 &amp; 1 \end{vmatrix} - (-2)\begin{vmatrix} 1 &amp; -1 \\ 1 &amp; 1 \end{vmatrix} + 1\begin{vmatrix} 1 &amp; 0 \\ 1 &amp; 1 \end{vmatrix} \,\biggr|$$</div>
+        <div class="math-display">$$= |1 \cdot 1 + 2 \cdot 2 + 1 \cdot 1| = \boxed{6}$$</div>
+        <p>이다.</p>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>(FIS §4.3) The parallelepiped formed by $v_1 = (1, -2, 1)$, $v_2 = (1, 0, -1)$, $v_3 = (1, 1, 1)$ has volume</p>
+        <div class="math-display">$$\left|\det \begin{bmatrix} 1 &amp; -2 &amp; 1 \\ 1 &amp; 0 &amp; -1 \\ 1 &amp; 1 &amp; 1 \end{bmatrix}\right|$$</div>
+        <div class="math-display">$$= \biggl|\, 1\begin{vmatrix} 0 &amp; -1 \\ 1 &amp; 1 \end{vmatrix} - (-2)\begin{vmatrix} 1 &amp; -1 \\ 1 &amp; 1 \end{vmatrix} + 1\begin{vmatrix} 1 &amp; 0 \\ 1 &amp; 1 \end{vmatrix} \,\biggr|$$</div>
+        <div class="math-display">$$= |1 \cdot 1 + 2 \cdot 2 + 1 \cdot 1| = \boxed{6}.$$</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card rem-card" id="c12-17">
+  <div class="card-head">
+    <span class="rem-num">REM 4.34</span>
+    <span class="rem-title">L<sub>A</sub>는 부피를 |det(A)|배 한다 <em>L<sub>A</sub> Multiplies Volumes by |det(A)|</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>(사상 $L_A$에 대한 $\det$의 의미) $A \in M_n(\mathbb{R})$라 하자. $A$의 열은 $L_A(e_1), \dots, L_A(e_n)$이므로, $L_A$는 단위정육면체 $P(e_1, \dots, e_n)$을 $A$의 열들이 이루는 평행다면체로 보내고, 그 부피는 $|\det(A^t)| = |\det(A)|$이다. 따라서</p>
+        <div class="math-display">$$L_A\text{는 부피를 } |\det(A)|\text{배 한다.}$$</div>
+        <p>이것으로 <a href="#c12-5">정리 4.25</a>($L_B$를 한 뒤 $L_A$를 하면 배율이 곱해진다)와 <a href="#c12-1">정리 4.22</a>($\det(A) = 0$인 것은 정확히 $L_A$가 정육면체를 납작하게 만들 때이다)도 설명된다.</p>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>(what det means for the map $L_A$) Let $A \in M_n(\mathbb{R})$. The columns of $A$ are $L_A(e_1), \dots, L_A(e_n)$, so $L_A$ sends the unit cube $P(e_1, \dots, e_n)$ to the parallelotope formed by the columns of $A$, which has volume $|\det(A^t)| = |\det(A)|$. So</p>
+        <div class="math-display">$$L_A \text{ multiplies volumes by the factor } |\det(A)|.$$</div>
+        <p>This also explains Thm 4.25 (do $L_B$, then $L_A$: the factors multiply) and Thm 4.22 ($\det(A) = 0$ exactly when $L_A$ flattens the cube).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ Unit 4.2 notes · p.6 ═══════════ -->
+
+<div class="card rem-card" id="c12-18">
+  <div class="card-head">
+    <span class="rem-num">SUMMARY 4.35</span>
+    <span class="rem-title">4단원 요약 <em>Summary of Unit 4</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>(4단원) $A, B \in M_n(\mathbb{R})$라 하자.</p>
+        <p><strong>$\det(A)$ 계산하기:</strong></p>
+        <p>• $n = 2$: $ad - bc$ (정의 4.2);</p>
+        <p>• 아무 행이나 열을 따른 여인수 전개, 0이 많은 줄이 가장 좋다(정리 4.13);</p>
+        <p>• 맞바꾸기와 꺼낸 인수를 기록하면서 상삼각행렬로 행 소거하기(전략 4.20);</p>
+        <p>• 삼각행렬: 대각성분의 곱(명제 4.15).</p>
+        <p><strong>성질:</strong></p>
+        <p>• 각 행(그리고 각 열)에 대하여 선형; 같은 두 행이 있으면 $0$; 맞바꾸면 부호가 바뀐다;</p>
+        <p>• $\det(I_n) = 1$, $\det(A^t) = \det(A)$, $\det(AB) = \det(A)\det(B)$, $\det(A^{-1}) = 1/\det(A)$;</p>
+        <p>• 닮은 행렬은 행렬식이 같으므로, $T \in \mathcal{L}(V)$에 대하여 $\det(T)$가 잘 정의된다;</p>
+        <p>• 일반적으로 $\det(A + B) \neq \det(A) + \det(B)$이고 $\det(cA) = c^n\det(A) \neq c\det(A)$.</p>
+        <p><strong>가역성</strong>(정리 3.32와 정리 4.22): 다음은 동치이다.</p>
+        <div class="math-display">$$A\text{가 가역} \iff \operatorname{rk}(A) = n$$</div>
+        <div class="math-display">$$\iff \operatorname{rref}(A) = I_n$$</div>
+        <div class="math-display">$$\iff A\text{가 기본행렬들의 곱}$$</div>
+        <div class="math-display">$$\iff \det(A) \neq 0$$</div>
+        <p><strong>기하:</strong> $|\det(A)|$는 $A$의 행들(또는 열들)이 이루는 평행다면체의 부피이고, $L_A$는 부피를 $|\det(A)|$배 한다.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="증명 보기" data-hide="증명 접기">
+        <span class="arrow">&#9654;</span> 증명 보기
+      </button>
+      <div class="proof-content">
+        <p>요약의 항목은 대부분 앞의 카드이다.</p>
+        <p><strong>계산:</strong> <a href="ch11.html#c11-3">정의 4.2</a>, <a href="ch11.html#c11-17">정리 4.13</a>, <a href="ch11.html#c11-26">전략 4.20</a>, <a href="ch11.html#c11-20">명제 4.15</a>.</p>
+        <p><strong>성질:</strong> 행에 대한 선형성·같은 두 행·맞바꾸기, $\det(I_n) = 1$, $\det(A^t) = \det(A)$와 열에 대한 같은 성질은 <a href="ch11.html#c11-22">정리 4.16</a>, $\det(AB) = \det(A)\det(B)$는 <a href="#c12-5">정리 4.25</a>, $\det(A^{-1})$은 <a href="#c12-8">따름정리 4.27</a>, 닮은 행렬과 $\det(T)$는 <a href="#c12-10">따름정리 4.28</a>과 <a href="#c12-11">정의 4.29</a>, $\det(A + B)$는 <a href="ch11.html#c11-8">경고 4.6</a>이다.</p>
+        <p>새로 나온 것은 $\det(cA) = c^n\det(A)$뿐이다. $cA$의 각 행은 $A$의 행에 $c$를 곱한 것이므로, 정리 4.16 (1)(행에 대한 선형성)로 $n$개의 행에서 $c$를 하나씩 꺼내면 $\det(cA) = c^n\det(A)$이다. 예를 들어 $\det(2I_2) = 4 \neq 2 = 2\det(I_2)$이다.</p>
+        <p><strong>가역성:</strong> 정리 3.32는 아직 이 사이트에 없으므로 고리를 직접 잇는다.</p>
+        <p>(i) $A$가 가역 $\iff \operatorname{rk}(A) = n$은 <a href="ch07.html#c7-16">주의 2.48</a>이다($\operatorname{rk}(A) := \operatorname{rk}(L_A)$).</p>
+        <p>(ii) $\operatorname{rk}(A) = n \iff \operatorname{rref}(A) = I_n$: <a href="ch10.html#c10-12">명제 3.30</a>에 의해 $\operatorname{rk}(A)$는 $\operatorname{rref}(A)$의 피벗 개수이다. $\operatorname{rref}(A) = I_n$이면 피벗이 $n$개이다. 역으로 피벗이 $n$개이면 모든 행에 피벗이 있고, <a href="ch09.html#c9-12">정의 3.9</a> (c)에 의해 피벗의 열 번호가 순증가하므로 $i$번째 피벗이 $i$열에 있다. 그러면 (b)(c)에 의해 $\operatorname{rref}(A) = I_n$이다.</p>
+        <p>(iii) $\operatorname{rref}(A) = I_n \iff A$가 기본행렬들의 곱: $\operatorname{rref}(A) = I_n$이면 <a href="ch10.html#c10-7">따름정리 3.27</a>에 의해 $I_n = E_k \cdots E_1A$이므로 $A = E_1^{-1} \cdots E_k^{-1}$이고, <a href="ch10.html#c10-6">명제 3.26</a>에 의해 각 $E_i^{-1}$은 기본행렬이다. 역으로 기본행렬들의 곱은 가역이므로(명제 3.26과 <a href="ch07.html#c7-18">주의 2.50</a>) (i)(ii)에 의해 $\operatorname{rref}(A) = I_n$이다.</p>
+        <p>(iv) $A$가 가역 $\iff \det(A) \neq 0$은 <a href="#c12-1">정리 4.22</a>이다.</p>
+        <p><strong>기하:</strong> 행에 대해서는 <a href="#c12-15">명제 4.32</a>, 열에 대해서는 $\det(A^t) = \det(A)$를 함께 쓰면 되고, $L_A$의 배율은 <a href="#c12-17">주의 4.34</a>이다.</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>(Unit 4) Let $A, B \in M_n(\mathbb{R})$.</p>
+        <p><strong>Computing $\det(A)$:</strong></p>
+        <p>• $n = 2$: $ad - bc$ (Def 4.2);</p>
+        <p>• cofactor expansion along any row or column, best one with many zeros (Thm 4.13);</p>
+        <p>• row reduction to an upper triangular matrix, tracking swaps and factors (Strategy 4.20);</p>
+        <p>• triangular matrix: product of the diagonal entries (Prop 4.15).</p>
+        <p><strong>Properties:</strong></p>
+        <p>• linear in each row (and each column); equal rows give $0$; a swap changes the sign;</p>
+        <p>• $\det(I_n) = 1$, $\det(A^t) = \det(A)$, $\det(AB) = \det(A)\det(B)$, $\det(A^{-1}) = 1/\det(A)$;</p>
+        <p>• similar matrices have the same determinant, so $\det(T)$ makes sense for $T \in \mathcal{L}(V)$;</p>
+        <p>• in general $\det(A + B) \neq \det(A) + \det(B)$ and $\det(cA) = c^n\det(A) \neq c\det(A)$.</p>
+        <p><strong>Invertibility</strong> (Thm 3.32 and Thm 4.22): the following are equivalent.</p>
+        <div class="math-display">$$A \text{ is invertible} \iff \operatorname{rk}(A) = n$$</div>
+        <div class="math-display">$$\iff \operatorname{rref}(A) = I_n$$</div>
+        <div class="math-display">$$\iff A \text{ is a product of}$$</div>
+        <div class="math-display">$$\text{elementary matrices} \iff \det(A) \neq 0.$$</div>
+        <p><strong>Geometry:</strong> $|\det(A)|$ is the volume of the parallelotope formed by the rows (or columns) of $A$, and $L_A$ multiplies volumes by $|\det(A)|$.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="Proof" data-hide="Hide Proof">
+        <span class="arrow">&#9654;</span> Proof
+      </button>
+      <div class="en-proof-content">
+        <p>Most items of the summary are earlier cards.</p>
+        <p><strong>Computing:</strong> <a href="ch11.html#c11-3">Def 4.2</a>, <a href="ch11.html#c11-17">Thm 4.13</a>, <a href="ch11.html#c11-26">Strategy 4.20</a>, <a href="ch11.html#c11-20">Prop 4.15</a>.</p>
+        <p><strong>Properties:</strong> linearity in rows, equal rows, swaps, $\det(I_n) = 1$, $\det(A^t) = \det(A)$ and the same properties for columns are <a href="ch11.html#c11-22">Thm 4.16</a>; $\det(AB) = \det(A)\det(B)$ is <a href="#c12-5">Thm 4.25</a>; $\det(A^{-1})$ is <a href="#c12-8">Cor 4.27</a>; similar matrices and $\det(T)$ are <a href="#c12-10">Cor 4.28</a> and <a href="#c12-11">Def 4.29</a>; $\det(A + B)$ is <a href="ch11.html#c11-8">Warning 4.6</a>.</p>
+        <p>The only new fact is $\det(cA) = c^n\det(A)$. Each row of $cA$ is $c$ times a row of $A$, so pulling $c$ out of each of the $n$ rows by Thm 4.16 (1) (linearity in rows) gives $\det(cA) = c^n\det(A)$. For instance, $\det(2I_2) = 4 \neq 2 = 2\det(I_2)$.</p>
+        <p><strong>Invertibility:</strong> Thm 3.32 is not on this site yet, so we link the chain directly.</p>
+        <p>(i) $A$ invertible $\iff \operatorname{rk}(A) = n$ is <a href="ch07.html#c7-16">Rmk 2.48</a> (with $\operatorname{rk}(A) := \operatorname{rk}(L_A)$).</p>
+        <p>(ii) $\operatorname{rk}(A) = n \iff \operatorname{rref}(A) = I_n$: by <a href="ch10.html#c10-12">Prop 3.30</a>, $\operatorname{rk}(A)$ is the number of pivots of $\operatorname{rref}(A)$. If $\operatorname{rref}(A) = I_n$, there are $n$ pivots. Conversely, with $n$ pivots every row has one, and by <a href="ch09.html#c9-12">Def 3.9</a> (c) their columns strictly increase, so the $i$th pivot is in column $i$; then $\operatorname{rref}(A) = I_n$ by (b)(c).</p>
+        <p>(iii) $\operatorname{rref}(A) = I_n \iff A$ is a product of elementary matrices: if $\operatorname{rref}(A) = I_n$, then $I_n = E_k \cdots E_1A$ by <a href="ch10.html#c10-7">Cor 3.27</a>, so $A = E_1^{-1} \cdots E_k^{-1}$, and each $E_i^{-1}$ is elementary by <a href="ch10.html#c10-6">Prop 3.26</a>. Conversely, a product of elementary matrices is invertible (Prop 3.26 and <a href="ch07.html#c7-18">Rmk 2.50</a>), so $\operatorname{rref}(A) = I_n$ by (i)(ii).</p>
+        <p>(iv) $A$ invertible $\iff \det(A) \neq 0$ is <a href="#c12-1">Thm 4.22</a>.</p>
+        <p><strong>Geometry:</strong> for rows this is <a href="#c12-15">Prop 4.32</a>, for columns combine it with $\det(A^t) = \det(A)$; the factor of $L_A$ is <a href="#c12-17">Rmk 4.34</a>.</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-title"><h2>Extra: a formula for A⁻¹, and Cramer’s rule · 덧붙임: 역행렬 공식과 크래머 공식</h2></div>
+
+<div class="card note-card" id="note12-4">
+  <div class="card-head">
+    <span class="note-num">NOTE</span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p><strong>동기:</strong> <a href="ch11.html#c11-6">명제 4.5</a>는 $n = 2$일 때 $A^{-1}$의 공식을 준다. 모든 $n$에 대해서도 그런 공식이 있을까?</p>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p><strong>Motivation:</strong> Prop 4.5 gives a formula for $A^{-1}$ when $n = 2$. Is there one for every $n$?</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card def-card" id="c12-19">
+  <div class="card-head">
+    <span class="def-num">DEF 4.36</span>
+    <span class="def-title">수반행렬 <em>The Adjugate</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>$A \in M_n(\mathbb{R})$라 하자. $A$의 <strong>수반행렬</strong>(adjugate, 고전적 수반(classical adjoint))은 다음과 같이 정의되는 행렬 $\operatorname{adj}(A) \in M_n(\mathbb{R})$이다.</p>
+        <div class="math-display">$$\operatorname{adj}(A)_{ij} := (-1)^{i+j}\det(\tilde{A}_{ji})$$</div>
+        <p>($A_{ji}$의 여인수이다. 첨자가 뒤바뀐 것, 즉 <strong>전치</strong>에 주의하라.)</p>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>Let $A \in M_n(\mathbb{R})$. The <strong>adjugate</strong> (or <strong>classical adjoint</strong>) of $A$ is the matrix $\operatorname{adj}(A) \in M_n(\mathbb{R})$ with</p>
+        <div class="math-display">$$\operatorname{adj}(A)_{ij} := (-1)^{i+j}\det(\tilde{A}_{ji})$$</div>
+        <p>(the cofactor of $A_{ji}$; note the <strong>transpose</strong>).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ Unit 4.2 notes · p.7 ═══════════ -->
+
+<div class="card thm-card" id="c12-20">
+  <div class="card-head">
+    <span class="thm-num">THM 4.37</span>
+    <span class="thm-title">수반행렬로 쓴 역행렬 공식 <em>The Inverse via the Adjugate</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>모든 $A \in M_n(\mathbb{R})$에 대하여 $A\operatorname{adj}(A) = \operatorname{adj}(A)\,A = \det(A)\,I_n$이다. 따라서 $A$가 가역이면</p>
+        <div class="math-display">$$A^{-1} = \frac{1}{\det(A)}\operatorname{adj}(A)$$</div>
+        <p>이다.</p>
+        <p>(증명은 요구하지 않는다: FIS §4.3, 고전적 수반에 관한 연습문제.) $n = 2$이면 이것은 <a href="ch11.html#c11-6">명제 4.5</a>이다.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="증명 보기" data-hide="증명 접기">
+        <span class="arrow">&#9654;</span> 증명 보기
+      </button>
+      <div class="proof-content">
+        <p>강의에서는 증명을 요구하지 않는다. 아래는 참고용 증명이다. 정의 4.36은 $n \ge 2$일 때 뜻이 있으므로($\tilde{A}_{ji} \in M_{n-1}(\mathbb{R})$) $n \ge 2$라 하자. (관례 $\operatorname{adj}([a]) := [1]$을 쓰면 $n = 1$일 때는 $[a][1] = [1][a] = aI_1$이다.)</p>
+        <p><strong>$A\operatorname{adj}(A) = \det(A)I_n$.</strong> 행렬곱의 정의와 <a href="#c12-19">정의 4.36</a>에 의해</p>
+        <div class="math-display">$$(A\operatorname{adj}(A))_{ik} = \sum_{j=1}^{n} A_{ij}\operatorname{adj}(A)_{jk}$$</div>
+        <div class="math-display">$$= \sum_{j=1}^{n} (-1)^{k+j}A_{ij}\det(\tilde{A}_{kj})$$</div>
+        <p>이다. $i = k$이면 이것은 $k$행을 따른 전개(<a href="ch11.html#c11-17">정리 4.13</a>)이므로 $\det(A)$이다. $i \neq k$이면 $A$의 $k$행을 $i$행으로 바꾼 행렬을 $A'$이라 하자. $A'$에서 $k$행을 지우면 $A$에서 $k$행을 지운 것과 같으므로 $\tilde{A}'_{kj} = \tilde{A}_{kj}$이고, $A'_{kj} = A_{ij}$이다. 따라서 위의 합은 $A'$을 $k$행을 따라 전개한 $\det(A')$이다. $A'$은 $i$행과 $k$행이 같으므로 <a href="ch11.html#c11-22">정리 4.16</a> (2)에 의해 $\det(A') = 0$이다.</p>
+        <p><strong>$\operatorname{adj}(A)\,A = \det(A)I_n$.</strong> 마찬가지로</p>
+        <div class="math-display">$$(\operatorname{adj}(A)\,A)_{ik} = \sum_{j=1}^{n} (-1)^{i+j}\det(\tilde{A}_{ji})A_{jk}$$</div>
+        <p>이다. $i = k$이면 이것은 $i$열을 따른 전개(정리 4.13)이므로 $\det(A)$이다. $i \neq k$이면 $A$의 $i$열을 $k$열로 바꾼 행렬을 $A''$이라 하자. $\tilde{A}''_{ji} = \tilde{A}_{ji}$이고 $A''_{ji} = A_{jk}$이므로 위의 합은 $A''$을 $i$열을 따라 전개한 $\det(A'')$이다. $A''$은 두 열이 같으므로 정리 4.16 (4)(열에 대해서도 (2)가 성립)에 의해 $\det(A'') = 0$이다.</p>
+        <p><strong>역행렬.</strong> $A$가 가역이면 <a href="#c12-1">정리 4.22</a>에 의해 $\det(A) \neq 0$이다. $B := \frac{1}{\det(A)}\operatorname{adj}(A)$라 하면 $AB = I_n$이므로 <a href="ch07.html#c7-17">주의 2.49</a> (1)에 의해 $A^{-1} = B$이다.</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>For every $A \in M_n(\mathbb{R})$, $A\operatorname{adj}(A) = \operatorname{adj}(A)\,A = \det(A)\,I_n$. So if $A$ is invertible,</p>
+        <div class="math-display">$$A^{-1} = \frac{1}{\det(A)}\operatorname{adj}(A).$$</div>
+        <p>(Pf, not required: FIS §4.3, exercises on the classical adjoint.) For $n = 2$ this is Prop 4.5.</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="Proof" data-hide="Hide Proof">
+        <span class="arrow">&#9654;</span> Proof
+      </button>
+      <div class="en-proof-content">
+        <p>The course does not require a proof. Here is one for reference. Def 4.36 needs $n \ge 2$ ($\tilde{A}_{ji} \in M_{n-1}(\mathbb{R})$), so let $n \ge 2$. (With the usual convention $\operatorname{adj}([a]) := [1]$, the case $n = 1$ reads $[a][1] = [1][a] = aI_1$.)</p>
+        <p><strong>$A\operatorname{adj}(A) = \det(A)I_n$.</strong> By the definition of the matrix product and <a href="#c12-19">Def 4.36</a>,</p>
+        <div class="math-display">$$(A\operatorname{adj}(A))_{ik} = \sum_{j=1}^{n} A_{ij}\operatorname{adj}(A)_{jk}$$</div>
+        <div class="math-display">$$= \sum_{j=1}^{n} (-1)^{k+j}A_{ij}\det(\tilde{A}_{kj}).$$</div>
+        <p>If $i = k$, this is the expansion along row $k$ (<a href="ch11.html#c11-17">Thm 4.13</a>), so it equals $\det(A)$. If $i \neq k$, let $A'$ be $A$ with row $k$ replaced by row $i$. Deleting row $k$ from $A'$ gives the same as deleting it from $A$, so $\tilde{A}'_{kj} = \tilde{A}_{kj}$, and $A'_{kj} = A_{ij}$. Hence the sum is the expansion of $\det(A')$ along row $k$. Rows $i$ and $k$ of $A'$ are equal, so $\det(A') = 0$ by <a href="ch11.html#c11-22">Thm 4.16</a> (2).</p>
+        <p><strong>$\operatorname{adj}(A)\,A = \det(A)I_n$.</strong> Likewise,</p>
+        <div class="math-display">$$(\operatorname{adj}(A)\,A)_{ik} = \sum_{j=1}^{n} (-1)^{i+j}\det(\tilde{A}_{ji})A_{jk}.$$</div>
+        <p>If $i = k$, this is the expansion along column $i$ (Thm 4.13), so it equals $\det(A)$. If $i \neq k$, let $A''$ be $A$ with column $i$ replaced by column $k$. Then $\tilde{A}''_{ji} = \tilde{A}_{ji}$ and $A''_{ji} = A_{jk}$, so the sum is the expansion of $\det(A'')$ along column $i$. Two columns of $A''$ are equal, so $\det(A'') = 0$ by Thm 4.16 (4) ((2) also holds for columns).</p>
+        <p><strong>The inverse.</strong> If $A$ is invertible, $\det(A) \neq 0$ by <a href="#c12-1">Thm 4.22</a>. With $B := \frac{1}{\det(A)}\operatorname{adj}(A)$ we get $AB = I_n$, so $A^{-1} = B$ by <a href="ch07.html#c7-17">Rmk 2.49</a> (1).</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card exam-card" id="c12-21">
+  <div class="card-head">
+    <span class="exam-num">EXAM 4.38</span>
+    <span class="exam-title">수반행렬로 3×3 역행렬 구하기 <em>Computing a 3×3 Inverse via the Adjugate</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>(예시 3.34 다시) $A = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 5 &amp; 3 \\ 1 &amp; 0 &amp; 8 \end{bmatrix}$이고 $\det(A) = -1$이다(<a href="#c12-2">예시 4.23</a>). 여인수 $C_{ij} = (-1)^{i+j}\det(\tilde{A}_{ij})$는 다음과 같다.</p>
+        <p>$C_{11} = \begin{vmatrix} 5 &amp; 3 \\ 0 &amp; 8 \end{vmatrix} = 40$, &nbsp; $C_{12} = -\begin{vmatrix} 2 &amp; 3 \\ 1 &amp; 8 \end{vmatrix} = -13$, &nbsp; $C_{13} = \begin{vmatrix} 2 &amp; 5 \\ 1 &amp; 0 \end{vmatrix} = -5$,</p>
+        <p>$C_{21} = -\begin{vmatrix} 2 &amp; 3 \\ 0 &amp; 8 \end{vmatrix} = -16$, &nbsp; $C_{22} = \begin{vmatrix} 1 &amp; 3 \\ 1 &amp; 8 \end{vmatrix} = 5$, &nbsp; $C_{23} = -\begin{vmatrix} 1 &amp; 2 \\ 1 &amp; 0 \end{vmatrix} = 2$,</p>
+        <p>$C_{31} = \begin{vmatrix} 2 &amp; 3 \\ 5 &amp; 3 \end{vmatrix} = -9$, &nbsp; $C_{32} = -\begin{vmatrix} 1 &amp; 3 \\ 2 &amp; 3 \end{vmatrix} = 3$, &nbsp; $C_{33} = \begin{vmatrix} 1 &amp; 2 \\ 2 &amp; 5 \end{vmatrix} = 1$.</p>
+        <p>여인수들의 행렬을 전치하면</p>
+        <div class="math-display">$$\operatorname{adj}(A) = \begin{bmatrix} 40 &amp; -16 &amp; -9 \\ -13 &amp; 5 &amp; 3 \\ -5 &amp; 2 &amp; 1 \end{bmatrix},$$</div>
+        <div class="math-display">$$A^{-1} = \frac{1}{-1}\operatorname{adj}(A) = \boxed{\begin{bmatrix} -40 &amp; 16 &amp; 9 \\ 13 &amp; -5 &amp; -3 \\ 5 &amp; -2 &amp; -1 \end{bmatrix}}$$</div>
+        <p>이고, 예시 3.34와 같은 답이다. ✓</p>
+        <p><em>참고:</em> 이 방법에는 크기 $n - 1$인 행렬식이 $n^2$개 필요하다. $n \ge 4$이면 알고리즘 3.33이 훨씬 빠르다.</p>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>(Ex 3.34 again) $A = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 2 &amp; 5 &amp; 3 \\ 1 &amp; 0 &amp; 8 \end{bmatrix}$, with $\det(A) = -1$ (Ex 4.23). The cofactors $C_{ij} = (-1)^{i+j}\det(\tilde{A}_{ij})$ are</p>
+        <p>$C_{11} = \begin{vmatrix} 5 &amp; 3 \\ 0 &amp; 8 \end{vmatrix} = 40$, &nbsp; $C_{12} = -\begin{vmatrix} 2 &amp; 3 \\ 1 &amp; 8 \end{vmatrix} = -13$, &nbsp; $C_{13} = \begin{vmatrix} 2 &amp; 5 \\ 1 &amp; 0 \end{vmatrix} = -5$,</p>
+        <p>$C_{21} = -\begin{vmatrix} 2 &amp; 3 \\ 0 &amp; 8 \end{vmatrix} = -16$, &nbsp; $C_{22} = \begin{vmatrix} 1 &amp; 3 \\ 1 &amp; 8 \end{vmatrix} = 5$, &nbsp; $C_{23} = -\begin{vmatrix} 1 &amp; 2 \\ 1 &amp; 0 \end{vmatrix} = 2$,</p>
+        <p>$C_{31} = \begin{vmatrix} 2 &amp; 3 \\ 5 &amp; 3 \end{vmatrix} = -9$, &nbsp; $C_{32} = -\begin{vmatrix} 1 &amp; 3 \\ 2 &amp; 3 \end{vmatrix} = 3$, &nbsp; $C_{33} = \begin{vmatrix} 1 &amp; 2 \\ 2 &amp; 5 \end{vmatrix} = 1$.</p>
+        <p>Transposing the matrix of cofactors,</p>
+        <div class="math-display">$$\operatorname{adj}(A) = \begin{bmatrix} 40 &amp; -16 &amp; -9 \\ -13 &amp; 5 &amp; 3 \\ -5 &amp; 2 &amp; 1 \end{bmatrix},$$</div>
+        <div class="math-display">$$A^{-1} = \frac{1}{-1}\operatorname{adj}(A) = \boxed{\begin{bmatrix} -40 &amp; 16 &amp; 9 \\ 13 &amp; -5 &amp; -3 \\ 5 &amp; -2 &amp; -1 \end{bmatrix}},$$</div>
+        <p>the same answer as in Ex 3.34. ✓</p>
+        <p><em>Note:</em> this needs $n^2$ determinants of size $n - 1$. For $n \ge 4$, Algorithm 3.33 is much faster.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ Unit 4.2 notes · p.8 ═══════════ -->
+
+<div class="card thm-card" id="c12-22">
+  <div class="card-head">
+    <span class="thm-num">THM 4.39</span>
+    <span class="thm-title">크래머 공식 <em>Cramer’s Rule</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>(크래머 공식) $A \in M_n(\mathbb{R})$가 $\det(A) \neq 0$을 만족하고 $b \in \mathbb{R}^n$이라 하자. 그러면 $Ax = b$의 유일한 해 $x = (x_1, \dots, x_n)$은</p>
+        <div class="math-display">$$x_k = \frac{\det(M_k)}{\det(A)} \qquad (k = 1, \dots, n)$$</div>
+        <p>로 주어진다. 여기서 $M_k$는 $A$의 $k$열을 $b$로 바꾼 행렬이다.</p>
+        <p>(증명은 요구하지 않는다: FIS 정리 4.9.)</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="증명 보기" data-hide="증명 접기">
+        <span class="arrow">&#9654;</span> 증명 보기
+      </button>
+      <div class="proof-content">
+        <p>강의에서는 증명을 요구하지 않는다. 아래는 참고용 증명이다.</p>
+        <p><strong>유일한 해.</strong> $\det(A) \neq 0$이므로 <a href="#c12-1">정리 4.22</a>에 의해 $A$는 가역이다. $Ax = b$이면 $x = A^{-1}Ax = A^{-1}b$이고, 역으로 $A(A^{-1}b) = b$이므로 해는 $x = A^{-1}b$ 하나뿐이다.</p>
+        <p><strong>공식.</strong> $X_k$를 $I_n$의 $k$열을 $x$로 바꾼 행렬이라 하자. 즉 $X_k$의 열은 $e_1, \dots, e_{k-1}, x, e_{k+1}, \dots, e_n$이다. 행렬곱의 정의에 의해 $AX_k$의 $j$열은 $A$와 $X_k$의 $j$열의 곱이므로, $j \neq k$이면 $Ae_j = A$의 $j$열이고 $j = k$이면 $Ax = b$이다. 따라서 $AX_k = M_k$이다.</p>
+        <p>$X_k$의 $k$행은 $(0, \dots, 0, x_k, 0, \dots, 0)$($x_k$는 $k$번째 자리)이다. $n \ge 2$이면 $k$행을 따라 전개하여(<a href="ch11.html#c11-17">정리 4.13</a>) $X_k$에서 $k$행과 $k$열을 지운 행렬을 $Y$라 할 때 $\det(X_k) = (-1)^{k+k}x_k\det(Y)$이고, $Y = I_{n-1}$이므로 $\det(X_k) = x_k$이다(<a href="ch11.html#c11-20">명제 4.15</a>). $n = 1$이면 $X_1 = [x_1]$이므로 바로 $\det(X_1) = x_1$이다.</p>
+        <p>그러면 <a href="#c12-5">정리 4.25</a>에 의해 $\det(M_k) = \det(AX_k) = \det(A)\det(X_k) = \det(A)\,x_k$이고, $\det(A) \neq 0$이므로 $x_k = \det(M_k)/\det(A)$이다.</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>(Cramer’s rule) Let $A \in M_n(\mathbb{R})$ with $\det(A) \neq 0$ and $b \in \mathbb{R}^n$. Then the unique solution $x = (x_1, \dots, x_n)$ of $Ax = b$ is given by</p>
+        <div class="math-display">$$x_k = \frac{\det(M_k)}{\det(A)} \qquad (k = 1, \dots, n),$$</div>
+        <p>where $M_k$ is the matrix obtained from $A$ by replacing column $k$ with $b$.</p>
+        <p>(Pf, not required: FIS Thm 4.9.)</p>
+      </div>
+      <button class="proof-toggle" onclick="toggleProof(this)" data-show="Proof" data-hide="Hide Proof">
+        <span class="arrow">&#9654;</span> Proof
+      </button>
+      <div class="en-proof-content">
+        <p>The course does not require a proof. Here is one for reference.</p>
+        <p><strong>Unique solution.</strong> Since $\det(A) \neq 0$, $A$ is invertible by <a href="#c12-1">Thm 4.22</a>. If $Ax = b$, then $x = A^{-1}Ax = A^{-1}b$; conversely $A(A^{-1}b) = b$. So $x = A^{-1}b$ is the only solution.</p>
+        <p><strong>The formula.</strong> Let $X_k$ be $I_n$ with column $k$ replaced by $x$, i.e., the matrix with columns $e_1, \dots, e_{k-1}, x, e_{k+1}, \dots, e_n$. By the definition of the matrix product, column $j$ of $AX_k$ is $A$ times column $j$ of $X_k$: for $j \neq k$ it is $Ae_j$, column $j$ of $A$, and for $j = k$ it is $Ax = b$. Hence $AX_k = M_k$.</p>
+        <p>Row $k$ of $X_k$ is $(0, \dots, 0, x_k, 0, \dots, 0)$ with $x_k$ in position $k$. For $n \ge 2$, expanding along row $k$ (<a href="ch11.html#c11-17">Thm 4.13</a>) gives $\det(X_k) = (-1)^{k+k}x_k\det(Y)$, where $Y$ is $X_k$ with row $k$ and column $k$ deleted; $Y = I_{n-1}$, so $\det(X_k) = x_k$ (<a href="ch11.html#c11-20">Prop 4.15</a>). For $n = 1$, $X_1 = [x_1]$, so $\det(X_1) = x_1$ directly.</p>
+        <p>Then by <a href="#c12-5">Thm 4.25</a>, $\det(M_k) = \det(AX_k) = \det(A)\det(X_k) = \det(A)\,x_k$, and since $\det(A) \neq 0$, $x_k = \det(M_k)/\det(A)$.</p>
+        <div class="qed">□</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card exam-card" id="c12-23">
+  <div class="card-head">
+    <span class="exam-num">EXAM 4.40</span>
+    <span class="exam-title">크래머 공식으로 2×2 연립방정식 풀기 <em>Solving a 2×2 System by Cramer’s Rule</em></span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>$2x + y = 5$, $\;x + 3y = 5$를 풀어라.</p>
+        <p>여기서 $A = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 3 \end{bmatrix}$, $b = \begin{bmatrix} 5 \\ 5 \end{bmatrix}$, $\det(A) = 5 \neq 0$이므로</p>
+        <div class="math-display">$$x = \frac{1}{5}\begin{vmatrix} 5 &amp; 1 \\ 5 &amp; 3 \end{vmatrix} = \frac{15 - 5}{5} = \boxed{2},$$</div>
+        <div class="math-display">$$y = \frac{1}{5}\begin{vmatrix} 2 &amp; 5 \\ 1 &amp; 5 \end{vmatrix} = \frac{10 - 5}{5} = \boxed{1}$$</div>
+        <p>이다.</p>
+        <p class="fig-note">[원문에는 $b$로 바꾼 열이 빨간색으로 표시되어 있다.]</p>
+        <p><em>참고:</em> $n$이 크면 가우스 소거법이 크래머 공식보다 훨씬 빠르다.</p>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>Solve $2x + y = 5$, $\;x + 3y = 5$.</p>
+        <p>Here $A = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 3 \end{bmatrix}$, $b = \begin{bmatrix} 5 \\ 5 \end{bmatrix}$, $\det(A) = 5 \neq 0$, so</p>
+        <div class="math-display">$$x = \frac{1}{5}\begin{vmatrix} 5 &amp; 1 \\ 5 &amp; 3 \end{vmatrix} = \frac{15 - 5}{5} = \boxed{2},$$</div>
+        <div class="math-display">$$y = \frac{1}{5}\begin{vmatrix} 2 &amp; 5 \\ 1 &amp; 5 \end{vmatrix} = \frac{10 - 5}{5} = \boxed{1}.$$</div>
+        <p class="fig-note">[The replaced column ($b$) is printed in red in the notes.]</p>
+        <p><em>Note:</em> for large $n$, Gaussian elimination is much faster than Cramer’s rule.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card note-card" id="note12-99">
+  <div class="card-head">
+    <span class="note-num">NOTE</span>
+  </div>
+  <div class="card-body">
+    <div class="ko-panel">
+      <span class="panel-label ko-label">한국어</span>
+      <div class="formal">
+        <p>단원 노트 Unit 4.2(8쪽)의 끝인 예시 4.40까지 반영했다. 4단원은 여기서 끝난다(요약 4.35와 덧붙임). §4 자료가 더 오면 이 단원 끝에 이어 붙이고, 새 단원은 새 페이지로 만든다.</p>
+      </div>
+    </div>
+    <div class="en-panel" lang="en">
+      <span class="panel-label en-label">English</span>
+      <div class="en-formal">
+        <p>Updated through Ex 4.40, the end of the Unit 4.2 notes (8 pages). Unit 4 ends here (Summary 4.35 and the Extra section); further §4 material, if any, will be appended here, and a new unit gets a new page.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Ad: before footer -->
+<div style="text-align:center; margin: 2rem 0;">
+  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1269032424784987" data-ad-slot="auto" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div>
+    <a href="../index.html">홈</a>
+    <a href="../settheory/index.html">집합론</a>
+    <a href="../analysis2/index.html">해석학2</a>
+    <a href="index.html">선형대수학1 홈</a>
+    <a href="../la2/index.html">선형대수학2</a>
+    <a href="../numtheory/index.html">응용정수론</a>
+    <a href="../stewart/index.html">Stewart</a>
+    <a href="ch01.html">01</a>
+    <a href="ch02.html">02</a>
+    <a href="ch03.html">03</a>
+    <a href="ch04.html">04</a>
+    <a href="ch05.html">05</a>
+    <a href="ch06.html">06</a>
+    <a href="ch07.html">07</a>
+    <a href="ch08.html">08</a>
+    <a href="ch09.html">09</a>
+    <a href="ch10.html">10</a>
+    <a href="ch11.html">11</a>
+    <a href="ch12.html">12</a>
+    <a href="quiz1.html">퀴즈 복습·기출</a>
+    <a href="midterm.html">중간고사 기출</a>
+    <a href="../about.html">소개 About</a>
+    <a href="../privacy.html">개인정보처리방침 Privacy</a>
+    <a href="../disclaimer.html">면책조항 Disclaimer</a>
+  </div>
+  <p class="footer-copy">&copy; 2025&ndash;2026 DDALKKAK. All rights reserved.</p>
+  <p class="footer-desc">본 사이트는 교육 목적으로 제작되었습니다. This site is for educational purposes only.</p>
+</footer>
+
+<script src="common.js" defer></script>
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+</body>
+</html>

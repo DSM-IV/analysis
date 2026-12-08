@@ -98,6 +98,7 @@
 | ch09 | 3.1 연립일차방정식과 가우스 소거법 | §3.1 Systems of Linear Equations and Gaussian Elimination |
 | ch10 | 3.2 기본행렬, 계수, 역행렬 | §3.2 Elementary Matrices, Rank, and A⁻¹ |
 | ch11 | 4.1 행렬식: 정의와 계산 | §4.1 Determinants: Definition and Computation |
+| ch12 | 4.2 행렬식의 성질과 응용 | §4.2 Properties and Applications of Determinants |
 | identity map $I_V = \mathbb{1}_V$ | 항등사상 |
 | zero map $T_0$ (written $0 \in \mathcal{L}(V,W)$) | 영사상 |
 | linear operator ($T \in \mathcal{L}(V)$) | 선형연산자 |
@@ -173,3 +174,9 @@
 | shear | 층밀림 |
 | linear in each row | 각 행에 대하여 선형 |
 | Discovery / Warning / Strategy / Goal (labels) | 발견 / 경고 / 전략 / 목표 (배지 DISCOVERY / WARNING / STRATEGY / GOAL) |
+| multiplicative ($\det(AB) = \det A \det B$) | 곱을 보존한다 |
+| determinant of a linear operator $\det(T)$ | 선형연산자의 행렬식 |
+| adjugate (classical adjoint) $\operatorname{adj}(A)$ | 수반행렬 (첫 등장에 adjugate, 고전적 수반 병기) |
+| Cramer's rule | 크래머 공식 |
+| unit cube | 단위정육면체 |
+| Summary / Recall (labels) | 요약 / 복습 (배지 SUMMARY / RECALL) |
