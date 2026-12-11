@@ -180,3 +180,9 @@
 | Cramer's rule | 크래머 공식 |
 | unit cube | 단위정육면체 |
 | Summary / Recall (labels) | 요약 / 복습 (배지 SUMMARY / RECALL) |
+| algorithm (ALGORITHM 3.10, 3.33) | 알고리즘 (배지 ALGORITHM) |
+| forward pass / backward pass | 전진 과정 / 후진 과정 |
+| general solution | 일반해 |
+| homogeneous / inhomogeneous (system) | 동차 / 비동차 (연립방정식) |
+| translate (of a subspace), $x_p + \ker(A)$ | (부분공간의) 평행이동 |
+| row space / column space | 행공간 / 열공간 (행들·열들의 생성) |
