@@ -20,10 +20,13 @@
   store.marks = store.marks || {};
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* 무시 */ } };
 
-  const F = Object.assign({ unit: 'all', kind: 'all', status: 'all', order: 'seq' }, store.f || {});
+  const F = Object.assign({ unit: 'all', kind: 'all', status: 'all', order: 'seq', mode: 'type' }, store.f || {});
 
   // ── 덱 ──
   let deck = [], pos = 0, shown = 0, units = [];
+  let lastSubmit = 0, pendingEnter = false;
+  const typing = () => F.mode === 'type';
+  const canHover = window.matchMedia && matchMedia('(hover: hover)').matches;
 
   function matches(i) {
     const c = cards[i];
@@ -61,29 +64,28 @@
 
   function unitsOf(c) {
     // 펼침 단위: [결론] · 단계마다 (앞의 소제목·서술, 뒤의 상자 포함) · [끝 상자들]
-    const out = [];
-    if (c.answer) out.push('<div class="fc-answer"><b class="lbl">결론</b>' + c.answer + '</div>');
+    const out = [];   // { html, kind: 'answer' | 'step' | 'tail', no }
+    if (c.answer) out.push({ kind: 'answer', html: '<div class="fc-answer"><b class="lbl">결론</b>' + c.answer + '</div>' });
     let pre = '', n = 0;
     c.body.forEach(it => {
       if (it.t === 'h') pre += '<div class="fc-h">' + it.text + '</div>';
       else if (it.t === 'p') pre += '<div class="fc-p">' + it.text + '</div>';
       else if (it.t === 'b') {
         const box = '<div class="fc-box"><b class="lbl">' + it.label + '</b>' + it.text + '</div>';
-        if (out.length && !pre) out[out.length - 1] += box; else pre += box;
+        if (out.length && !pre) out[out.length - 1].html += box; else pre += box;
       } else {
         n++;
-        const no = String(n);
-        out.push(pre +
-          '<div class="fc-step"><span class="fc-no">' + no + '</span><div>' +
+        out.push({ kind: 'step', no: n, html: pre +
+          '<div class="fc-step"><span class="fc-no">' + n + '</span><div>' +
           '<div class="fc-claim">' + it.claim + (it.why ? ' <span class="fc-why">(' + it.why + ')</span>' : '') + '</div>' +
           (it.note ? '<div class="fc-note">' + it.note + '</div>' : '') +
-          '</div></div>');
+          '</div></div>' });
         pre = '';
       }
     });
-    if (pre) out.push(pre);
+    if (pre) out.push({ kind: 'tail', html: pre });
     if (c.boxes && c.boxes.length) {
-      out.push(c.boxes.map(b => '<div class="fc-box"><b class="lbl">' + b.label + '</b>' + b.text + '</div>').join(''));
+      out.push({ kind: 'tail', html: c.boxes.map(b => '<div class="fc-box"><b class="lbl">' + b.label + '</b>' + b.text + '</div>').join('') });
     }
     return out;
   }
@@ -125,17 +127,30 @@
             '<button data-v="all">모두</button><button data-v="notok">못 외운 것</button>' +
             '<button data-v="again">다시만</button><button data-v="new">처음 보는 것</button></div>' +
           '<div class="fc-seg" data-g="order"><button data-v="seq">순서대로</button><button data-v="shuffle">섞기</button></div>' +
+          '<div class="fc-seg" data-g="mode"><button data-v="type">✍️ 타자</button><button data-v="view">👀 보기만</button></div>' +
         '</div>' +
       '</div>' +
       '<div class="fc-progress"><span class="fc-pos"></span><div class="fc-bar"><span></span></div>' +
         '<span class="fc-tally"></span></div>' +
       '<div class="fc-stage"></div>' +
-      '<div class="fc-keys"><kbd>Space</kbd> 다음 단계 · <kbd>↑</kbd> 한 단계 접기 · <kbd>A</kbd> 전체 · <kbd>R</kbd> 처음부터 · ' +
-        '<kbd>I</kbd> 핵심 · <kbd>←</kbd><kbd>→</kbd> 카드 이동 · <kbd>1</kbd> 다시 · <kbd>2</kbd> 외웠어요</div>';
+      '<div class="fc-keys"></div>';
     syncToolbar();
   }
 
+  function syncKeys() {
+    const k = $('.fc-keys');
+    if (!k) return;
+    k.innerHTML = (typing()
+      ? '타자 모드 — 입력창에 다음 단계를 써 보고 <kbd>Enter</kbd> · 정답 단계 아래에 내 답이 남아요 · <kbd>Esc</kbd> 입력창 나가기<br>'
+      : '<kbd>Space</kbd> 다음 단계 · ') +
+      '<kbd>↑</kbd> 한 단계 접기 · <kbd>A</kbd> 전체 · <kbd>R</kbd> 처음부터 · <kbd>I</kbd> 핵심 · ' +
+      '<kbd>←</kbd><kbd>→</kbd> 카드 이동 · <kbd>1</kbd> 다시 · <kbd>2</kbd> 외웠어요';
+  }
+
   function syncToolbar() {
+    syncKeys();
+    const main = app.closest('main');
+    if (main) main.classList.toggle('typing', typing());
     app.querySelectorAll('[data-unit]').forEach(b => b.classList.toggle('on', b.dataset.unit === F.unit));
     app.querySelectorAll('.fc-seg').forEach(seg => {
       const g = seg.dataset.g;
@@ -179,12 +194,15 @@
           (c.key ? '<button class="fc-btn fc-key-btn" data-act="key">💡 핵심 보기</button>' +
             '<div class="fc-key" hidden><b class="lbl">핵심</b>' + c.key + '</div>' : '') +
           '<div class="fc-proof-label">' + esc(c.label || '증명') + '</div>' +
-          '<div class="fc-units">' + units.map((u, i) => '<div class="fc-u" data-i="' + i + '">' + u + '</div>').join('') + '</div>' +
-          '<div class="fc-hint">다음 단계를 먼저 떠올려 본 뒤 펼쳐 보세요.</div>' +
+          '<div class="fc-units">' + units.map((u, i) => '<div class="fc-u" data-i="' + i + '">' + u.html + '</div>').join('') + '</div>' +
+          '<div class="fc-hint">' + (typing() ? '다음 단계를 직접 써 보고 Enter — 정답 단계가 펼쳐지고 그 아래 내 답이 남아요.'
+            : '다음 단계를 먼저 떠올려 본 뒤 펼쳐 보세요.') + '</div>' +
         '</div>' +
         '<div class="fc-step-ctrl">' +
           '<button class="fc-btn" data-act="reset" title="처음부터 (R)">↺ 처음부터</button>' +
           '<button class="fc-btn" data-act="all" title="전체 펼치기 (A)">전체 펼치기</button>' +
+          (typing() ? '<label class="fc-type"><span class="fc-type-no"></span>' +
+            '<input class="fc-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter"></label>' : '') +
           '<button class="fc-next" data-act="next">다음 단계 <span class="n"></span></button>' +
         '</div>' +
       '</article>' +
@@ -196,6 +214,19 @@
       '</div>';
     syncSteps();
     typeset(stage);
+    const inp = $('.fc-input');
+    if (inp) {
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          if (e.isComposing) { pendingEnter = true; return; }   // 한글 조합 중 Enter: 조합이 끝난 뒤 제출
+          e.preventDefault(); submit();
+        } else if (e.key === 'Escape') inp.blur();
+      });
+      inp.addEventListener('compositionend', () => {
+        if (pendingEnter) { pendingEnter = false; setTimeout(submit, 0); }
+      });
+      if (canHover) inp.focus({ preventScroll: true });
+    }
   }
 
   function syncSteps() {
@@ -204,11 +235,23 @@
       el.classList.toggle('shown', i < shown);
       el.classList.toggle('latest', i === shown - 1);
     });
+    const done = shown >= units.length;
     const next = $('.fc-next');
     if (next) {
-      next.disabled = shown >= units.length;
-      next.firstChild.nodeValue = shown >= units.length ? '끝까지 봤어요 ' : '다음 단계 ';
+      next.disabled = done;
+      next.firstChild.nodeValue = done ? '끝까지 봤어요 ' : (typing() ? '확인 ↵ ' : '다음 단계 ');
       next.querySelector('.n').textContent = shown + ' / ' + units.length;
+    }
+    const row = $('.fc-type');
+    if (row) {
+      row.style.display = done ? 'none' : '';
+      const u = units[shown], inp = row.querySelector('.fc-input');
+      if (!done && u) {
+        row.querySelector('.fc-type-no').textContent = u.kind === 'step' ? u.no : (u.kind === 'answer' ? '결론' : '…');
+        inp.placeholder = u.kind === 'step' ? u.no + '번째 단계를 써 보세요 (Enter)'
+          : u.kind === 'answer' ? '결론을 써 보세요 — 참/거짓, 가능/불가능 … (Enter)' : '마무리 보기 (Enter)';
+      }
+      if (done && document.activeElement === inp) inp.blur();
     }
     const hint = $('.fc-hint');
     if (hint) hint.style.display = shown >= units.length ? 'none' : '';
@@ -228,14 +271,42 @@
   }
 
   // ── 동작 ──
+  function showMine(i, v) {
+    const el = app.querySelector('.fc-u[data-i="' + i + '"]');
+    if (!el) return;
+    const d = document.createElement('div');
+    const blank = !v.trim();
+    d.className = 'fc-mine' + (blank ? ' empty' : '');
+    d.innerHTML = '<b class="lbl">내 답</b>' + (blank ? '(비워 둠)' : esc(v));
+    const anchor = el.querySelector('.fc-step, .fc-answer');
+    if (anchor) anchor.after(d); else el.appendChild(d);
+    if (!blank && v.includes('$')) typeset(d);
+  }
+  function submit() {
+    if (shown >= units.length) return;
+    const now = Date.now();
+    if (now - lastSubmit < 150) return;   // 일부 입력기에서 Enter 가 두 번 들어오는 것 막기
+    lastSubmit = now;
+    const inp = $('.fc-input');
+    const v = inp ? inp.value : '';
+    if (units[shown].kind !== 'tail') showMine(shown, v);
+    if (inp) inp.value = '';
+    step(1);
+    while (shown < units.length && units[shown].kind === 'tail') step(1);   // 끝 상자는 바로 펼친다
+  }
   function step(d) {
+    if (d < 0 && shown > 0) {
+      const m = app.querySelector('.fc-u[data-i="' + (shown - 1) + '"] .fc-mine');
+      if (m) m.remove();
+    }
     shown = Math.max(0, Math.min(units.length, shown + d));
     syncSteps();
     if (d > 0) {
       const el = app.querySelector('.fc-u.latest');
       if (el) {
         const r = el.getBoundingClientRect();
-        const bottomBar = window.innerWidth <= 640 ? 90 : 20;
+        const bar = $('.fc-step-ctrl');
+        const bottomBar = bar && getComputedStyle(bar).position === 'fixed' ? bar.offsetHeight + 12 : 20;
         if (r.bottom > window.innerHeight - bottomBar) window.scrollBy({ top: r.bottom - window.innerHeight + bottomBar + 10, behavior: 'smooth' });
       }
     }
@@ -288,6 +359,12 @@
     document.body.style.overflow = 'hidden';
     return d;
   }
+  function resetSteps() {
+    app.querySelectorAll('.fc-mine').forEach(m => m.remove());
+    shown = 0; syncSteps();
+    const inp = $('.fc-input');
+    if (inp) { inp.value = ''; if (canHover) inp.focus({ preventScroll: true }); }
+  }
   function closeDrawers() {
     document.querySelectorAll('.fc-drawer.open').forEach(d => d.classList.remove('open'));
     document.body.style.overflow = '';
@@ -327,11 +404,15 @@
     if (!t) return;
     if (t.dataset.unit) { setFilter('unit', t.dataset.unit); return; }
     if (t.dataset.jump) { closeDrawers(); jumpTo(t.dataset.jump); return; }
-    if (t.dataset.v && t.closest('.fc-seg')) { setFilter(t.closest('.fc-seg').dataset.g, t.dataset.v); return; }
+    if (t.dataset.v && t.closest('.fc-seg')) {
+      const g = t.closest('.fc-seg').dataset.g;
+      if (g === 'mode') { F.mode = t.dataset.v; store.f = Object.assign({}, F); save(); syncToolbar(); if (pos < deck.length) renderCard(); return; }
+      setFilter(g, t.dataset.v); return;
+    }
     switch (t.dataset.act) {
-      case 'next': step(1); break;
+      case 'next': if (typing()) submit(); else step(1); break;
       case 'all': shown = units.length; syncSteps(); break;
-      case 'reset': shown = 0; syncSteps(); break;
+      case 'reset': resetSteps(); break;
       case 'key': {
         const k = $('.fc-key'); if (k) { k.hidden = !k.hidden; t.textContent = k.hidden ? '💡 핵심 보기' : '💡 핵심 숨기기'; }
         break;
@@ -371,18 +452,26 @@
     let handled = true;
     if (k === ' ' || k === 'Enter' || k === 'ArrowDown' || k === 'j') {
       if (e.target && e.target.tagName === 'BUTTON' && k !== 'ArrowDown' && k !== 'j') { handled = false; }
+      else if (typing()) { const inp = $('.fc-input'); if (inp && shown < units.length) inp.focus(); else handled = false; }
       else step(1);
     }
     else if (k === 'ArrowUp' || k === 'k' || k === 'Backspace') step(-1);
     else if (k === 'ArrowRight' || k === 'l') go(1);
     else if (k === 'ArrowLeft' || k === 'h') go(-1);
     else if (k === 'a' || k === 'A') { shown = units.length; syncSteps(); }
-    else if (k === 'r' || k === 'R') { shown = 0; syncSteps(); }
+    else if (k === 'r' || k === 'R') resetSteps();
     else if (k === 'i' || k === 'I') { const b = $('[data-act="key"]'); if (b) b.click(); }
     else if (k === '1') mark('again');
     else if (k === '2') mark('ok');
     else handled = false;
     if (handled) e.preventDefault();
+  });
+
+  // 주소창의 #번호를 바꾸면 그 카드로
+  window.addEventListener('hashchange', () => {
+    const h = decodeURIComponent((location.hash || '').slice(1));
+    const cur = deck.length && pos < deck.length ? cards[deck[pos]].num : null;
+    if (byNum.has(h) && h !== cur) jumpTo(h);
   });
 
   // ── 시작 ──
@@ -398,7 +487,7 @@
     app.innerHTML = cards.map(c => '<article class="fc-card" style="margin-bottom:16px" data-num="' + esc(c.num) + '">' +
       '<div class="fc-head"><span class="fc-badge ' + c.kind + '">' + esc(c.badge) + '</span><h2 class="fc-title">' + c.title + '</h2></div>' +
       '<div class="fc-body"><div class="formal">' + c.statement + '</div>' + (c.key ? '<div class="fc-key">' + c.key + '</div>' : '') +
-      '<div class="fc-units">' + unitsOf(c).map(u => '<div class="fc-u shown">' + u + '</div>').join('') + '</div></div></article>').join('') +
+      '<div class="fc-units">' + unitsOf(c).map(u => '<div class="fc-u shown">' + u.html + '</div>').join('') + '</div></div></article>').join('') +
       (D.tools || []).map(t => '<h3>' + t.title + '</h3><table>' + t.rows.map(r => '<tr><td>' + r.name + '</td><td>' + r.content + '</td><td>' + (r.where || '') + '</td></tr>').join('') + '</table>' + (t.note ? '<p>' + t.note + '</p>' : '')).join('');
     typeset(app).then(() => {
       const errs = app.querySelectorAll('mjx-merror, [data-mjx-error]');

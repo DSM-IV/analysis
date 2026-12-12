@@ -26,7 +26,11 @@ KINDS = {"thm", "ex", "exam"}
 
 
 class S:
-    """증명 단계 하나. claim = 굵게 보이는 단계 제목(주장), why = (근거), note = 아래 줄 설명."""
+    """증명 단계 하나. claim = 굵게 보이는 단계 제목(주장), why = (근거), note = 아래 줄 설명.
+
+    why 에는 인용 번호('정리 4.8', '2.24', '식 (2.1)')를 쓰지 않고, 그 단계가 쓰는 명제를 한 문장으로 쓴다:
+    "외연공리에 의해", "집합의 합집합은 집합이므로", "①–③을 이어 붙이면".
+    """
     def __init__(self, claim, why=None, note=None):
         self.claim, self.why, self.note = claim, why, note
 

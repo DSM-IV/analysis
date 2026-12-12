@@ -25,29 +25,29 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$x \\in dom\\left(\\bigcup G_i\\right) \\iff (x,y) \\in \\bigcup G_i$인 $y$가 있다",
-     "why": "정의역의 정의 3.63"
+     "why": "$x \\in dom\\ G$는 $(x,y) \\in G$인 $y$가 있다는 뜻이므로"
     },
     {
      "t": "s",
      "claim": "$\\iff$ $y$가 있고, $(x,y)$가 어떤 $G_j$에 들어 있다",
-     "why": "합모임의 정의 3.78",
+     "why": "합모임의 원소는 적어도 하나의 $G_j$의 원소이므로",
      "note": "합모임의 원소라는 것은 “적어도 하나의 $G_j$의 원소”라는 뜻이다."
     },
     {
      "t": "s",
      "claim": "$\\iff$ $j$가 있고, $(x,y) \\in G_j$인 $y$가 있다",
-     "why": "$\\exists$끼리 순서 교환",
+     "why": "존재 기호끼리는 순서를 바꿔도 같은 말이므로",
      "note": "“어떤 반에 어떤 학생이 있다” = “어떤 학생이 어떤 반에 있다”. 교재의 셋째·넷째 줄이 바로 이 단계다."
     },
     {
      "t": "s",
      "claim": "$\\iff$ 어떤 $j$에 대해 $x \\in dom\\ G_j$",
-     "why": "정의역의 정의"
+     "why": "$x \\in dom\\ G_j$는 $(x,y) \\in G_j$인 $y$가 있다는 뜻이므로"
     },
     {
      "t": "s",
      "claim": "$\\iff x \\in \\bigcup dom\\ G_i$",
-     "why": "합모임의 정의"
+     "why": "합모임의 원소는 적어도 하나의 $dom\\ G_j$의 원소이므로"
     },
     {
      "t": "p",
@@ -102,25 +102,25 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\{x\\} \\subset A \\cup B$, $\\{x,y\\} \\subset A \\cup B$",
-     "why": "합집합의 정의",
+     "why": "$x, y$가 모두 $A \\cup B$의 원소이므로",
      "note": "$x \\in A \\subset A \\cup B$이고 $y \\in B \\subset A \\cup B$이므로."
     },
     {
      "t": "s",
      "claim": "$\\{x\\} \\in \\mathcal{P}(A \\cup B)$, $\\{x,y\\} \\in \\mathcal{P}(A \\cup B)$",
-     "why": "멱집합의 정의",
+     "why": "$A \\cup B$의 부분모임은 $\\mathcal{P}(A \\cup B)$의 원소이므로",
      "note": "엄밀히는: $A \\cup B$가 집합(아래 ⑤)이므로 그 부분모임 $\\{x\\}$, $\\{x,y\\}$는 부분집합 공리로 집합이고, 그래서 $\\mathcal{P}(A \\cup B)$의 원소가 될 자격이 있다."
     },
     {
      "t": "s",
      "claim": "$(x,y) = \\{\\{x\\},\\{x,y\\}\\} \\subset \\mathcal{P}(A \\cup B)$",
-     "why": "순서쌍의 정의 3.47",
+     "why": "$(x,y) = \\{\\{x\\},\\{x,y\\}\\}$의 두 원소가 모두 $\\mathcal{P}(A \\cup B)$에 있으므로",
      "note": "$(x,y)$의 두 원소 $\\{x\\}$, $\\{x,y\\}$가 모두 $\\mathcal{P}(A \\cup B)$에 있으므로."
     },
     {
      "t": "s",
      "claim": "$(x,y) \\in \\mathcal{P}[\\mathcal{P}(A \\cup B)]$",
-     "why": "멱집합의 정의",
+     "why": "$(x,y)$는 $\\mathcal{P}(A \\cup B)$의 부분모임이므로",
      "note": "이것이 (3.18)이다. $(x,y)$가 임의였으므로 (3.17)이 증명된다."
     },
     {
@@ -130,13 +130,13 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$A \\cup B$는 집합",
-     "why": "짝공리 3.49, 합집합 공리 3.81",
+     "why": "두 집합의 짝은 집합이고, 집합들의 집합의 합집합은 집합이므로",
      "note": "짝공리로 $\\{A,B\\}$가 집합이고, $A \\cup B = \\bigcup\\{A,B\\}$이므로 합집합 공리가 적용된다."
     },
     {
      "t": "s",
      "claim": "$\\mathcal{P}(A \\cup B)$, $\\mathcal{P}[\\mathcal{P}(A \\cup B)]$는 집합",
-     "why": "멱집합 공리 3.85, 두 번"
+     "why": "집합의 멱집합은 집합이므로"
     },
     {
      "t": "h",
@@ -145,7 +145,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$A \\times B$는 집합",
-     "why": "부분집합 공리 3.51, (3.17)",
+     "why": "집합의 부분모임은 집합이고, $A \\times B$는 $\\mathcal{P}[\\mathcal{P}(A \\cup B)]$의 부분모임이므로",
      "note": "집합 $\\mathcal{P}[\\mathcal{P}(A \\cup B)]$의 부분모임이므로."
     }
    ],
@@ -176,13 +176,13 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$A \\times B$는 집합이다",
-     "why": "정리 3.86",
+     "why": "$A$, $B$가 집합이면 $A \\times B$도 집합이므로",
      "note": "합집합 공리의 가정 “집합들로 이루어진 집합”을 이 단계가 채운다. 순서쌍은 집합이므로(정리 3.53) $A \\times B$의 원소는 모두 집합이다."
     },
     {
      "t": "s",
      "claim": "$\\bigcup (A \\times B)$는 집합이다",
-     "why": "합집합 공리 3.81"
+     "why": "집합들의 집합의 합집합은 집합이므로"
     }
    ],
    "added": true,
@@ -213,36 +213,36 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(a_1,b_1) \\in A \\times B$이고 $(a_2,b_2) \\in A \\times B$",
-     "why": "데카르트 곱의 정의",
+     "why": "$a_i \\in A$, $b_i \\in B$이면 $(a_i,b_i) \\in A \\times B$이므로",
      "note": "$a_i \\in A$, $b_i \\in B$이기 때문이다."
     },
     {
      "t": "s",
      "claim": "$(a_1,b_1) \\cup (a_2,b_2) \\subset \\bigcup (A \\times B)$",
-     "why": "합집합의 정의",
+     "why": "$A \\times B$의 원소의 원소는 $\\bigcup (A \\times B)$의 원소이므로",
      "note": "두 순서쌍은 모두 $A \\times B$의 원소이므로 그 원소들은 $\\bigcup (A \\times B)$의 원소이다."
     },
     {
      "t": "s",
      "claim": "$(a_1,b_1) \\cup (a_2,b_2)$는 집합이다",
-     "why": "따름정리 3.87, 부분집합 공리 3.51",
+     "why": "$\\bigcup (A \\times B)$가 집합이고 그 부분모임은 부분집합 공리에 의해 집합이므로",
      "note": "집합 $\\bigcup (A \\times B)$의 부분모임이다."
     },
     {
      "t": "s",
      "claim": "$(a_1,b_1) \\cup (a_2,b_2) = \\{\\{a_1\\},\\{a_1,b_1\\}\\} \\cup \\{\\{a_2\\},\\{a_2,b_2\\}\\}$",
-     "why": "순서쌍의 정의 3.47"
+     "why": "순서쌍 $(a,b)$는 $\\{\\{a\\},\\{a,b\\}\\}$로 정의되므로"
     },
     {
      "t": "s",
      "claim": "$\\{\\{a_1\\},\\{a_2\\},\\{a_1,b_1\\},\\{a_2,b_2\\}\\} = \\{\\{a_1\\},\\{a_1,b_1\\}\\} \\cup \\{\\{a_2\\},\\{a_2,b_2\\}\\}$",
-     "why": "합집합의 정의, 외연공리",
+     "why": "양쪽이 같은 네 원소를 가지므로 외연공리에 의해",
      "note": "양변은 같은 네 원소를 가진다."
     },
     {
      "t": "s",
      "claim": "$\\{\\{a_1\\},\\{a_2\\},\\{a_1,b_1\\},\\{a_2,b_2\\}\\}$는 집합이다",
-     "why": "④, ⑤와 ③을 이어 붙임"
+     "why": "④, ⑤와 ③을 이어 붙이면"
     }
    ],
    "added": true,
@@ -277,18 +277,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$G$는 집합들의 집합",
-     "why": "정의 3.3",
+     "why": "모임의 원소는 집합이므로",
      "note": "$G$의 원소 $(x,y)$는 $G$라는 모임에 속하므로 “원소”, 즉 집합이다. 그리고 가정에서 $G$ 자체가 집합이다."
     },
     {
      "t": "s",
      "claim": "$\\bigcup G$는 집합",
-     "why": "합집합 공리 3.81"
+     "why": "집합들의 집합의 합집합은 집합이므로"
     },
     {
      "t": "s",
      "claim": "$\\bigcup(\\bigcup G)$는 집합",
-     "why": "정의 3.3, 합집합 공리",
+     "why": "$\\bigcup G$의 원소도 집합이고, 집합들의 집합의 합집합은 집합이므로",
      "note": "$\\bigcup G$의 원소($\\{x\\}$ 꼴과 $\\{x,y\\}$ 꼴)도 어떤 모임의 원소이므로 집합이다. 따라서 $\\bigcup G$도 집합들의 집합이고, 합집합 공리를 한 번 더 쓸 수 있다."
     },
     {
@@ -298,24 +298,24 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$x \\in dom\\ G$이면 $(x,y) \\in G$인 $y$가 있다",
-     "why": "정의역의 정의 3.63"
+     "why": "정의역의 원소 $x$에는 $(x,y) \\in G$인 $y$가 있으므로"
     },
     {
      "t": "s",
      "claim": "$\\{x\\} \\in \\bigcup G$",
-     "why": "순서쌍의 정의 3.47, $\\bigcup$의 정의",
+     "why": "$\\{x\\} \\in (x,y) \\in G$이고, $\\bigcup G$는 $G$의 원소들의 원소를 모은 것이므로",
      "note": "$\\{x\\} \\in (x,y)$이고 $(x,y) \\in G$이므로."
     },
     {
      "t": "s",
      "claim": "$x \\in \\bigcup(\\bigcup G)$, 즉 $dom\\ G \\subset \\bigcup(\\bigcup G)$",
-     "why": "$\\bigcup$의 정의",
+     "why": "$x \\in \\{x\\} \\in \\bigcup G$이므로",
      "note": "$x \\in \\{x\\}$이고 $\\{x\\} \\in \\bigcup G$이므로."
     },
     {
      "t": "s",
      "claim": "$dom\\ G$는 집합",
-     "why": "부분집합 공리 3.51"
+     "why": "집합의 부분모임은 집합이므로"
     },
     {
      "t": "h",
@@ -324,13 +324,13 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$y \\in ran\\ G$이면 $y \\in \\bigcup(\\bigcup G)$",
-     "why": "치역의 정의 3.63, $\\bigcup$의 정의 두 번",
+     "why": "$y \\in \\{x,y\\} \\in (x,y) \\in G$이므로",
      "note": "$(x,y) \\in G$인 $x$가 있고, $y \\in \\{x,y\\} \\in (x,y) \\in G$이므로 $\\{x,y\\} \\in \\bigcup G$, 따라서 $y \\in \\bigcup(\\bigcup G)$."
     },
     {
      "t": "s",
      "claim": "$ran\\ G$는 집합",
-     "why": "부분집합 공리"
+     "why": "집합의 부분모임은 집합이므로"
     }
    ],
    "key": "$(x,y) = \\{\\{x\\},\\{x,y\\}\\}$이므로 $x$와 $y$는 $G$에서 $\\in$ <b>두 단계 아래</b>에 있다.<br>$x \\in \\{x\\} \\in (x,y) \\in G,\\qquad y \\in \\{x,y\\} \\in (x,y) \\in G.$<br>$\\bigcup$는 $\\in$을 한 단계 평평하게 만든다($\\bigcup\\mathscr{A} = \\{z : z \\in X$인 $X \\in \\mathscr{A}$가 있다$\\}$). 그러니 두 번 하면 모든 $x,y$가 $\\bigcup(\\bigcup G)$ 안에 모이고, 그 안에서 $dom\\ G$와 $ran\\ G$를 잘라내면 된다.",
@@ -364,25 +364,25 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$x \\in dom\\ f$이면 $(x,y) \\in f$인 $y$가 있다",
-     "why": "정의역의 정의 3.63",
+     "why": "정의역은 $(x,y) \\in f$인 $y$가 있는 $x$들의 모임이므로",
      "note": "$dom\\ f \\subset A$를 보이는 방향이다."
     },
     {
      "t": "s",
      "claim": "$(x,y) \\in f \\subset A \\times B$이므로 $x \\in A$",
-     "why": "$f \\subset A \\times B$, 데카르트 곱의 정의",
+     "why": "$f \\subset A \\times B$이면 $(x,y) \\in f$의 첫째 성분은 $A$의 원소이므로",
      "note": "그러므로 $dom\\ f \\subset A$이다."
     },
     {
      "t": "s",
      "claim": "$x \\in A$이면 $(x,y) \\in f$인 $y \\in B$가 있다",
-     "why": "(F1)",
+     "why": "함수의 조건 (F1)에 의해 $A$의 모든 원소에 상이 있으므로",
      "note": "$A \\subset dom\\ f$를 보이는 방향이다."
     },
     {
      "t": "s",
      "claim": "$x \\in dom\\ f$",
-     "why": "정의역의 정의 3.63",
+     "why": "$(x,y) \\in f$인 $y$가 있으면 $x \\in dom\\ f$이므로",
      "note": "그러므로 $A \\subset dom\\ f$이고, ②와 합쳐 $dom\\ f = A$이다."
     },
     {
@@ -392,12 +392,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$y \\in ran\\ f$이면 $(x,y) \\in f$인 $x$가 있다",
-     "why": "치역의 정의 3.63"
+     "why": "치역은 $(x,y) \\in f$인 $x$가 있는 $y$들의 모임이므로"
     },
     {
      "t": "s",
      "claim": "$(x,y) \\in f \\subset A \\times B$이므로 $y \\in B$",
-     "why": "$f \\subset A \\times B$, 데카르트 곱의 정의"
+     "why": "$f \\subset A \\times B$이면 $(x,y) \\in f$의 둘째 성분은 $B$의 원소이므로"
     }
    ],
    "added": true,
@@ -432,7 +432,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f : A \\to B$가 함수이면 (1)–(3)이 성립한다",
-     "why": "함수의 정의 4.2, 보조정리 4.5",
+     "why": "함수의 정의에 (F2)가 들어 있고, 함수의 정의역은 $A$, 치역은 $B$에 포함되므로",
      "note": "(F2)는 정의에 들어 있고, $dom\\ f = A$와 $ran\\ f \\subset B$는 보조정리 4.5이다."
     },
     {
@@ -442,17 +442,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(x,y) \\in f$이면 $x \\in dom\\ f$이고 $y \\in ran\\ f$",
-     "why": "정의역·치역의 정의 3.63"
+     "why": "정의역은 첫째 성분들의, 치역은 둘째 성분들의 모임이므로"
     },
     {
      "t": "s",
      "claim": "$x \\in A$이고 $y \\in B$",
-     "why": "가정 (2), (3)"
+     "why": "$dom\\ f = A$이고 $ran\\ f \\subset B$이므로"
     },
     {
      "t": "s",
      "claim": "$(x,y) \\in A \\times B$",
-     "why": "데카르트 곱의 정의",
+     "why": "$x \\in A$, $y \\in B$이면 $(x,y) \\in A \\times B$이므로",
      "note": "그러므로 $f \\subset A \\times B$이다."
     },
     {
@@ -462,17 +462,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$x \\in A$이면 $x \\in dom\\ f$",
-     "why": "가정 (2)"
+     "why": "$dom\\ f = A$이므로"
     },
     {
      "t": "s",
      "claim": "$(x,y) \\in f$인 $y$가 있다",
-     "why": "정의역의 정의 3.63"
+     "why": "$x \\in dom\\ f$이면 $(x,y) \\in f$인 $y$가 있으므로"
     },
     {
      "t": "s",
      "claim": "그 $y$는 $y \\in ran\\ f \\subset B$",
-     "why": "치역의 정의 3.63, 가정 (3)",
+     "why": "$y$는 치역의 원소이고 $ran\\ f \\subset B$이므로",
      "note": "그러므로 $y \\in B$이고 (F1)이 성립한다."
     },
     {
@@ -482,7 +482,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "(F2)는 가정 (1) 그대로이다",
-     "why": "가정 (1)"
+     "why": "(F2)가 가정으로 주어져 있으므로"
     },
     {
      "t": "p",
@@ -517,24 +517,24 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "(F2)가 성립하고 $dom\\ f = A$이다",
-     "why": "정리 4.8 (⇒)",
+     "why": "함수 $f : A \\to B$의 그래프는 (F2)를 만족하고 정의역이 $A$이므로",
      "note": "$f : A \\to B$가 함수라는 가정에서 나온다."
     },
     {
      "t": "s",
      "claim": "$ran\\ f \\subset C$이다",
-     "why": "가정",
+     "why": "$ran\\ f \\subset C$가 가정이므로",
      "note": "$ran\\ f \\subset B$는 쓰지 않는다."
     },
     {
      "t": "s",
      "claim": "모임 $A$, $C$와 그래프 $f$에 대해 정리 4.8의 (1), (2), (3)이 성립한다",
-     "why": "①, ②를 이어 붙임"
+     "why": "①, ②를 합치면"
     },
     {
      "t": "s",
      "claim": "$f : A \\to C$는 함수이다",
-     "why": "정리 4.8 (⇐)"
+     "why": "그래프가 (F2)를 만족하고 정의역이 $A$, 치역이 $C$에 포함되면 함수 $A \\to C$이므로"
     }
    ],
    "added": true,
@@ -569,24 +569,24 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$x_1, x_2 \\in dom\\ f$, $x_1=x_2$를 잡는다. $(x_1,y_1) \\in f$, $(x_2,y_2) \\in f$인 $y_1, y_2$가 있고 $y_1=f(x_1)$, $y_2=f(x_2)$",
-     "why": "정의역의 정의 3.63, (4.2)"
+     "why": "$x \\in dom\\ f$이면 $(x,y) \\in f$인 $y$가 있고, $y = f(x) \\iff (x,y) \\in f$이므로"
     },
     {
      "t": "s",
      "claim": "$(x_1,y_1) = (x_2,y_1)$, 즉 $(x_2,y_1) \\in f$",
-     "why": "외연공리, $x_1=x_2$",
+     "why": "$x_1 = x_2$이면 외연공리에 의해 $(x_1,y_1) = (x_2,y_1)$이므로",
      "note": "$\\{x_1\\}=\\{x_2\\}$이고 $\\{x_1,y_1\\}=\\{x_2,y_1\\}$이므로 두 순서쌍의 원소가 같다."
     },
     {
      "t": "s",
      "claim": "$y_1 = y_2$",
-     "why": "(F2)",
+     "why": "첫째 성분이 같은 두 쌍 $(x_2,y_1)$, $(x_2,y_2) \\in f$에 (F2)를 쓰면",
      "note": "$(x_2,y_1) \\in f$이고 $(x_2,y_2) \\in f$이다."
     },
     {
      "t": "s",
      "claim": "$f(x_1) = y_1 = y_2 = f(x_2)$",
-     "why": "①, ③을 이어 붙임",
+     "why": "①, ③을 이어 붙이면",
      "note": "(F2')이 성립한다."
     },
     {
@@ -596,17 +596,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(x,y_1) \\in f$, $(x,y_2) \\in f$를 잡는다. $x \\in dom\\ f$이고 $y_1=f(x)$, $y_2=f(x)$",
-     "why": "정의역의 정의 3.63, (4.2)"
+     "why": "$(x,y_1) \\in f$이면 $x \\in dom\\ f$이고, $y = f(x) \\iff (x,y) \\in f$이므로"
     },
     {
      "t": "s",
      "claim": "$x_1:=x$, $x_2:=x$로 두면 $x_1=x_2 \\in dom\\ f$",
-     "why": "자명"
+     "why": "$x_1$, $x_2$를 같은 $x$로 두었고 ⑤에서 $x \\in dom\\ f$이므로"
     },
     {
      "t": "s",
      "claim": "$y_1 = f(x_1) = f(x_2) = y_2$",
-     "why": "⑤, ⑥, (F2')",
+     "why": "⑤, ⑥에서 (F2')의 가정이 충족되므로",
      "note": "(F2)가 성립한다."
     }
    ],
@@ -643,23 +643,23 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$G$가 (F2)를 만족한다고 가정하고 $x_1, x_2 \\in dom\\ G$, $x_1=x_2$를 잡는다",
-     "why": "주의 4.4"
+     "why": "그래프의 (F2)는 $(x,y_1),(x,y_2) \\in G$이면 $y_1 = y_2$인 성질이므로"
     },
     {
      "t": "s",
      "claim": "$(x_1,y_1) \\in G$, $(x_2,y_2) \\in G$인 $y_1, y_2$가 있고 $G(x_1)=y_1$, $G(x_2)=y_2$",
-     "why": "정의역의 정의 3.63, (4.3)"
+     "why": "$x \\in dom\\ G$이면 $(x,y) \\in G$인 $y$가 있고, $G(x) = y \\iff (x,y) \\in G$이므로"
     },
     {
      "t": "s",
      "claim": "$(x_2,y_1) \\in G$",
-     "why": "외연공리",
+     "why": "$x_1 = x_2$이면 외연공리에 의해 $(x_1,y_1) = (x_2,y_1)$이므로",
      "note": "$x_1=x_2$이므로 $(x_1,y_1)=(x_2,y_1)$이다."
     },
     {
      "t": "s",
      "claim": "$y_1=y_2$이므로 $G(x_1)=y_1=y_2=G(x_2)$",
-     "why": "(F2)",
+     "why": "$(x_2,y_1), (x_2,y_2) \\in G$에 (F2)를 쓰면",
      "note": "(F2')이 성립한다."
     },
     {
@@ -669,24 +669,24 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$G = \\{(a,b),(a,c)\\}$, $b \\ne c$는 (F2)를 만족하지 않는다",
-     "why": "주의 4.4",
+     "why": "$(a,b), (a,c) \\in G$인데 $b \\ne c$라 (F2)의 결론 $y_1 = y_2$가 깨지므로",
      "note": "$(a,b) \\in G$, $(a,c) \\in G$인데 $b \\ne c$이다."
     },
     {
      "t": "s",
      "claim": "$dom\\ G = \\{a\\}$이므로 (F2')의 사례는 $x_1=x_2=a$ 하나뿐이다",
-     "why": "정의역의 정의 3.63"
+     "why": "$dom\\ G$는 $(x,y) \\in G$인 $y$가 있는 $x$들의 모임이므로"
     },
     {
      "t": "s",
      "claim": "그 사례의 결론은 “$G(a)=G(a)$”이므로 참이다",
-     "why": "(4.3)",
+     "why": "$G(a)$의 값이 무엇이든 자기 자신과 같으므로",
      "note": "$G(a)$에 허용되는 값이 $b$, $c$ 둘이어도 양변은 같은 표현이다. 따라서 $G$는 (F2')을 만족한다."
     },
     {
      "t": "s",
      "claim": "$G$는 (F2')을 만족하지만 (F2)는 만족하지 않는다",
-     "why": "⑤, ⑦을 이어 붙임"
+     "why": "⑤, ⑦을 이어 붙이면"
     }
    ],
    "added": true,
@@ -722,23 +722,23 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(x,y) \\in f \\iff (x,y) \\in g$",
-     "why": "외연공리 (4.4)"
+     "why": "$f = g$이면 두 그래프는 같은 원소를 가지므로 외연공리에 의해"
     },
     {
      "t": "s",
      "claim": "$x \\in A$를 잡는다. $y_f = f(x)$, $y_g = g(x)$인 $y_f, y_g \\in B$가 있다",
-     "why": "(F1)"
+     "why": "(F1)에 의해 $A$의 각 원소에 $f$와 $g$의 상이 있으므로"
     },
     {
      "t": "s",
      "claim": "$y_f = g(x)$",
-     "why": "(4.2), (4.4)",
+     "why": "$y = f(x) \\iff (x,y) \\in f$이고 $f$와 $g$의 원소가 같으므로",
      "note": "$(x,y_f) \\in f$이므로 (4.4)에 의해 $(x,y_f) \\in g$이고, (4.2)에 의해 $y_f = g(x)$이다."
     },
     {
      "t": "s",
      "claim": "$g(x) = y_g = y_f = f(x)$",
-     "why": "(F2)",
+     "why": "$g$가 (F2)를 만족하여 $g(x)$는 하나뿐이므로",
      "note": "$g(x)$의 두 읽기 $y_g$, $y_f$가 같다."
     },
     {
@@ -748,13 +748,13 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(x,y) \\in f \\iff y=f(x) \\iff y=g(x) \\iff (x,y) \\in g$",
-     "why": "(4.2), 가정",
+     "why": "$y = f(x) \\iff (x,y) \\in f$이고 $f(x) = g(x)$가 가정이므로",
      "note": "첫째와 셋째 동치는 (4.2), 가운데 동치는 가정이다."
     },
     {
      "t": "s",
      "claim": "$f=g$",
-     "why": "외연공리"
+     "why": "같은 원소를 가진 두 그래프는 외연공리에 의해 같으므로"
     }
    ],
    "added": true,
@@ -789,23 +789,23 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(x,y) \\in G$인 $x$가 있다",
-     "why": "치역의 정의 3.63"
+     "why": "치역의 원소 $y$에는 $(x,y) \\in G$인 $x$가 있으므로"
     },
     {
      "t": "s",
      "claim": "$x \\in dom\\ G$",
-     "why": "정의역의 정의 3.63",
+     "why": "$(x,y) \\in G$인 $y$가 있으면 $x \\in dom\\ G$이므로",
      "note": "$(x,y) \\in G$인 $y$가 있으므로."
     },
     {
      "t": "s",
      "claim": "$y = G(x)$",
-     "why": "표기 (4.3)"
+     "why": "$y = G(x) \\iff (x,y) \\in G$이므로"
     },
     {
      "t": "s",
      "claim": "$G$는 $ran\\ G$로 전사",
-     "why": "주의 4.15의 정의, $B := ran\\ G$",
+     "why": "모든 $y \\in ran\\ G$에 $y = G(x)$인 $x \\in dom\\ G$가 있으면 $ran\\ G$로 전사이므로",
      "note": "$y$가 임의였으므로 모든 $y \\in ran\\ G$에 원상이 있다."
     }
    ],
@@ -844,36 +844,36 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$g \\subset C \\times B$",
-     "why": "곱의 정의, $A \\subset C$",
+     "why": "$f \\subset A \\times B \\subset C \\times B$이고 $K \\subset (C - A) \\times \\{b\\}$이므로",
      "note": "$(x,y) \\in f$이면 $(x,y) \\in A \\times B \\subset C \\times B$. $(x,y) \\in K$이면 $x \\in C - A \\subset C$, $y = b \\in B$. 따라서 $g$는 그래프다."
     },
     {
      "t": "s",
      "claim": "$g$는 (F2)를 만족",
-     "why": "$f$의 F2, $K$의 정의",
+     "why": "$f$와 $K$가 각각 (F2)를 만족하고 정의역 $A$, $C - A$가 서로소이므로",
      "note": "$(x,y_1),(x,y_2) \\in g$라 하자. $dom\\ f = A$와 $dom\\ K = C - A$는 서로소이므로 $x$는 둘 중 한 곳에만 있다.<br>• $x \\in A$: 두 쌍 모두 $K$가 아니라 $f$의 원소 $\\Rightarrow$ $f$의 (F2)로 $y_1 = y_2$.<br>• $x \\in C - A$: 두 쌍 모두 $K$의 원소 $\\Rightarrow y_1 = y_2 = b$."
     },
     {
      "t": "s",
      "claim": "$dom\\ g = C$",
-     "why": "정리 3.77(1)",
+     "why": "합집합의 정의역은 정의역들의 합집합이므로",
      "note": "$dom\\ g = dom\\ f \\cup dom\\ K = A \\cup (C - A) = C$. 마지막 등호는 $A \\subset C$이기 때문."
     },
     {
      "t": "s",
      "claim": "$ran\\ g \\subset B$",
-     "why": "정리 3.77(2), 보조정리 4.5",
+     "why": "합집합의 치역은 치역들의 합집합이고 $ran\\ f \\subset B$, $ran\\ K = \\{b\\}$이므로",
      "note": "$ran\\ g = ran\\ f \\cup ran\\ K \\subset B \\cup \\{b\\} = B$."
     },
     {
      "t": "s",
      "claim": "$g : C \\to B$는 함수",
-     "why": "정리 4.8"
+     "why": "그래프 $g$가 (F2)를 만족하고 $dom\\ g = C$, $ran\\ g \\subset B$이므로"
     },
     {
      "t": "s",
      "claim": "$A$ 위에서 $g = f$",
-     "why": "표기 (4.2)",
+     "why": "$y = g(x) \\iff (x,y) \\in g$이고 $f \\subset g$이므로",
      "note": "$x \\in A$이면 $(x,f(x)) \\in f \\subset g$이고, $g$가 함수이므로 $g(x) = f(x)$."
     },
     {
@@ -887,23 +887,23 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$g = f \\cup K$, $g' = f \\cup K'$ 둘 다 확장",
-     "why": "존재 증명 재사용",
+     "why": "존재 증명과 같은 방법으로 $b'$에 대해서도 확장이 만들어지므로",
      "note": "$K' = \\{(x,b') : x \\in C - A\\}$. (1)의 논증을 $b'$로 그대로 반복하면 된다."
     },
     {
      "t": "s",
      "claim": "$x_0 \\in C - A$가 있다",
-     "why": "$A \\subsetneq C$"
+     "why": "$A$가 $C$의 진부분모임이므로"
     },
     {
      "t": "s",
      "claim": "$g(x_0) = b \\ne b' = g'(x_0)$",
-     "why": "표기 (4.2)"
+     "why": "$(x_0,b) \\in K \\subset g$이고 $(x_0,b') \\in K' \\subset g'$이므로"
     },
     {
      "t": "s",
      "claim": "$g \\ne g'$",
-     "why": "정리 4.13",
+     "why": "정의역과 공역이 같은 두 함수는 어떤 점에서 값이 다르면 서로 다르므로",
      "note": "정의역과 공역이 같은 두 함수가 같으려면 모든 점에서 값이 같아야 하는데, $x_0$에서 다르다."
     }
    ],
@@ -947,12 +947,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(x,y) \\in f_1$이면 $(x,y) \\in f$",
-     "why": "$f_1 \\subset f_1 \\cup f_2 = f$"
+     "why": "$f_1 \\subset f_1 \\cup f_2 = f$이므로"
     },
     {
      "t": "s",
      "claim": "$x \\in B$",
-     "why": "정의역의 정의, $dom\\ f_1 = B$ (정리 4.8)",
+     "why": "$(x,y) \\in f_1$이면 $x \\in dom\\ f_1$이고, 함수 $f_1 : B \\to A$의 정의역은 $B$이므로",
      "note": "$(x,y) \\in f_1$이면 $x \\in dom\\ f_1$이고, $f_1 : B \\to A$가 함수이므로 $dom\\ f_1 = B$이다."
     },
     {
@@ -962,18 +962,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(x,y) \\in f$, $x \\in B$라 하면 $(x,y) \\in f_1$ 또는 $(x,y) \\in f_2$",
-     "why": "$f = f_1 \\cup f_2$"
+     "why": "$f = f_1 \\cup f_2$의 원소는 $f_1$ 또는 $f_2$에 속하므로"
     },
     {
      "t": "s",
      "claim": "$(x,y) \\in f_2$는 불가능하다",
-     "why": "귀류법, $dom\\ f_2 = C$ (정리 4.8), $B \\cap C = \\emptyset$",
+     "why": "$(x,y) \\in f_2$이면 $x \\in dom\\ f_2 = C$인데 $B \\cap C = \\emptyset$이므로 귀류법에 의해",
      "note": "$(x,y) \\in f_2$라 하면 $x \\in dom\\ f_2 = C$인데, $C \\cap B = \\emptyset$이므로 $x \\notin B$가 되어 $x \\in B$에 모순이다."
     },
     {
      "t": "s",
      "claim": "따라서 $(x,y) \\in f_1$",
-     "why": "③에서 ④의 가능성이 소거됨"
+     "why": "③에서 $f_1$ 또는 $f_2$에 속하고 ④에서 $f_2$는 불가능하므로"
     },
     {
      "t": "h",
@@ -990,13 +990,13 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$dom\\ f = (dom\\ f_1) \\cup (dom\\ f_2) = B \\cup C$",
-     "why": "정리 3.77, 정리 4.8",
+     "why": "합집합의 정의역은 정의역들의 합집합이고, 함수 $f_1, f_2$의 정의역은 각각 $B$, $C$이므로",
      "note": "합집합의 정의역은 정의역의 합집합이고, 각각 $dom\\ f_1 = B$, $dom\\ f_2 = C$이다."
     },
     {
      "t": "s",
      "claim": "$ran\\ f = (ran\\ f_1) \\cup (ran\\ f_2) \\subset A \\cup A = A$",
-     "why": "정리 3.77, 정리 4.8"
+     "why": "합집합의 치역은 치역들의 합집합이고, $ran\\ f_1, ran\\ f_2 \\subset A$이므로"
     },
     {
      "t": "h",
@@ -1005,12 +1005,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$x \\in B$이면 $(x, f_1(x)) \\in f_1 \\subset f$",
-     "why": "(4.2), $f_1 \\subset f$"
+     "why": "$f_1$이 함수라 $x \\in B$이면 $(x, f_1(x)) \\in f_1$이고 $f_1 \\subset f$이므로"
     },
     {
      "t": "s",
      "claim": "$f(x) = f_1(x)$",
-     "why": "(4.3)",
+     "why": "그래프에서 $G(x) = y \\iff (x,y) \\in G$이고 ⑧에서 $(x, f_1(x)) \\in f$이므로",
      "note": "$x \\in C$이면 같은 논법으로 $f(x) = f_2(x)$이다."
     },
     {
@@ -1020,24 +1020,24 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(x,y_1) \\in f$, $(x,y_2) \\in f$라 하면 네 경우가 있다",
-     "why": "$f = f_1 \\cup f_2$",
+     "why": "$f = f_1 \\cup f_2$라 $(x,y_1)$, $(x,y_2)$가 각각 $f_1$ 또는 $f_2$에 속하므로",
      "note": "경우 1: $f_1, f_2$ / 경우 2: $f_2, f_1$ / 경우 3: $f_1, f_1$ / 경우 4: $f_2, f_2$ (각각 $(x,y_1)$, $(x,y_2)$가 속하는 함수)."
     },
     {
      "t": "s",
      "claim": "경우 1, 2는 일어날 수 없다",
-     "why": "$dom\\ f_1 = B$, $dom\\ f_2 = C$ (정리 4.8), $B \\cap C = \\emptyset$",
+     "why": "함수 $f_1, f_2$의 정의역은 각각 $B$, $C$이고 $B \\cap C = \\emptyset$이므로",
      "note": "$x$가 $dom\\ f_1$과 $dom\\ f_2$에 동시에 있어야 하는데, $x \\in B$이면서 $x \\in C$일 수는 없다."
     },
     {
      "t": "s",
      "claim": "경우 3: $y_1 = y_2$",
-     "why": "$f_1$의 (F2)"
+     "why": "$f_1$이 함수이면 같은 $x$에 대응하는 값은 하나뿐이므로"
     },
     {
      "t": "s",
      "claim": "경우 4: $y_1 = y_2$",
-     "why": "$f_2$의 (F2)"
+     "why": "$f_2$가 함수이면 같은 $x$에 대응하는 값은 하나뿐이므로"
     }
    ],
    "added": true,
@@ -1068,7 +1068,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$x_1, x_2 \\in dom\\ f$, $x_1 = x_2 =: x$라 두면 $x \\in B \\cup C$",
-     "why": "보조정리 4.24(3): $dom\\ f = B \\cup C$",
+     "why": "$dom\\ f = B \\cup C$이므로",
      "note": "그러므로 $x \\in B$이거나 $x \\in C$이다."
     },
     {
@@ -1078,17 +1078,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f(x_1) = f(x) = f_1(x)$이고 $f(x_2) = f(x) = f_1(x)$",
-     "why": "보조정리 4.24(4)"
+     "why": "$x \\in B$이면 $f(x) = f_1(x)$이므로"
     },
     {
      "t": "s",
      "claim": "$f_1(x)$는 하나의 값으로 정해진다",
-     "why": "$f_1 : B \\to A$가 함수: (F1)로 존재, (F2)로 유일"
+     "why": "$f_1 : B \\to A$가 함수이면 각 $x \\in B$에 값이 존재하고 하나뿐이므로"
     },
     {
      "t": "s",
      "claim": "$f(x_1) = f_1(x) = f(x_2)$",
-     "why": "②, ③ 을 이어 붙임"
+     "why": "②와 ③에서 $f_1(x)$가 하나의 값이므로"
     },
     {
      "t": "h",
@@ -1097,13 +1097,13 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f(x_1) = f_2(x) = f(x_2)$",
-     "why": "보조정리 4.24(4), $f_2 : C \\to A$의 (F1)·(F2)",
+     "why": "$x \\in C$이면 $f(x) = f_2(x)$이고, 함수 $f_2 : C \\to A$의 값은 하나뿐이므로",
      "note": "경우 $x \\in B$와 똑같이 $f_2$로 바꿔 쓴다."
     },
     {
      "t": "s",
      "claim": "어느 경우든 $f(x_1) = f(x_2)$이므로 $f$는 (F2’)을 만족한다",
-     "why": "$B \\cap C = \\emptyset$: 두 경우 중 정확히 하나만 일어남",
+     "why": "$B \\cap C = \\emptyset$이어서 두 경우 중 정확히 하나만 일어나므로",
      "note": "$x \\in B$와 $x \\in C$가 동시에 성립할 수 없어, 어느 쪽 공식을 쓸지 헷갈릴 일이 없다."
     }
    ],
@@ -1134,17 +1134,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$dom\\ f = B \\cup C$이고 $ran\\ f \\subset A$",
-     "why": "보조정리 4.24(3)"
+     "why": "합집합의 정의역·치역은 각각의 합집합이고 $f_1$, $f_2$가 $B$, $C$에서 $A$로 가는 함수이므로"
     },
     {
      "t": "s",
      "claim": "$f$는 (F2)를 만족한다",
-     "why": "보조정리 4.24(5)"
+     "why": "$f_1$, $f_2$가 (F2)를 만족하고 정의역 $B$, $C$가 서로소이므로"
     },
     {
      "t": "s",
      "claim": "$f : B \\cup C \\to A$는 함수이다",
-     "why": "정리 4.8: ①, ② 가 세 조건을 채움"
+     "why": "①, ②에서 그래프 $f$가 (F2)를 만족하고 정의역이 $B \\cup C$, 치역이 $A$에 포함되므로"
     },
     {
      "t": "h",
@@ -1153,12 +1153,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f_1(x) = f(x)\\ \\ \\forall x \\in B$ 이고 $f_2(x) = f(x)\\ \\ \\forall x \\in C$ (4.7)",
-     "why": "(1)로 $f$가 함수 + 보조정리 4.24(4)"
+     "why": "$f$가 함수이고 $x \\in B$이면 $f(x) = f_1(x)$, $x \\in C$이면 $f(x) = f_2(x)$이므로"
     },
     {
      "t": "s",
      "claim": "$f_1 = f_{[B]}$, $f_2 = f_{[C]}$",
-     "why": "제한의 정의 (4.5), 예제 4.21",
+     "why": "제한 $f_{[B]}$는 $B$ 위에서 $f$와 값이 같은 함수이고 ④가 성립하므로",
      "note": "$B \\subset B \\cup C$이므로 $f_{[B]}$가 정의되고, (4.5)가 ④와 같은 식이다."
     },
     {
@@ -1168,7 +1168,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f : B \\cup C \\to A$는 $f_1$을 $B \\cup C$로 확장한 것이다",
-     "why": "(4.7)과 확장의 정의 (4.6), 예제 4.22",
+     "why": "$B \\subset B \\cup C$이고 ④에서 $B$ 위의 값이 $f_1$과 같으므로",
      "note": "$B \\subset B \\cup C$에서 $f(x) = f_1(x)\\ \\ \\forall x \\in B$이다. (4)는 $f_2$, $C$로 똑같다 (노트에서 생략)."
     }
    ],
@@ -1195,42 +1195,42 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$ran(g \\circ f) \\subset ran\\ g \\subset C$",
-     "why": "정리 3.64(4), 정리 4.8",
+     "why": "합성의 치역은 $g$의 치역에 포함되고, $g : B \\to C$의 치역은 $C$에 포함되므로",
      "note": "합성의 값은 결국 $g$가 내놓는 값이다."
     },
     {
      "t": "s",
      "claim": "$ran\\ f \\subset B = dom\\ g$",
-     "why": "정리 4.8, $f$와 $g$에 각각",
+     "why": "$f : A \\to B$의 치역은 $B$에 포함되고, $g : B \\to C$의 정의역은 $B$이므로",
      "note": "$f$의 값이 모두 $g$의 정의역 안에 떨어진다."
     },
     {
      "t": "s",
      "claim": "$dom(g \\circ f) = dom\\ f = A$",
-     "why": "따름정리 3.65, 정리 4.8",
+     "why": "$ran\\ f \\subset dom\\ g$이면 $dom(g \\circ f) = dom\\ f$이고, $f$의 정의역은 $A$이므로",
      "note": "②가 성립하면 합성해도 정의역이 줄지 않는다."
     },
     {
      "t": "s",
      "claim": "(F2): $(x,y_1),(x,y_2) \\in g \\circ f$이면 $z_1, z_2$가 있다",
-     "why": "합성의 정의 3.61",
+     "why": "합성의 원소 $(x,y)$는 $(x,z) \\in f$, $(z,y) \\in g$인 $z$가 있는 것이므로",
      "note": "$(x,z_1) \\in f,\\ (z_1,y_1) \\in g$ 그리고 $(x,z_2) \\in f,\\ (z_2,y_2) \\in g$."
     },
     {
      "t": "s",
      "claim": "$z_1 = z_2$",
-     "why": "$f$의 F2"
+     "why": "$f$는 (F2)를 만족하므로"
     },
     {
      "t": "s",
      "claim": "$y_1 = y_2$",
-     "why": "$g$의 F2",
+     "why": "$g$는 (F2)를 만족하므로",
      "note": "$(z_1,y_1) \\in g$이고 $(z_1,y_2) = (z_2,y_2) \\in g$이므로."
     },
     {
      "t": "s",
      "claim": "$g \\circ f : A \\to C$는 함수",
-     "why": "정리 4.8"
+     "why": "그래프 $g \\circ f$가 (F2)를 만족하고 $dom(g \\circ f) = A$, $ran(g \\circ f) \\subset C$이므로"
     }
    ],
    "key": "정리 4.8의 세 조건을 확인한다. (F2)는 $x \\xrightarrow{f} z \\xrightarrow{g} y$에서 <b>두 정거장이 각각 유일</b>하기 때문에 성립한다. $g \\circ f$는 정의 3.61에 의해 처음부터 그래프다.",
@@ -1260,23 +1260,23 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$x \\overset{g \\circ f}{\\longmapsto} y \\iff (x,y) \\in g \\circ f$",
-     "why": "정의 4.7(3)을 $h = g \\circ f$에 적용"
+     "why": "함수 $h$에서 $x \\overset{h}{\\mapsto} y$는 $(x,y) \\in h$를 뜻하므로"
     },
     {
      "t": "s",
      "claim": "$(x,y) \\in g \\circ f \\iff \\exists z \\ni (x,z) \\in f$ and $(z,y) \\in g$",
-     "why": "정의 3.61 (그래프의 합성)",
+     "why": "$g \\circ f$는 $(x,z) \\in f$, $(z,y) \\in g$인 $z$가 있는 $(x,y)$들의 모임이므로",
      "note": "$f$가 먼저, $g$가 나중이다."
     },
     {
      "t": "s",
      "claim": "$(x,z) \\in f \\iff x \\overset{f}{\\mapsto} z$ 이고 $(z,y) \\in g \\iff z \\overset{g}{\\mapsto} y$",
-     "why": "정의 4.7(3)을 $f$와 $g$에 적용"
+     "why": "①의 화살표 표기를 함수 $f$와 $g$에 각각 쓰면"
     },
     {
      "t": "s",
      "claim": "$x \\overset{g \\circ f}{\\longmapsto} y \\iff \\exists z \\ni x \\overset{f}{\\mapsto} z$ and $z \\overset{g}{\\mapsto} y$",
-     "why": "①–③을 이어 붙임"
+     "why": "①, ②, ③을 이어 붙이면"
     }
    ],
    "added": true,
@@ -1302,28 +1302,28 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$x \\in dom\\ g \\circ f$",
-     "why": "정리 4.27: $g \\circ f : A \\to C$는 함수이고 $dom\\ g \\circ f = A$"
+     "why": "합성 $g \\circ f : A \\to C$는 함수라 정의역이 $A$이고 $x \\in A$이므로"
     },
     {
      "t": "s",
      "claim": "$(x, f(x)) \\in f$",
-     "why": "(4.2), $f : A \\to B$가 함수"
+     "why": "$f : A \\to B$가 함수이고 $x \\in A$이면 $(x, f(x)) \\in f$이므로"
     },
     {
      "t": "s",
      "claim": "$(f(x), g(f(x))) \\in g$",
-     "why": "(4.2), $f(x) \\in B = dom\\ g$",
+     "why": "$f(x) \\in B = dom\\ g$이고 $g$가 함수이므로",
      "note": "$f(x) \\in B$이므로 $g$의 정의역 안에 있고, 그래서 $g(f(x))$가 정의된다."
     },
     {
      "t": "s",
      "claim": "$(x, g(f(x))) \\in g \\circ f$",
-     "why": "정의 3.61, 중간 정거장 $z = f(x)$로 ②, ③ 을 연결"
+     "why": "$(x, f(x)) \\in f$, $(f(x), g(f(x))) \\in g$인 $z = f(x)$가 있으면 $(x, g(f(x))) \\in g \\circ f$이므로"
     },
     {
      "t": "s",
      "claim": "$g \\circ f(x) = g(f(x))$",
-     "why": "④와 (4.2), $g \\circ f$가 함수"
+     "why": "$g \\circ f$가 함수라 $y = g \\circ f(x) \\iff (x,y) \\in g \\circ f$이고 ④가 성립하므로"
     }
    ],
    "added": true,
@@ -1354,23 +1354,23 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$y = f(x) \\iff (x,y) \\in f$",
-     "why": "(4.2), $f$가 함수"
+     "why": "$f$가 함수이면 $y = f(x)$와 $(x,y) \\in f$는 같은 말이므로"
     },
     {
      "t": "s",
      "claim": "$(x,y) \\in f \\iff (y,x) \\in f^{-1}$",
-     "why": "역그래프의 정의 3.60"
+     "why": "$f^{-1}$은 $f$의 순서쌍마다 두 성분을 뒤바꾼 그래프이므로"
     },
     {
      "t": "s",
      "claim": "$(y,x) \\in f^{-1} \\iff x = f^{-1}(y)$",
-     "why": "(4.2)를 $f^{-1}$에 적용, $f$가 가역이므로 $f^{-1}$이 함수",
+     "why": "$f$가 가역이라 $f^{-1}$이 함수이고, 함수 $h$에서는 $x = h(y) \\iff (y,x) \\in h$이므로",
      "note": "가역성(정의 4.30)은 오직 이 마지막 동치에서만 쓰인다."
     },
     {
      "t": "s",
      "claim": "$y = f(x) \\iff x = f^{-1}(y)$",
-     "why": "①–③을 이어 붙임"
+     "why": "①, ②, ③을 이어 붙이면"
     }
    ],
    "added": true,
@@ -1401,23 +1401,23 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "반례: $A = \\{a_1,a_2\\}$ ($a_1 \\ne a_2$), $B = \\{b\\}$, $f = \\{(a_1,b),(a_2,b)\\}$",
-     "why": "상수함수"
+     "why": "$a_1 \\ne a_2$를 같은 $b$로 보내는 상수함수라 단사가 아니므로"
     },
     {
      "t": "s",
      "claim": "$f^{-1} = \\{(b,a_1),(b,a_2)\\}$",
-     "why": "역그래프의 정의 3.60"
+     "why": "역그래프는 순서쌍의 두 성분을 뒤바꾼 것이므로"
     },
     {
      "t": "s",
      "claim": "$f^{-1}$은 함수가 아니고, $f$는 가역이 아니다",
-     "why": "F2 위반, 정의 4.30",
+     "why": "$b$에 서로 다른 $a_1, a_2$가 대응하여 (F2)가 깨지고, 역그래프가 함수가 아니면 가역이 아니므로",
      "note": "$b$ 하나에 $a_1, a_2$ 두 값이 붙어 있다."
     },
     {
      "t": "s",
      "claim": "동치가 성립한다고 하면 모순",
-     "why": "$\\Rightarrow$ 방향을 두 번",
+     "why": "$b = f(a_1)$이면 $a_1 = f^{-1}(b)$이고 $b = f(a_2)$이면 $a_2 = f^{-1}(b)$이므로",
      "note": "$b = f(a_1)$에서 $a_1 = f^{-1}(b)$, $b = f(a_2)$에서 $a_2 = f^{-1}(b)$. 따라서 $a_1 = a_2$인데, 이는 가정에 모순이다."
     },
     {
@@ -1458,13 +1458,13 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$dom\\ f^{-1} \\subset B$",
-     "why": "정의역·역그래프·치역의 정의, 정리 4.8",
+     "why": "$(y,x) \\in f^{-1}$이면 $(x,y) \\in f$이고 $ran\\ f \\subset B$이므로",
      "note": "$y \\in dom\\ f^{-1} \\Rightarrow (y,x) \\in f^{-1}$인 $x$가 있다 $\\Rightarrow (x,y) \\in f \\Rightarrow y \\in ran\\ f \\subset B$."
     },
     {
      "t": "s",
      "claim": "$B \\subset dom\\ f^{-1}$",
-     "why": "SURJ $\\leftarrow$ 전사 사용",
+     "why": "$f$가 전사이면 모든 $y \\in B$에 $(x,y) \\in f$인 $x$가 있으므로",
      "note": "$y \\in B \\Rightarrow (x,y) \\in f$인 $x \\in A$가 있다 $\\Rightarrow (y,x) \\in f^{-1} \\Rightarrow y \\in dom\\ f^{-1}$."
     },
     {
@@ -1474,7 +1474,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$x \\in ran\\ f^{-1}$이면 $x \\in A$",
-     "why": "치역·정의역의 정의, 정리 4.8",
+     "why": "$(y,x) \\in f^{-1}$이면 $(x,y) \\in f$이고, $f$의 정의역은 $A$이므로",
      "note": "$(y,x) \\in f^{-1} \\Rightarrow (x,y) \\in f \\Rightarrow x \\in dom\\ f = A$."
     },
     {
@@ -1484,13 +1484,13 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(y,x_1),(y,x_2) \\in f^{-1}$이면 $x_1 = x_2$",
-     "why": "INJ $\\leftarrow$ 단사 사용",
+     "why": "$f$가 단사이면 같은 $y$로 가는 $x$는 하나뿐이므로",
      "note": "$(x_1,y),(x_2,y) \\in f$이므로 단사성에 의해 $x_1 = x_2$. (교재는 문자를 $(x,y_1),(x,y_2) \\in f^{-1}$로 쓴다. 이때 $x$가 $B$의 원소 역할이다.)"
     },
     {
      "t": "s",
      "claim": "$f^{-1} : B \\to A$는 함수",
-     "why": "정리 4.8"
+     "why": "그래프 $f^{-1}$이 (F2)를 만족하고 $dom\\ f^{-1} = B$, $ran\\ f^{-1} \\subset A$이므로"
     }
    ],
    "key": "정리 4.8의 세 조건을 $f^{-1}$에 대해 확인한다. <b>전사는 “$dom\\ f^{-1} = B$”를, 단사는 $f^{-1}$의 (F2)를</b> 준다. $f^{-1}$은 정의 3.60에 의해 그래프다.",
@@ -1515,18 +1515,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f^{-1} : B \\to A$는 함수",
-     "why": "보조정리 4.33"
+     "why": "전단사함수의 역그래프는 함수이므로"
     },
     {
      "t": "s",
      "claim": "전사: $x \\in A$이면 $f^{-1}(y) = x$인 $y \\in B$가 있다",
-     "why": "$f$의 F1, 역그래프의 정의",
+     "why": "$f$는 모든 $x \\in A$에 대해 $(x,y) \\in f$인 $y$가 있고, 역그래프는 두 성분을 뒤바꾼 것이므로",
      "note": "$f$의 (F1)로 $(x,y) \\in f$인 $y \\in B$가 있고, $(y,x) \\in f^{-1}$이므로 $f^{-1}(y) = x$."
     },
     {
      "t": "s",
      "claim": "단사: $(y_1,x),(y_2,x) \\in f^{-1}$이면 $y_1 = y_2$",
-     "why": "$f$의 F2",
+     "why": "$f$가 (F2)를 만족하므로",
      "note": "$(x,y_1),(x,y_2) \\in f$이므로 $f$의 (F2)에 의해 $y_1 = y_2$."
     }
    ],
@@ -1552,27 +1552,27 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f^{-1} : B \\to A$는 함수",
-     "why": "가역의 정의 4.30"
+     "why": "가역함수는 역그래프가 함수인 함수이므로"
     },
     {
      "t": "s",
      "claim": "$dom\\ f^{-1} = B$",
-     "why": "정리 4.8"
+     "why": "$f^{-1} : B \\to A$의 정의역은 $B$이므로"
     },
     {
      "t": "s",
      "claim": "$ran\\ f = dom\\ f^{-1} = B$",
-     "why": "정리 3.64(2)"
+     "why": "역그래프의 정의역은 원래 그래프의 치역이므로"
     },
     {
      "t": "s",
      "claim": "$f$는 전사",
-     "why": "주의 4.15: SURJ $\\iff B = ran\\ f$"
+     "why": "$ran\\ f = B$이면 $f$는 전사이므로"
     },
     {
      "t": "s",
      "claim": "단사: $(x_1,y),(x_2,y) \\in f$이면 $x_1 = x_2$",
-     "why": "$f^{-1}$의 F2",
+     "why": "$f^{-1}$이 (F2)를 만족하므로",
      "note": "$(y,x_1),(y,x_2) \\in f^{-1}$이고 $f^{-1}$이 함수이므로."
     }
    ],
@@ -1602,7 +1602,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f^{-1} : B \\to A$는 함수이다",
-     "why": "보조정리 4.33",
+     "why": "$f$가 전단사이면 $f^{-1}$이 함수이므로",
      "note": "이것이 정의 4.30이 요구하는 조건 그대로이므로 $f$는 가역이다."
     },
     {
@@ -1612,7 +1612,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f$는 전단사이다",
-     "why": "정리 4.35"
+     "why": "가역함수는 전단사이므로"
     },
     {
      "t": "h",
@@ -1621,7 +1621,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f$가 가역이면 $f^{-1} : B \\to A$는 전단사이다",
-     "why": "(⇒)로 $f$가 전단사 → 정리 4.34"
+     "why": "$f$가 가역이면 $f$가 전단사이고, 전단사의 역은 다시 전단사이므로"
     }
    ],
    "added": true,
@@ -1651,22 +1651,22 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(x,y) \\in f^{-1} \\circ f$이면 $(x,z) \\in f$, $(z,y) \\in f^{-1}$인 $z$가 있다",
-     "why": "합성의 정의 3.61"
+     "why": "$f^{-1} \\circ f$의 원소 $(x,y)$에는 $(x,z) \\in f$, $(z,y) \\in f^{-1}$인 $z$가 있으므로"
     },
     {
      "t": "s",
      "claim": "$(y,z) \\in f$",
-     "why": "역그래프의 정의 3.60: $(z,y) \\in f^{-1}$"
+     "why": "$(z,y) \\in f^{-1}$이면 $(y,z) \\in f$이므로"
     },
     {
      "t": "s",
      "claim": "$x = y$",
-     "why": "$f$가 단사 (따름정리 4.36), ①과 ② 의 $(x,z), (y,z) \\in f$"
+     "why": "$f$가 가역이면 단사이고, $(x,z), (y,z) \\in f$이면 $f(x) = z = f(y)$이므로"
     },
     {
      "t": "s",
      "claim": "$x \\in dom\\ f = A$이므로 $(x,y) = (x,x) \\in I_A$",
-     "why": "정리 4.8, $I_A$의 정의"
+     "why": "함수 $f : A \\to B$의 정의역은 $A$이고, $I_A$는 $(x,x)$ 꼴 순서쌍들의 모임이므로"
     },
     {
      "t": "h",
@@ -1675,23 +1675,23 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(x,y) \\in I_A$이면 $x = y \\in A$이므로 $(x,x) \\in f^{-1} \\circ f$를 보이면 충분하다",
-     "why": "$I_A$의 정의"
+     "why": "$I_A$는 $(x,x)$ 꼴 순서쌍들의 모임이므로"
     },
     {
      "t": "s",
      "claim": "$f(x) = z$, 즉 $(x,z) \\in f$인 $z$가 있다",
-     "why": "$f$가 함수: (F1), (4.2)"
+     "why": "$f$가 함수이고 $x \\in A$이면 $(x, f(x)) \\in f$이므로"
     },
     {
      "t": "s",
      "claim": "$(z,x) \\in f^{-1}$",
-     "why": "보조정리 4.31: $z = f(x) \\Rightarrow x = f^{-1}(z)$",
+     "why": "$f$가 가역이면 $z = f(x)$일 때 $x = f^{-1}(z)$이므로",
      "note": "노트를 따라 보조정리 4.31(가역 가정)을 인용했지만, 이 줄은 역그래프의 정의 3.60만으로도 나온다: $(x,z) \\in f \\Rightarrow (z,x) \\in f^{-1}$."
     },
     {
      "t": "s",
      "claim": "$(x,x) \\in f^{-1} \\circ f$",
-     "why": "정의 3.61, 중간 정거장 $z$로 $(x,z) \\in f$와 $(z,x) \\in f^{-1}$를 연결"
+     "why": "$(x,z) \\in f$, $(z,x) \\in f^{-1}$인 $z$가 있으면 $(x,x) \\in f^{-1} \\circ f$이므로"
     },
     {
      "t": "h",
@@ -1700,18 +1700,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "(1)과 같은 순서로 두 포함을 보인다. $f \\circ f^{-1} \\subset I_B$: $(x,y) \\in f \\circ f^{-1}$이면 $(x,z) \\in f^{-1}$, $(z,y) \\in f$인 $z$가 있고, $(z,x) \\in f$이다",
-     "why": "정의 3.61, 정의 3.60",
+     "why": "합성의 원소에는 중간 정거장 $z$가 있고, $(x,z) \\in f^{-1}$이면 $(z,x) \\in f$이므로",
      "note": "노트는 “(1)과 매우 유사하므로 생략”이라 적었다. 이 단계와 다음 두 단계는 (1)을 거울에 비춘 것이다."
     },
     {
      "t": "s",
      "claim": "$x = y$이고 $x \\in dom\\ f^{-1} = B$이므로 $(x,y) \\in I_B$",
-     "why": "$f$의 (F2): $(z,x), (z,y) \\in f$, 그리고 $f^{-1}$이 함수라 $dom\\ f^{-1} = B$ (정리 4.8)"
+     "why": "$(z,x), (z,y) \\in f$에 $f$의 (F2)를 쓰고, 함수 $f^{-1} : B \\to A$의 정의역은 $B$이므로"
     },
     {
      "t": "s",
      "claim": "$I_B \\subset f \\circ f^{-1}$: $(x,x) \\in I_B$($x \\in B$)이면 $z := f^{-1}(x)$로 $(x,z) \\in f^{-1}$이고 $x = f(z)$, 즉 $(z,x) \\in f$이므로 $(x,x) \\in f \\circ f^{-1}$",
-     "why": "$I_B$의 정의, $f^{-1}$이 함수 (F1), 보조정리 4.31, 정의 3.61"
+     "why": "$f^{-1}$이 함수라 $z = f^{-1}(x)$가 있고, 가역이면 $z = f^{-1}(x) \\iff x = f(z)$이므로"
     }
    ],
    "added": true,
@@ -1742,7 +1742,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f^{-1} : B \\to A$는 함수",
-     "why": "정의 4.30 ($f$ 가역)"
+     "why": "$f$가 가역이면 $f^{-1}$이 $B$에서 $A$로 가는 함수이므로"
     },
     {
      "t": "h",
@@ -1751,27 +1751,27 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f^{-1} \\circ f : A \\to A$와 $I_A : A \\to A$가 모두 함수이다",
-     "why": "정리 4.27, 예제 4.17"
+     "why": "함수의 합성은 함수이고, 항등함수 $I_A$도 $A$에서 $A$로 가는 함수이므로"
     },
     {
      "t": "s",
      "claim": "$f^{-1} \\circ f(x) = I_A(x)\\ \\ \\forall x \\in A$를 보이면 충분하다",
-     "why": "정리 4.13"
+     "why": "정의역과 공역이 같은 두 함수는 모든 점에서 값이 같으면 같으므로"
     },
     {
      "t": "s",
      "claim": "$f^{-1} \\circ f(x) = f^{-1}(f(x))$",
-     "why": "연습문제 4.29"
+     "why": "합성함수의 값은 $g \\circ f(x) = g(f(x))$이므로"
     },
     {
      "t": "s",
      "claim": "$f^{-1}(f(x)) = x$",
-     "why": "보조정리 4.31: $y = f(x) \\Rightarrow x = f^{-1}(y)$에 $y = f(x)$ 대입"
+     "why": "$f$가 가역이면 $y = f(x)$일 때 $x = f^{-1}(y)$이므로 $y = f(x)$를 대입하면"
     },
     {
      "t": "s",
      "claim": "$f^{-1} \\circ f(x) = x = I_A(x)$이므로 $f^{-1} \\circ f = I_A$",
-     "why": "예제 4.17: $I_A(x) = x$, 그리고 ③의 정리 4.13"
+     "why": "$I_A(x) = x$이고 두 함수의 값이 모든 점에서 같으면 두 함수가 같으므로"
     },
     {
      "t": "h",
@@ -1780,22 +1780,22 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f \\circ f^{-1} : B \\to B$와 $I_B : B \\to B$가 함수이고, $f \\circ f^{-1}(y) = I_B(y)\\ \\ \\forall y \\in B$를 보이면 충분하다",
-     "why": "정리 4.27, 정리 4.13"
+     "why": "합성은 함수이고, 정의역·공역이 같은 두 함수는 값이 모두 같으면 같으므로"
     },
     {
      "t": "s",
      "claim": "$y \\in B$에 대해 $x := f^{-1}(y) \\in A$",
-     "why": "$f^{-1} : B \\to A$가 함수"
+     "why": "$f^{-1}$이 $B$에서 $A$로 가는 함수이므로"
     },
     {
      "t": "s",
      "claim": "$f \\circ f^{-1}(y) = f(f^{-1}(y)) = f(x) = y$",
-     "why": "연습문제 4.29, 보조정리 4.31: $x = f^{-1}(y) \\Rightarrow y = f(x)$"
+     "why": "합성함수의 값은 $g \\circ f(x) = g(f(x))$이고, $f$가 가역이면 $x = f^{-1}(y)$일 때 $y = f(x)$이므로"
     },
     {
      "t": "s",
      "claim": "$f \\circ f^{-1}(y) = y = I_B(y)$이므로 $f \\circ f^{-1} = I_B$",
-     "why": "예제 4.17, 정리 4.13"
+     "why": "$I_B(y) = y$이고 두 함수의 값이 모든 점에서 같으면 두 함수가 같으므로"
     }
    ],
    "added": true,
@@ -1829,24 +1829,24 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(y,g(y)) \\in g$",
-     "why": "$g$의 F1",
+     "why": "$g$가 함수이고 $y \\in B$이면 $(y,g(y)) \\in g$이므로",
      "note": "$y \\in ran\\ f \\subset B = dom\\ g$이므로."
     },
     {
      "t": "s",
      "claim": "$(x_1,g(y)),(x_2,g(y)) \\in g \\circ f$",
-     "why": "합성의 정의 3.61",
+     "why": "합성의 원소는 $(x,z) \\in f$, $(z,y) \\in g$인 $z$가 있는 것이므로",
      "note": "중간 정거장 $z = y$를 쓴다."
     },
     {
      "t": "s",
      "claim": "$(x_1,g(y)),(x_2,g(y)) \\in I_A$",
-     "why": "가정 $g \\circ f = I_A$"
+     "why": "$g \\circ f = I_A$이므로"
     },
     {
      "t": "s",
      "claim": "$x_1 = g(y) = x_2$",
-     "why": "$I_A$의 정의, 정리 3.54",
+     "why": "$I_A$의 원소는 $(t,t)$ 꼴이어서 두 성분이 같고, 순서쌍이 같으면 성분이 같으므로",
      "note": "$I_A$의 원소는 $(t,t)$ 꼴이라 두 성분이 같다."
     },
     {
@@ -1856,18 +1856,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$y \\in B$이면 $(y,y) \\in I_B = f \\circ g$",
-     "why": "$I_B$의 정의, 가정"
+     "why": "$I_B$는 $(y,y)$ 꼴 순서쌍들의 모임이고 $f \\circ g = I_B$이므로"
     },
     {
      "t": "s",
      "claim": "$(y,z) \\in g,\\ (z,y) \\in f$인 $z$가 있다",
-     "why": "합성의 정의",
+     "why": "합성의 원소는 $(y,z) \\in g$, $(z,y) \\in f$인 $z$가 있는 것이므로",
      "note": "$z \\in ran\\ g \\subset A$."
     },
     {
      "t": "s",
      "claim": "$y = f(z)$이고 $z \\in A \\Rightarrow$ 전사",
-     "why": "표기 (4.2), SURJ"
+     "why": "$y = f(z) \\iff (z,y) \\in f$이고, 모든 $y \\in B$에 대해 이런 $z \\in A$가 있으므로"
     }
    ],
    "key": "<b>단사</b>는 $g \\circ f = I_A$에서: $x_1, x_2$가 같은 $y$로 가면, $g$로 되돌릴 때 둘 다 $g(y)$로 가는데 $g \\circ f = I_A$라서 각자 제자리로 와야 한다. 그러니 $x_1 = g(y) = x_2$. <b>전사</b>는 $f \\circ g = I_B$에서: $y$를 $g$로 보냈다가 $f$로 가져오면 $y$이므로 $g(y)$가 $y$의 원상이다.",
@@ -1892,28 +1892,28 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f(x_1) = f(x_2)$라 하면 $g(f(x_1)) = g(f(x_2))$",
-     "why": "$g : B \\to A$가 함수 (F2’)",
+     "why": "$g$가 $B$에서 $A$로 가는 함수이면 같은 값에 $g$를 취하면 같은 값이므로",
      "note": "$f(x_i) \\in B = dom\\ g$이므로 $g$를 적용할 수 있다."
     },
     {
      "t": "s",
      "claim": "$g \\circ f(x_1) = g \\circ f(x_2)$",
-     "why": "연습문제 4.29"
+     "why": "합성함수의 값은 $g \\circ f(x) = g(f(x))$이므로"
     },
     {
      "t": "s",
      "claim": "$I_A(x_1) = I_A(x_2)$",
-     "why": "가정 $g \\circ f = I_A$"
+     "why": "가정에서 $g \\circ f = I_A$이므로"
     },
     {
      "t": "s",
      "claim": "$x_1 = x_2$",
-     "why": "예제 4.17: $I_A(x) = x$"
+     "why": "$I_A(x) = x$이므로"
     },
     {
      "t": "s",
      "claim": "$f$는 단사이다",
-     "why": "주의 4.15(2): (INJ) $\\iff$ ($f(x_1) = f(x_2) \\Rightarrow x_1 = x_2$)"
+     "why": "$f(x_1) = f(x_2) \\Rightarrow x_1 = x_2$가 성립하면 단사이므로"
     }
    ],
    "added": true,
@@ -1944,28 +1944,28 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$y \\in B$를 잡으면 $y = I_B(y) = f \\circ g(y)$",
-     "why": "예제 4.17, 가정 $f \\circ g = I_B$"
+     "why": "$I_B(y) = y$이고 가정에서 $f \\circ g = I_B$이므로"
     },
     {
      "t": "s",
      "claim": "$f \\circ g(y) = f(g(y))$",
-     "why": "연습문제 4.29",
+     "why": "합성함수의 값은 $f \\circ g(y) = f(g(y))$이므로",
      "note": "따라서 $y = f(g(y))$이다."
     },
     {
      "t": "s",
      "claim": "$g(y) \\in A$",
-     "why": "$g : B \\to A$가 함수"
+     "why": "$g$가 $B$에서 $A$로 가는 함수이므로"
     },
     {
      "t": "s",
      "claim": "$y$는 $A$의 원소 $g(y)$의 상이다",
-     "why": "①–③을 합침"
+     "why": "①, ②, ③을 합치면"
     },
     {
      "t": "s",
      "claim": "$f$는 전사이다",
-     "why": "$y \\in B$가 임의: (SURJ)",
+     "why": "$y \\in B$가 임의이고 각각 원상 $g(y)$를 가지므로 전사의 정의에 의해",
      "note": "$g(y)$가 원상을 구체적으로 만들어 주므로 선택공리가 필요 없다."
     }
    ],
@@ -1992,38 +1992,38 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f$는 전단사이다",
-     "why": "정리 4.39 ($g \\circ f = I_A$, $f \\circ g = I_B$)"
+     "why": "$g \\circ f = I_A$, $f \\circ g = I_B$이면 $f$가 단사이면서 전사이므로"
     },
     {
      "t": "s",
      "claim": "$f$는 가역이고 $f^{-1} : B \\to A$는 (전단사) 함수이다",
-     "why": "따름정리 4.36"
+     "why": "전단사함수는 가역이고 그 역함수도 전단사이므로"
     },
     {
      "t": "s",
      "claim": "$f^{-1}(y) = g(y)\\ \\ \\forall y \\in B$를 보이면 충분하다",
-     "why": "정리 4.13: $f^{-1}, g : B \\to A$가 둘 다 함수",
+     "why": "$f^{-1}$, $g$가 모두 $B \\to A$이고, 정의역과 공역이 같은 두 함수는 값이 모두 같으면 같으므로",
      "note": "이제 $f^{-1} = g$만 남았다."
     },
     {
      "t": "s",
      "claim": "$y \\in B$에 대해 $x_1 := f^{-1}(y)$, $x_2 := g(y)$",
-     "why": "$f^{-1}$과 $g$가 $B$에서 $A$로 가는 함수"
+     "why": "$f^{-1}$과 $g$가 모두 $B$에서 $A$로 가는 함수이므로"
     },
     {
      "t": "s",
      "claim": "$y = f(x_1)$",
-     "why": "보조정리 4.31: $x_1 = f^{-1}(y) \\Rightarrow y = f(x_1)$"
+     "why": "$f$가 가역이면 $x_1 = f^{-1}(y)$일 때 $y = f(x_1)$이므로"
     },
     {
      "t": "s",
      "claim": "$g(y) = g \\circ f(x_1) = I_A(x_1) = x_1$",
-     "why": "⑤, 연습문제 4.29, 가정 $g \\circ f = I_A$ (정리 4.13), $I_A$의 정의"
+     "why": "⑤와 $g \\circ f(x) = g(f(x))$, 그리고 $g \\circ f = I_A$, $I_A(x) = x$이므로"
     },
     {
      "t": "s",
      "claim": "$x_1 = x_2$, 즉 $f^{-1}(y) = g(y)$",
-     "why": "⑥과 $x_2 = g(y)$"
+     "why": "⑥에서 $g(y) = x_1$이고 $x_2 = g(y)$이므로"
     }
    ],
    "added": true,
@@ -2058,17 +2058,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$g := f^{-1}$로 두면 $g : B \\to A$는 함수이다",
-     "why": "정의 4.30"
+     "why": "$f$가 가역이면 $f^{-1}$이 $B$에서 $A$로 가는 함수이므로"
     },
     {
      "t": "s",
      "claim": "$g \\circ f = f^{-1} \\circ f = I_A$이고 $f \\circ g = f \\circ f^{-1} = I_B$",
-     "why": "정리 4.37"
+     "why": "$f$가 가역이면 $f^{-1} \\circ f = I_A$이고 $f \\circ f^{-1} = I_B$이므로"
     },
     {
      "t": "s",
      "claim": "그러한 $g$가 존재하고 $g = f^{-1}$이다",
-     "why": "①, ② 를 합침"
+     "why": "①과 ②를 합치면"
     },
     {
      "t": "h",
@@ -2077,7 +2077,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f$는 가역이고 $f^{-1} = g$이다",
-     "why": "따름정리 4.42"
+     "why": "$g \\circ f = I_A$, $f \\circ g = I_B$이면 $f$가 가역이고 $f^{-1} = g$이므로"
     }
    ],
    "added": true,
@@ -2103,23 +2103,23 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f^{-1} : B \\to A$는 함수",
-     "why": "정의 4.30, $f$ 가역"
+     "why": "$f$가 가역이면 역그래프가 함수이므로"
     },
     {
      "t": "s",
      "claim": "보일 것: $(f^{-1})^{-1} : A \\to B$가 함수",
-     "why": "정의 4.30을 $f^{-1}$에 적용",
+     "why": "$f^{-1}$이 가역이려면 그 역그래프가 함수여야 하므로",
      "note": "정의역·공역 자리가 바뀐다는 점에 주의: $f^{-1} : B \\to A$의 역은 $A \\to B$다."
     },
     {
      "t": "s",
      "claim": "$(f^{-1})^{-1} = f$",
-     "why": "정리 3.62(2): $(G^{-1})^{-1} = G$"
+     "why": "역그래프의 역그래프는 원래 그래프이므로"
     },
     {
      "t": "s",
      "claim": "$f : A \\to B$는 함수이므로 $f^{-1}$은 가역",
-     "why": "정의 4.30"
+     "why": "$(f^{-1})^{-1} : A \\to B$가 함수이면 $f^{-1}$은 가역이고, ③에서 그것은 $f$이므로"
     }
    ],
    "key": "정의 4.30을 $f$ 대신 $f^{-1}$에 적용한다: “$f^{-1}$이 가역 $\\iff (f^{-1})^{-1} : A \\to B$가 함수”. 그리고 $(f^{-1})^{-1} = f$.",
@@ -2148,7 +2148,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$g \\circ f = I_A$인 $g : B \\to A$가 있으면 $f$는 단사이다",
-     "why": "연습문제 4.40"
+     "why": "왼쪽 역함수가 있는 함수는 단사이므로"
     },
     {
      "t": "h",
@@ -2157,22 +2157,22 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$C := ran\\ f$라 하면 $f : A \\to C$는 함수이다",
-     "why": "따름정리 4.9: $ran\\ f \\subset C$"
+     "why": "치역을 포함하는 모임으로 공역을 바꿔도 함수이고 $ran\\ f \\subset C$이므로"
     },
     {
      "t": "s",
      "claim": "$f : A \\to C$는 전단사이다",
-     "why": "가정으로 단사, $C = ran\\ f$이므로 전사 (정의 4.14(3), 주의 4.15)"
+     "why": "단사가 가정이고, 공역이 치역과 같으면 전사이므로"
     },
     {
      "t": "s",
      "claim": "$f^{-1} : C \\to A$는 전단사 함수이다",
-     "why": "따름정리 4.36"
+     "why": "전단사함수의 역은 전단사함수이므로"
     },
     {
      "t": "s",
      "claim": "$f^{-1}(f(x)) = I_A(x)\\ \\ \\forall x \\in A$ (4.8)",
-     "why": "정리 4.37 (따름정리 4.43), 연습문제 4.29, 예제 4.17"
+     "why": "가역이면 $f^{-1} \\circ f = I_A$이고 $f^{-1} \\circ f(x) = f^{-1}(f(x))$이므로"
     },
     {
      "t": "h",
@@ -2181,13 +2181,13 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$a \\in A$를 하나 잡고 상수함수 $K_a : B - C \\to A$를 만든다",
-     "why": "$A \\neq \\emptyset$, 예제 4.18",
+     "why": "$A \\neq \\emptyset$이면 $a \\in A$를 잡을 수 있고, 상수함수는 $B - C$의 모든 원소를 $a$로 보내므로",
      "note": "$K_a = \\{(x,a) : x \\in B - C\\}$이다."
     },
     {
      "t": "s",
      "claim": "$g := f^{-1} \\cup K_a$는 함수 $g : B \\to A$이다",
-     "why": "정리 4.26(1), $C \\cap (B - C) = \\emptyset$, $C \\cup (B - C) = B$ ($C = ran\\ f \\subset B$, 보조정리 4.5)",
+     "why": "정의역이 서로소인 두 함수의 합집합은 함수이고 $C \\cup (B - C) = B$이므로",
      "note": "$f^{-1} : C \\to A$와 $K_a : B - C \\to A$의 정의역이 서로소이므로 붙일 수 있다."
     },
     {
@@ -2197,23 +2197,23 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$g \\circ f(x) = I_A(x)\\ \\ \\forall x \\in A$를 보이면 충분하다",
-     "why": "정리 4.13",
+     "why": "정의역과 공역이 같은 두 함수는 모든 점에서 값이 같으면 같으므로",
      "note": "$g \\circ f : A \\to A$는 정리 4.27로 함수이다."
     },
     {
      "t": "s",
      "claim": "$g \\circ f(x) = g(f(x))$",
-     "why": "연습문제 4.29"
+     "why": "합성함수의 값은 $g \\circ f(x) = g(f(x))$이므로"
     },
     {
      "t": "s",
      "claim": "$g(f(x)) = f^{-1}(f(x))$",
-     "why": "$f(x) \\in ran\\ f = C$이므로 보조정리 4.24(4)"
+     "why": "$f(x) \\in ran\\ f = C$이면 $g$의 값은 $f^{-1}$의 값과 같으므로"
     },
     {
      "t": "s",
      "claim": "$f^{-1}(f(x)) = I_A(x)$",
-     "why": "(4.8)"
+     "why": "⑤에서 $f^{-1}(f(x)) = I_A(x)$를 보였으므로"
     }
    ],
    "added": true,
@@ -2252,19 +2252,19 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(x_1,y),(x_2,y) \\in g \\circ f$이면 $z_1, z_2$가 있다",
-     "why": "합성의 정의 3.61",
+     "why": "합성의 원소는 $(x,z) \\in f$, $(z,y) \\in g$인 $z$가 있는 것이므로",
      "note": "$(x_1,z_1) \\in f,\\ (z_1,y) \\in g$ 그리고 $(x_2,z_2) \\in f,\\ (z_2,y) \\in g$."
     },
     {
      "t": "s",
      "claim": "$z_1 = z_2$",
-     "why": "$g$의 INJ",
+     "why": "$g$가 단사이면 같은 $y$로 가는 원소는 하나뿐이므로",
      "note": "$(z_1,y),(z_2,y) \\in g$로 같은 $y$에 도착하므로."
     },
     {
      "t": "s",
      "claim": "$x_1 = x_2$",
-     "why": "$f$의 INJ",
+     "why": "$f$가 단사이면 같은 $z$로 가는 원소는 하나뿐이므로",
      "note": "$(x_1,z_1) \\in f$이고 $(x_2,z_1) = (x_2,z_2) \\in f$이므로."
     },
     {
@@ -2274,17 +2274,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$z \\in C$이면 $(y,z) \\in g$인 $y \\in B$가 있다",
-     "why": "$g$의 SURJ"
+     "why": "$g$가 전사이면 모든 $z \\in C$에 $(y,z) \\in g$인 $y$가 있으므로"
     },
     {
      "t": "s",
      "claim": "$(x,y) \\in f$인 $x \\in A$가 있다",
-     "why": "$f$의 SURJ"
+     "why": "$f$가 전사이면 모든 $y \\in B$에 $(x,y) \\in f$인 $x$가 있으므로"
     },
     {
      "t": "s",
      "claim": "$(x,z) \\in g \\circ f \\Rightarrow$ 전사",
-     "why": "합성의 정의"
+     "why": "합성의 원소는 $(x,y) \\in f$, $(y,z) \\in g$인 $y$가 있는 것이므로"
     },
     {
      "t": "h",
@@ -2317,18 +2317,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f$와 $g$는 전단사이다",
-     "why": "따름정리 4.36 ($f$, $g$ 가역)"
+     "why": "가역이면 전단사이므로"
     },
     {
      "t": "s",
      "claim": "$g \\circ f : A \\to C$는 전단사이다",
-     "why": "정리 4.49(3)",
+     "why": "전단사함수의 합성은 전단사이므로",
      "note": "정리 4.49 앞머리에서 $g \\circ f$가 함수임은 정리 4.27로 이미 확인되어 있다."
     },
     {
      "t": "s",
      "claim": "$g \\circ f$는 가역이다",
-     "why": "따름정리 4.36 ($g \\circ f$ 전단사)"
+     "why": "전단사이면 가역이므로"
     }
    ],
    "added": true,
@@ -2358,29 +2358,29 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$C = D$이면 모든 $x$에 대해 $x \\in C \\iff x \\in D$",
-     "why": "외연공리 (공리 3.9)",
+     "why": "외연공리에 의해",
      "note": "가정 $C = D$를 “원소가 같다”는 말로 풀어 쓴다."
     },
     {
      "t": "s",
      "claim": "$y \\in \\hat{f}(C) \\iff \\exists x \\in C \\ni y = f(x)$",
-     "why": "직상의 정의 (정의 4.51)"
+     "why": "직상 $\\hat{f}(C)$는 $C$의 원소들의 상의 모임이므로"
     },
     {
      "t": "s",
      "claim": "$\\iff \\exists x \\in D \\ni y = f(x)$",
-     "why": "①: $x \\in C$를 $x \\in D$로 바꿈",
+     "why": "①에서 $x \\in C \\iff x \\in D$이므로",
      "note": "“$\\exists x \\in C$”는 “$\\exists x\\,(x \\in C$ 이고 …$)$”이므로 $x \\in C \\iff x \\in D$를 그대로 대입할 수 있다."
     },
     {
      "t": "s",
      "claim": "$\\iff y \\in \\hat{f}(D)$",
-     "why": "직상의 정의 (정의 4.51)"
+     "why": "$\\hat{f}(D)$는 $D$의 원소들의 상의 모임이므로"
     },
     {
      "t": "s",
      "claim": "$\\hat{f}(C) = \\hat{f}(D)$",
-     "why": "외연공리 (공리 3.9)",
+     "why": "모든 $y$에 대해 $y \\in \\hat{f}(C) \\iff y \\in \\hat{f}(D)$이므로 외연공리에 의해",
      "note": "모든 $y$에 대해 $y \\in \\hat{f}(C) \\iff y \\in \\hat{f}(D)$이므로 두 모임은 같다."
     }
    ],
@@ -2412,7 +2412,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$A = \\{1,2\\}$, $B = \\{3,4\\}$, $f = \\{(1,3),(2,3)\\} : A \\to B$를 잡는다",
-     "why": "반례용 함수",
+     "why": "$f$는 $A$의 모든 원소를 $3$으로 보내는 함수이므로",
      "note": "상수함수이므로 $ran\\ f = \\{3\\}$이다. 이 하나로 (1), (2) 두 반례를 모두 만든다."
     },
     {
@@ -2422,18 +2422,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$C = \\{1\\}$, $D = \\{2\\}$는 $A$의 부분모임이다",
-     "why": "반례 선택"
+     "why": "$1, 2 \\in A$이므로"
     },
     {
      "t": "s",
      "claim": "$\\hat{f}(C) = \\{f(1)\\} = \\{3\\} = \\{f(2)\\} = \\hat{f}(D)$",
-     "why": "직상의 정의 (정의 4.51)",
+     "why": "직상은 각 원소의 상들의 모임이므로",
      "note": "두 원소가 같은 값 3으로 간다."
     },
     {
      "t": "s",
      "claim": "그러나 $C = \\{1\\} \\neq \\{2\\} = D$",
-     "why": "(1)은 거짓"
+     "why": "$1 \\in C$이지만 $1 \\notin D$이므로 외연공리에 의해"
     },
     {
      "t": "h",
@@ -2442,24 +2442,24 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$C = \\{4\\}$, $D = \\emptyset$는 $B$의 부분모임이다",
-     "why": "반례 선택"
+     "why": "$4 \\in B$이고 공집합은 모든 모임의 부분모임이므로"
     },
     {
      "t": "s",
      "claim": "$4 \\notin ran\\ f = \\{3\\}$이므로 $\\check{f}(C) = \\check{f}(\\{4\\}) = \\emptyset$",
-     "why": "역상의 정의 (정의 4.52)",
+     "why": "$\\check{f}(C)$는 상이 $C$에 속하는 $x \\in A$들의 모임이고 $4$는 $f$의 값이 아니므로",
      "note": "$f(x) = 4$인 $x \\in A$가 없으므로 원상이 비어 있다."
     },
     {
      "t": "s",
      "claim": "$\\check{f}(D) = \\check{f}(\\emptyset) = \\emptyset$",
-     "why": "역상의 정의 (정의 4.52)",
+     "why": "$\\check{f}(\\emptyset)$은 상이 $\\emptyset$에 속하는 $x$들의 모임이고 $\\emptyset$에는 원소가 없으므로",
      "note": "공집합에는 $y$로 잡을 원소가 없으므로 공허하게 $\\emptyset$이다."
     },
     {
      "t": "s",
      "claim": "$\\check{f}(C) = \\emptyset = \\check{f}(D)$이지만 $C = \\{4\\} \\neq \\emptyset = D$",
-     "why": "(2)도 거짓"
+     "why": "$4 \\in \\{4\\}$이고 $4 \\notin \\emptyset$이므로"
     }
    ],
    "added": true,
@@ -2499,18 +2499,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$A$의 모든 부분모임 $C$는 집합이다",
-     "why": "부분집합 공리 (공리 3.51)",
+     "why": "집합 $A$의 부분모임은 부분집합 공리에 의해 집합이므로",
      "note": "$A$가 집합이므로 그 부분모임도 집합이다."
     },
     {
      "t": "s",
      "claim": "$\\hat{f}(C)$는 집합이다",
-     "why": "$\\hat{f}(C) \\subset B$이고 $B$가 집합, 부분집합 공리 (공리 3.51)"
+     "why": "$\\hat{f}(C) \\subset B$이고 $B$가 집합이므로 부분집합 공리에 의해"
     },
     {
      "t": "s",
      "claim": "$(C, \\hat{f}(C))$는 집합이고, 따라서 $\\hat{f}$는 그래프이다",
-     "why": "①, ②, 정리 3.53"
+     "why": "①, ②에서 $C$, $\\hat{f}(C)$가 집합이고, 두 원소의 순서쌍은 집합이므로"
     },
     {
      "t": "h",
@@ -2519,18 +2519,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\hat{f} = \\{(C, \\hat{f}(C)) : C \\in \\mathcal{P}(A)\\}$ (4.9)",
-     "why": "멱집합의 정의",
+     "why": "$\\mathcal{P}(A)$는 $A$의 부분모임 전체의 집합이므로",
      "note": "$A$가 집합이므로 $\\mathcal{P}(A)$가 잘 정의되고, “$C \\subset A$”와 “$C \\in \\mathcal{P}(A)$”가 같은 말이다."
     },
     {
      "t": "s",
      "claim": "모든 $C \\in \\mathcal{P}(A)$에 대해 $\\hat{f}(C) \\in \\mathcal{P}(B)$",
-     "why": "직상의 정의 (정의 4.51): $\\hat{f}(C) \\subset B$"
+     "why": "$\\hat{f}(C)$는 $B$의 부분모임이므로"
     },
     {
      "t": "s",
      "claim": "$dom\\ \\hat{f} = \\mathcal{P}(A)$이고 $ran\\ \\hat{f} \\subset \\mathcal{P}(B)$",
-     "why": "(4.9)와 ⑤, 정리 3.54, 정의 3.63",
+     "why": "④의 첫째 성분은 $\\mathcal{P}(A)$의 원소 전부이고, ⑤로 둘째 성분은 $\\mathcal{P}(B)$에 속하므로",
      "note": "$C \\in \\mathcal{P}(A)$이면 $(C, \\hat{f}(C)) \\in \\hat{f}$이므로 $C \\in dom\\ \\hat{f}$이다. 거꾸로 $(X, Y) \\in \\hat{f}$이면 (4.9)와 정리 3.54로 $X = C \\in \\mathcal{P}(A)$, $Y = \\hat{f}(C) \\in \\mathcal{P}(B)$인 $C$가 있다."
     },
     {
@@ -2540,17 +2540,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(x, y_1), (x, y_2) \\in \\hat{f}$라 하면 $(x, y_1) = (C_1, \\hat{f}(C_1))$, $(x, y_2) = (C_2, \\hat{f}(C_2))$인 $C_1, C_2 \\in \\mathcal{P}(A)$가 있다",
-     "why": "(4.9)"
+     "why": "$\\hat{f}$의 원소는 모두 $(C, \\hat{f}(C))$ 꼴이므로"
     },
     {
      "t": "s",
      "claim": "$C_1 = x = C_2$, $y_1 = \\hat{f}(C_1)$, $y_2 = \\hat{f}(C_2)$",
-     "why": "순서쌍의 상등 (정리 3.54)"
+     "why": "두 순서쌍이 같으면 첫째 성분끼리, 둘째 성분끼리 같으므로"
     },
     {
      "t": "s",
      "claim": "$C_1 = C_2 \\Rightarrow \\hat{f}(C_1) = \\hat{f}(C_2)$이므로 $y_1 = y_2$",
-     "why": "정리 4.54(1)",
+     "why": "같은 모임의 직상은 같으므로",
      "note": "그래프, $dom\\ \\hat{f} = \\mathcal{P}(A)$, $ran\\ \\hat{f} \\subset \\mathcal{P}(B)$, (F2)가 모두 확인되었으므로 정리 4.8에 의해 $\\hat{f} : \\mathcal{P}(A) \\to \\mathcal{P}(B)$는 함수이다."
     }
    ],
@@ -2590,22 +2590,22 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$x \\in \\check{f}(\\bigcup D_i) \\iff f(x) \\in \\bigcup D_i$",
-     "why": "역상의 정의"
+     "why": "역상은 $f(x)$가 그 모임에 들어 있는 $x$들의 모임이므로"
     },
     {
      "t": "s",
      "claim": "$\\iff$ 어떤 $i_0$에 대해 $f(x) \\in D_{i_0}$",
-     "why": "합모임의 정의"
+     "why": "합모임의 원소는 적어도 하나의 $D_i$의 원소이므로"
     },
     {
      "t": "s",
      "claim": "$\\iff$ 어떤 $i_0$에 대해 $x \\in \\check{f}(D_{i_0})$",
-     "why": "역상의 정의"
+     "why": "역상은 $f(x)$가 그 모임에 들어 있는 $x$들의 모임이므로"
     },
     {
      "t": "s",
      "claim": "$\\iff x \\in \\bigcup \\check{f}(D_i)$",
-     "why": "합모임의 정의"
+     "why": "합모임의 원소는 적어도 하나의 $\\check{f}(D_i)$의 원소이므로"
     },
     {
      "t": "h",
@@ -2614,22 +2614,22 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$x \\in \\check{f}(\\bigcap D_i) \\iff f(x) \\in \\bigcap D_i$",
-     "why": "역상의 정의"
+     "why": "역상은 $f(x)$가 그 모임에 들어 있는 $x$들의 모임이므로"
     },
     {
      "t": "s",
      "claim": "$\\iff$ 모든 $i$에 대해 $f(x) \\in D_i$",
-     "why": "교모임의 정의"
+     "why": "교모임의 원소는 모든 $D_i$의 원소이므로"
     },
     {
      "t": "s",
      "claim": "$\\iff$ 모든 $i$에 대해 $x \\in \\check{f}(D_i)$",
-     "why": "역상의 정의"
+     "why": "역상은 $f(x)$가 그 모임에 들어 있는 $x$들의 모임이므로"
     },
     {
      "t": "s",
      "claim": "$\\iff x \\in \\bigcap \\check{f}(D_i)$",
-     "why": "교모임의 정의"
+     "why": "교모임의 원소는 모든 $\\check{f}(D_i)$의 원소이므로"
     }
    ],
    "key": "역상의 정의 $\\check{f}(D) = \\{x \\in A : \\exists y \\in D,\\ y = f(x)\\}$에서 $y$는 $f(x)$로 하나로 정해진다. 그래서 실제로는 $x \\in \\check{f}(D) \\iff f(x) \\in D\\quad (x \\in A)$이다. 이 번역을 반복하면 “적어도 하나”($\\cup$)와 “모두”($\\cap$)가 그대로 전달된다.",
@@ -2668,22 +2668,22 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$y \\in \\hat{f}(\\bigcup C_i) \\iff y = f(x)$인 $x \\in \\bigcup C_i$가 있다",
-     "why": "직상의 정의 4.51"
+     "why": "직상은 $y = f(x)$인 $x$가 그 모임에 있는 $y$들의 모임이므로"
     },
     {
      "t": "s",
      "claim": "$\\iff x$와 $i_0$가 있어 $x \\in C_{i_0},\\ y = f(x)$",
-     "why": "합모임의 정의"
+     "why": "합모임의 원소는 적어도 하나의 $C_i$의 원소이므로"
     },
     {
      "t": "s",
      "claim": "$\\iff i_0$가 있고, $y = f(x)$인 $x \\in C_{i_0}$가 있다",
-     "why": "$\\exists$끼리 순서 교환"
+     "why": "존재 기호끼리는 순서를 바꿔도 같은 말이므로"
     },
     {
      "t": "s",
      "claim": "$\\iff$ 어떤 $i_0$에 대해 $y \\in \\hat{f}(C_{i_0}) \\iff y \\in \\bigcup \\hat{f}(C_i)$",
-     "why": "직상, 합모임의 정의"
+     "why": "직상은 $y = f(x)$인 $x$가 있는 $y$들의 모임이고, 합모임의 원소는 적어도 하나의 $\\hat{f}(C_i)$의 원소이므로"
     },
     {
      "t": "h",
@@ -2692,23 +2692,23 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$y \\in \\hat{f}(\\bigcap C_i)$이면 $y = f(x)$인 $x \\in \\bigcap C_i$가 있다",
-     "why": "직상의 정의"
+     "why": "직상의 원소 $y$에는 $y = f(x)$인 $x$가 있으므로"
     },
     {
      "t": "s",
      "claim": "이 $x$는 모든 $C_i$에 속한다",
-     "why": "교모임의 정의"
+     "why": "교모임의 원소는 모든 $C_i$의 원소이므로"
     },
     {
      "t": "s",
      "claim": "각 $i$마다 같은 $x$가 근거가 된다 $\\Rightarrow$ 모든 $i$에 대해 $y \\in \\hat{f}(C_i)$",
-     "why": "직상의 정의",
+     "why": "$x \\in C_i$이고 $y = f(x)$이면 $y \\in \\hat{f}(C_i)$이므로",
      "note": "$\\exists x\\,\\forall i \\Rightarrow \\forall i\\,\\exists x$: 모두에게 통하는 $x$ 하나가 있으면 각자에게도 있다."
     },
     {
      "t": "s",
      "claim": "$y \\in \\bigcap \\hat{f}(C_i)$",
-     "why": "교모임의 정의"
+     "why": "모든 $i$에 대해 $y \\in \\hat{f}(C_i)$이면 교모임의 원소이므로"
     }
    ],
    "key": "직상은 $y \\in \\hat{f}(C) \\iff y = f(x)$인 $x \\in C$가 <b>있다</b>. 역상과 달리 여기의 “$\\exists x$”는 진짜다. $y$를 정해도 $x$가 하나로 정해지지 않기 때문이다. 이 $\\exists$가 $\\forall i$와 만나는 교집합에서만 한쪽 방향이 막힌다.",
@@ -2747,7 +2747,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "두 줄의 의미가 다르다",
-     "why": "양화사 순서",
+     "why": "$\\forall$와 $\\exists$의 순서가 다르면 뜻이 달라지므로",
      "note": "4줄: $x$ <b>하나</b>가 모든 $C_i$에 있고 $f(x) = y$ ($\\exists x\\,\\forall i$). 5줄: $i$마다 $C_i$ 안에 $f(x_i) = y$인 $x_i$가 있다 ($\\forall i\\,\\exists x_i$). “for all $i$”가 끝에 붙어서 두 가지로 읽히는 것이 모호함의 정체다."
     },
     {
@@ -2776,24 +2776,24 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$y \\in \\bigcap \\hat{f}(C_i)$이면 각 $i$마다 $f(x_i) = y$인 $x_i \\in C_i$가 있다",
-     "why": "직상, 교모임의 정의"
+     "why": "교모임의 원소는 모든 $\\hat{f}(C_i)$의 원소이고, 직상의 원소에는 $y = f(x)$인 $x$가 있으므로"
     },
     {
      "t": "s",
      "claim": "모든 $i,j$에 대해 $x_i = x_j$",
-     "why": "INJ",
+     "why": "$f$가 단사이면 같은 $y$로 가는 원소는 하나뿐이므로",
      "note": "같은 $y$로 가는 원소는 하나뿐이므로."
     },
     {
      "t": "s",
      "claim": "공통 $x \\in \\bigcap C_i$가 있고 $f(x) = y \\Rightarrow y \\in \\hat{f}(\\bigcap C_i)$",
-     "why": "교모임, 직상의 정의",
+     "why": "$x \\in \\bigcap C_i$이고 $y = f(x)$이면 $y \\in \\hat{f}(\\bigcap C_i)$이므로",
      "note": "이것으로 $\\supset$가 성립한다."
     },
     {
      "t": "s",
      "claim": "$\\subset$는 항상 성립하므로 단사이면 등호",
-     "why": "정리 4.59(2)"
+     "why": "⑦로 $\\supset$가 성립하고, 교모임의 직상은 직상들의 교모임에 늘 포함되므로"
     }
    ],
    "key": "정리의 결론은 $\\subset$인데 교재 증명은 <b>모든 줄을 $\\iff$로</b> 썼다. 끝까지 $\\iff$라면 등호를 증명한 셈인데, 등호에는 반례가 있다(4.61). 따라서 어느 $\\iff$ 하나는 거짓이어야 한다.",
@@ -2824,17 +2824,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "반례: $A = \\{1,2\\}$, $B = \\{3,4\\}$, $f = \\{(1,3),(2,3)\\}$, $I = \\{1,2\\}$, $C_1 = \\{1\\}$, $C_2 = \\{2\\}$",
-     "why": "상수함수"
+     "why": "$f$가 $1$, $2$를 같은 $3$으로 보내고 $C_1$, $C_2$는 서로소이므로"
     },
     {
      "t": "s",
      "claim": "우변: $\\hat{f}(C_1) = \\{3\\} = \\hat{f}(C_2) \\Rightarrow \\bigcap \\hat{f}(C_i) = \\{3\\}$",
-     "why": "직상의 정의"
+     "why": "$\\hat{f}(C_i)$는 $f$가 $C_i$의 원소들에서 갖는 값들의 모임이므로"
     },
     {
      "t": "s",
      "claim": "좌변: $C_1 \\cap C_2 = \\varnothing \\Rightarrow \\hat{f}(\\varnothing) = \\varnothing$",
-     "why": "교모임, 직상의 정의"
+     "why": "$C_1 \\cap C_2$가 공집합이고, 공집합의 직상은 공집합이므로"
     },
     {
      "t": "s",
@@ -2868,42 +2868,42 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "모든 $y \\in B$에 대해 $\\check{f}(y) = \\check{f}(\\{y\\}) \\neq \\emptyset$",
-     "why": "(SURJ), 표기법 4.53",
+     "why": "$f$가 전사이면 각 $y \\in B$에 $f(x) = y$인 $x$가 있고, $\\check{f}(y)$는 $\\check{f}(\\{y\\})$를 뜻하므로",
      "note": "$f$가 전사이므로 $y = f(x)$인 $x \\in A$가 있고, 이 $x$가 $\\check{f}(y)$의 원소이다."
     },
     {
      "t": "s",
      "claim": "$A$에 대한 선택함수 $r : \\mathcal{P}'(A) \\to A$가 존재한다",
-     "why": "선택공리 (공리 4.64), $A$가 집합일 때",
+     "why": "$A$가 집합이면 선택공리에 의해",
      "note": "선택공리와 선택함수(정의 4.62)는 집합에 대한 것이므로 여기서 $A$는 집합이어야 한다. 그러면 $\\check{f}(y) \\subset A$는 부분집합 공리로 집합이고, ①과 함께 $\\check{f}(y) \\in \\mathcal{P}'(A) = \\mathcal{P}(A) - \\{\\emptyset\\}$이므로 $r(\\check{f}(y))$를 쓸 수 있다."
     },
     {
      "t": "s",
      "claim": "$g := \\{(y, r(\\check{f}(y))) : y \\in B\\}$는 함수 $g : B \\to A$이다",
-     "why": "연습문제 4.66",
+     "why": "각 $y \\in B$에 $\\check{f}(y) \\in \\mathcal{P}'(A)$를 대응시켜 $r$을 적용하면 $B$에서 $A$로 가는 함수가 되므로",
      "note": "$r$이 함수이므로 각 $y$에 값이 하나씩 정해진다."
     },
     {
      "t": "s",
      "claim": "$f \\circ g = I_B$이려면 $f \\circ g(y) = y\\ (\\forall y \\in B)$ (4.10)이면 충분하다",
-     "why": "정리 4.13",
+     "why": "정의역과 공역이 같은 두 함수는 모든 점에서 값이 같으면 같으므로",
      "note": "$f \\circ g : B \\to B$와 $I_B : B \\to B$는 정의역·공역이 같으므로 모든 점에서 값이 같으면 같은 함수이다."
     },
     {
      "t": "s",
      "claim": "$g(y) = r(\\check{f}(y)) \\in \\check{f}(y)$",
-     "why": "선택함수의 정의 (정의 4.62)"
+     "why": "선택함수 $r$은 공집합 아닌 $S \\subset A$마다 $r(S) \\in S$이므로"
     },
     {
      "t": "s",
      "claim": "$f(g(y)) = y$",
-     "why": "⑤와 역상의 정의 (정의 4.52)",
+     "why": "⑤에서 $g(y) \\in \\check{f}(\\{y\\})$이고, 그 원소 $x$는 $f(x) = y$를 만족하므로",
      "note": "$\\check{f}(y)$의 원소는 $f$로 보내면 $y$가 된다."
     },
     {
      "t": "s",
      "claim": "$f \\circ g(y) = f(g(y)) = y$이므로 (4.10)이 성립한다",
-     "why": "연습문제 4.29, ⑥"
+     "why": "합성함수의 값은 $f \\circ g(y) = f(g(y))$이고 ⑥이 성립하므로"
     }
    ],
    "added": true,
@@ -2947,29 +2947,29 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$y \\in B$이면 $\\check{f}(\\{y\\}) \\neq \\emptyset$",
-     "why": "(SURJ)",
+     "why": "$f$가 전사이면 $y = f(x)$인 $x \\in A$가 있으므로",
      "note": "$f$가 전사이므로 $y = f(x)$인 $x \\in A$가 있고, $x \\in \\check{f}(\\{y\\})$이다."
     },
     {
      "t": "s",
      "claim": "$\\check{f}(\\{y\\})$는 $A$의 부분모임이고 집합이다",
-     "why": "역상의 정의 (정의 4.52), 정의 4.62, 부분집합 공리 (공리 3.51)",
+     "why": "역상은 $A$의 부분모임이고, 집합 $A$의 부분모임은 부분집합 공리에 의해 집합이므로",
      "note": "$r$이 $A$에 대한 선택함수이므로 $A$는 집합이다."
     },
     {
      "t": "s",
      "claim": "$\\check{f}(\\{y\\}) \\in \\mathcal{P}(A) - \\{\\emptyset\\} = \\mathcal{P}'(A)$",
-     "why": "멱집합의 정의, ①"
+     "why": "②에서 $A$의 부분집합이고 ①에서 공집합이 아니므로"
     },
     {
      "t": "s",
      "claim": "$r(\\check{f}(\\{y\\})) \\in \\check{f}(\\{y\\}) \\subset A$",
-     "why": "선택함수의 정의 (정의 4.62)"
+     "why": "선택함수 $r$은 공집합 아닌 $S \\subset A$마다 $r(S) \\in S$이므로"
     },
     {
      "t": "s",
      "claim": "$g$의 각 원소 $(y, r(\\check{f}(\\{y\\})))$는 $y \\in B$, $r(\\check{f}(\\{y\\})) \\in A$이므로 $g \\subset B \\times A$, 특히 $g$는 그래프",
-     "why": "①–④를 이어 붙임"
+     "why": "①–④를 이어 붙이면"
     },
     {
      "t": "h",
@@ -2978,24 +2978,24 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$dom\\ g = B$",
-     "why": "$g$의 정의",
+     "why": "$g$는 모든 $y \\in B$에 대해 $(y, r(\\check{f}(\\{y\\})))$를 원소로 가지므로",
      "note": "모든 $y \\in B$에 대해 $(y, r(\\check{f}(\\{y\\}))) \\in g$이다."
     },
     {
      "t": "s",
      "claim": "$ran\\ g \\subset A$",
-     "why": "④"
+     "why": "④에서 $g$의 값은 $A$의 원소이므로"
     },
     {
      "t": "s",
      "claim": "(F2): $(y, a_1), (y, a_2) \\in g$이면 $a_1 = a_2$",
-     "why": "$g$의 정의, $r$이 함수",
+     "why": "$g$의 원소는 $(y, r(\\check{f}(\\{y\\})))$ 꼴이고 함수 $r$의 값은 하나뿐이므로",
      "note": "$a_1 = r(\\check{f}(\\{y\\})) = a_2$. $r$은 함수이므로 $\\check{f}(\\{y\\})$에서의 값이 하나뿐이다."
     },
     {
      "t": "s",
      "claim": "$g : B \\to A$는 함수이다",
-     "why": "정리 4.8"
+     "why": "그래프가 (F2)를 만족하고 정의역이 $B$, 치역이 $A$에 포함되면 함수 $B \\to A$이므로"
     }
    ],
    "added": true,
@@ -3021,36 +3021,36 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\gamma : \\prod_{i \\in I} A_i \\to A_1 \\times A_2$를 $\\gamma(f) = (f(1), f(2))$로 정의한다",
-     "why": "후보 함수",
+     "why": "$f \\in \\prod A_i$이면 $f(1) \\in A_1$, $f(2) \\in A_2$이므로",
      "note": "$f \\in \\prod A_i$이면 $f(1) \\in A_1$, $f(2) \\in A_2$이다."
     },
     {
      "t": "s",
      "claim": "$\\prod_{i \\in I} A_i = \\{f_1, f_2, f_3, f_4\\}$, 여기서 $f_1 = \\{(1,a),(2,c)\\}$, $f_2 = \\{(1,a),(2,d)\\}$, $f_3 = \\{(1,b),(2,c)\\}$, $f_4 = \\{(1,b),(2,d)\\}$",
-     "why": "예제 4.68"
+     "why": "$\\prod A_i$는 $f(1) \\in A_1$, $f(2) \\in A_2$인 함수 전체이므로"
     },
     {
      "t": "s",
      "claim": "$\\gamma(f_1) = (a,c)$, $\\gamma(f_2) = (a,d)$, $\\gamma(f_3) = (b,c)$, $\\gamma(f_4) = (b,d)$",
-     "why": "$\\gamma$의 정의",
+     "why": "$\\gamma(f) = (f(1), f(2))$이므로",
      "note": "이 네 쌍은 서로 다르고, $A_1 \\times A_2 = \\{(a,c),(a,d),(b,c),(b,d)\\}$의 원소 전부이다."
     },
     {
      "t": "s",
      "claim": "$\\gamma$는 단사이다",
-     "why": "(INJ)",
+     "why": "같은 상을 갖는 두 원소는 같아야 하는데 네 상이 모두 다르므로",
      "note": "정의역의 네 원소가 서로 다른 네 개의 상으로 간다."
     },
     {
      "t": "s",
      "claim": "$\\gamma$는 전사이다",
-     "why": "(SURJ)",
+     "why": "$A_1 \\times A_2$의 모든 원소가 어떤 $\\gamma(f)$이므로",
      "note": "네 개의 상이 $A_1 \\times A_2$의 원소 전부이다."
     },
     {
      "t": "s",
      "claim": "$\\gamma$는 전단사함수이다",
-     "why": "정의 4.14(3): 단사이면서 전사"
+     "why": "단사이면서 전사인 함수는 전단사함수이므로"
     }
    ],
    "added": true,
@@ -3077,41 +3077,41 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$p_j \\subset \\left(\\prod A_i\\right) \\times A_j$",
-     "why": "곱의 정의 4.67",
+     "why": "$a \\in \\prod A_i$이면 $a(j) \\in A_j$이고, $p_j$의 원소는 $(a, a_j)$ 꼴이므로",
      "note": "$a \\in \\prod A_i$이면 모든 $i$에 대해 $a(i) \\in A_i$이고, 특히 $a_j = a(j) \\in A_j$. 따라서 $(a,a_j) \\in \\prod A_i \\times A_j$. 이로써 $p_j$는 그래프이고, 덤으로 $ran\\ p_j \\subset A_j$."
     },
     {
      "t": "s",
      "claim": "$dom\\ p_j = \\prod A_i$",
-     "why": "$p_j$의 정의, ①",
+     "why": "모든 $a \\in \\prod A_i$에 대해 $(a,a_j) \\in p_j$이므로",
      "note": "$\\prod A_i$의 모든 원소 $a$에 대해 $(a,a_j) \\in p_j$이고, ①에서 첫째 성분은 모두 $\\prod A_i$에 있다."
     },
     {
      "t": "s",
      "claim": "$ran\\ p_j \\subset A_j$",
-     "why": "①에서 이미"
+     "why": "$p_j$의 순서쌍의 둘째 성분은 $a_j \\in A_j$이므로"
     },
     {
      "t": "s",
      "claim": "(F2): $(a,y_1),(a,y_2) \\in p_j$이면 $(a,y_1) = (a',a_j')$, $(a,y_2) = (a'',a_j'')$",
-     "why": "$p_j$의 정의",
+     "why": "$p_j$의 원소는 $(a, a_j)$ 꼴이므로",
      "note": "$a', a'' \\in \\prod A_i$. 첨자 $a_j$와 헷갈리지 않도록 원소 이름을 $a', a''$로 쓴다."
     },
     {
      "t": "s",
      "claim": "$a' = a = a'',\\quad y_1 = a_j',\\quad y_2 = a_j''$",
-     "why": "순서쌍의 상등 3.54"
+     "why": "순서쌍이 같으면 첫째 성분끼리, 둘째 성분끼리 같으므로"
     },
     {
      "t": "s",
      "claim": "$y_1 = a'(j) = a''(j) = y_2$",
-     "why": "$a' = a''$이고 $a'$는 함수",
+     "why": "$a' = a''$이고, 같은 함수는 $j$에서 같은 값을 가지므로",
      "note": "같은 함수에 같은 $j$를 넣으면 같은 값이 나온다."
     },
     {
      "t": "s",
      "claim": "$p_j$는 함수",
-     "why": "정리 4.8"
+     "why": "그래프 $p_j$가 (F2)를 만족하고 $dom\\ p_j = \\prod A_i$, $ran\\ p_j \\subset A_j$이므로"
     }
    ],
    "key": "EX 4.66과 같은 구조: <b>$\\{($입력, 입력으로 정해지는 값$)\\}$</b> 꼴이다. 정리 4.8을 쓴다. 값 $a_j$가 $A_j$에 있다는 건 곱의 정의에서, (F2)는 “$a$가 같으면 $a(j)$도 같다”에서 나온다.",
@@ -3140,12 +3140,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "각 $B \\in \\mathcal{P}(A)$에 대해 $C_B : A \\to 2$, 즉 $C_B \\in 2^A$",
-     "why": "예제 4.20"
+     "why": "$B \\subset A$의 특성함수 $C_B$는 $A$에서 $2 = \\{0,1\\}$로 가는 함수이므로"
     },
     {
      "t": "s",
      "claim": "$\\gamma = \\{(B,C_B) : B \\in \\mathcal{P}(A)\\} : \\mathcal{P}(A) \\to 2^A$는 함수",
-     "why": "정리 4.8",
+     "why": "$B$마다 $C_B$가 하나로 정해지고 정의역이 $\\mathcal{P}(A)$, ①로 치역이 $2^A$에 포함되므로",
      "note": "$B$마다 $C_B$가 하나로 정해지므로 (F2)가 성립한다. 4.66, 4.71과 같은 $\\{($입력, 입력으로 정해지는 값$)\\}$ 구조다."
     },
     {
@@ -3155,18 +3155,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\gamma(B) = \\gamma(D)$이면 $C_B = C_D$",
-     "why": "식 (4.11)"
+     "why": "$\\gamma(B) = C_B$이고 $\\gamma(D) = C_D$이므로"
     },
     {
      "t": "s",
      "claim": "$\\{(x,1) : x \\in B\\} = \\{(x,1) : x \\in D\\}$",
-     "why": "식 (4.12), EX 4.74, 정리 3.54",
+     "why": "$C_B = C_D$이고, $1 \\ne 0$이라 $(x,1)$은 $(x',0)$ 꼴의 순서쌍과 같을 수 없으므로",
      "note": "$(x,1) \\in C_D$가 0-부분에 있다면 $(x,1) = (x',0)$이 되어 $1 = 0$(정리 3.54)인데, 이는 $0 \\ne 1$에 모순이다. 그래서 $(x,1)$은 1-부분에 있고 $x \\in D$. 반대 방향도 같다."
     },
     {
      "t": "s",
      "claim": "$B = D$",
-     "why": "정리 3.54",
+     "why": "④에서 두 모임이 같고, $(x,1) = (x',1)$이면 $x = x'$이므로",
      "note": "$x \\in B \\iff (x,1) \\in$ 좌변 $\\iff (x,1) \\in$ 우변 $\\iff x \\in D$."
     },
     {
@@ -3180,18 +3180,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f \\in 2^A$를 잡고 $B := \\check{f}(\\{1\\}) = \\{x \\in A : f(x) = 1\\}$로 둔다",
-     "why": "역상의 정의"
+     "why": "역상은 $f(x) \\in \\{1\\}$인 $x$들의 모임이므로"
     },
     {
      "t": "s",
      "claim": "$B \\in \\mathcal{P}(A)$",
-     "why": "역상의 정의, 부분집합 공리",
+     "why": "$B$는 집합 $A$의 부분모임이고, 집합의 부분모임은 집합이므로",
      "note": "$B \\subset A$이고 $A$가 집합이므로 $B$도 집합이다."
     },
     {
      "t": "s",
      "claim": "$f = C_B$",
-     "why": "$f$의 값은 0 또는 1, 정리 4.13",
+     "why": "$f$의 값은 0 또는 1이고, 정의역·공역이 같은 두 함수는 값이 모두 같으면 같으므로",
      "note": "$x \\in B$이면 $f(x) = 1 = C_B(x)$. $x \\in A - B$이면 $f(x) \\ne 1$이고 $f(x) \\in \\{0,1\\}$이므로 $f(x) = 0 = C_B(x)$. 모든 점에서 값이 같다."
     },
     {
@@ -3234,24 +3234,24 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(x,1) \\in \\{(x,1) : x \\in B\\}$라 하면 $(x,1) \\in C_B = C_D$",
-     "why": "$\\{(x,1) : x \\in B\\} \\subset C_B$, (4.11)",
+     "why": "$\\{(x,1) : x \\in B\\} \\subset C_B$이고 $C_B = C_D$이므로",
      "note": "따라서 $(x,1)$은 $C_D$의 첫째 조각 또는 둘째 조각에 속한다."
     },
     {
      "t": "s",
      "claim": "$(x,1)$이 둘째 조각 $\\{(x',0) : x' \\notin D, x' \\in A\\}$에 속하면 $(x,1) = (x',0)$인 $x'$가 있다",
-     "why": "귀류법의 가정"
+     "why": "둘째 조각의 원소는 모두 $(x',0)$ 꼴이므로"
     },
     {
      "t": "s",
      "claim": "$1 = 0$이 되어 모순이다",
-     "why": "순서쌍의 상등 (정리 3.54), 정리 4.73의 가정 ($0 \\neq 1$)",
+     "why": "순서쌍이 같으면 둘째 성분이 같아야 하는데 $0 \\neq 1$이므로",
      "note": "2는 서로 다른 두 원소 $0$과 $1$로 이루어진 모임이다."
     },
     {
      "t": "s",
      "claim": "$(x,1)$은 첫째 조각에 속하므로 $(x,1) = (x',1)$인 $x' \\in D$가 있고 $x = x' \\in D$",
-     "why": "②, ③, 정리 3.54",
+     "why": "둘째 조각은 ②, ③으로 불가능하고, 순서쌍이 같으면 성분이 같으므로",
      "note": "그러므로 $(x,1) \\in \\{(x,1) : x \\in D\\}$이다."
     },
     {
@@ -3261,12 +3261,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$C_D = C_B$이므로 $B$와 $D$의 역할을 바꿔 ①–④와 똑같이 논증한다",
-     "why": "대칭성"
+     "why": "$C_B = C_D$는 $B$와 $D$에 대해 대칭인 조건이므로"
     },
     {
      "t": "s",
      "claim": "$\\{(x,1) : x \\in B\\} = \\{(x,1) : x \\in D\\}$ (4.12)",
-     "why": "두 포함 관계와 외연공리 (공리 3.9)"
+     "why": "두 포함 관계가 성립하면 외연공리에 의해 두 모임은 같으므로"
     }
    ],
    "added": true,
@@ -3297,36 +3297,36 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\phi := \\{(i, A_i) : i \\in I\\}$는 그래프이다",
-     "why": "가정(집합들의 첨수족), 정리 3.53",
+     "why": "$i$와 $A_i$가 모두 집합이면 순서쌍 $(i, A_i)$도 집합이므로",
      "note": "각 $A_i$가 집합(원소)이므로 $(i, A_i)$는 순서쌍이다."
     },
     {
      "t": "s",
      "claim": "$dom\\ \\phi = I$이고 $ran\\ \\phi \\subset \\{A_i : i \\in I\\}$",
-     "why": "정의역·치역의 정의 3.63, 정리 3.54",
+     "why": "$\\phi$의 원소는 $(i, A_i)$ 꼴이라 첫째 성분은 $I$ 전체, 둘째 성분은 어떤 $A_i$이므로",
      "note": "모든 $i \\in I$에 대해 $(i, A_i) \\in \\phi$이고, $\\phi$의 원소의 둘째 성분은 어떤 $A_i$이다."
     },
     {
      "t": "s",
      "claim": "$\\phi$는 (F2)를 만족한다",
-     "why": "정리 3.54",
+     "why": "$(i,y) \\in \\phi$이면 순서쌍의 상등에 의해 $y = A_i$이므로",
      "note": "$(i, Y_1), (i, Y_2) \\in \\phi$이면 $(i, Y_1) = (j, A_j)$, $(i, Y_2) = (k, A_k)$인 $j, k \\in I$가 있고, $j = i = k$이므로 $Y_1 = A_i = Y_2$이다."
     },
     {
      "t": "s",
      "claim": "$\\phi : I \\to \\{A_i : i \\in I\\}$는 함수이다",
-     "why": "정리 4.8, ①–③"
+     "why": "①–③에서 그래프가 (F2)를 만족하고 정의역이 $I$, 치역이 $\\{A_i : i \\in I\\}$에 포함되므로"
     },
     {
      "t": "s",
      "claim": "$\\phi$는 전사이다",
-     "why": "(SURJ)",
+     "why": "$\\{A_i : i \\in I\\}$의 모든 원소가 어떤 $\\phi(i)$이므로",
      "note": "$\\{A_i : i \\in I\\}$의 모든 원소는 어떤 $i \\in I$에 대해 $A_i = \\phi(i)$ 꼴이다."
     },
     {
      "t": "s",
      "claim": "$\\{A_i : i \\in I\\}$는 집합이다",
-     "why": "치환공리 (공리 4.76): $I$가 집합이고 $\\phi$가 전사함수",
+     "why": "$I$가 집합이고 $\\phi$가 전사함수이면 치환공리에 의해 공역도 집합이므로",
      "note": "치환공리는 “$A$가 집합이고 $f : A \\to B$가 전사함수이면 $B$는 집합”이다."
     }
    ],

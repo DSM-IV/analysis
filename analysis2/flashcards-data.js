@@ -17,29 +17,29 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$U(P_0,f) \\lt \\overline{\\int_a^b} f\\,dx + \\varepsilon$인 $P_0$가 있다",
-     "why": "inf의 $\\varepsilon$-특징, 주의 1.49",
+     "why": "상적분은 상합들의 inf라서 그보다 $\\varepsilon$ 큰 값보다 작은 상합이 있으므로",
      "note": "상적분은 모든 상합의 하한(inf)이므로 그보다 $\\varepsilon$ 큰 값 아래로 내려오는 상합이 있다."
     },
     {
      "t": "s",
      "claim": "$\\underline{\\int_a^b} f\\,dx - \\varepsilon \\lt L(P_1,f)$인 $P_1$이 있다",
-     "why": "sup의 $\\varepsilon$-특징"
+     "why": "하적분은 하합들의 sup이라서 그보다 $\\varepsilon$ 작은 값보다 큰 하합이 있으므로"
     },
     {
      "t": "s",
      "claim": "$L(P_1,f) \\le L(P_0\\cup P_1,f) \\le U(P_0\\cup P_1,f) \\le U(P_0,f)$",
-     "why": "식 (2.1), (2.2): 세분 부등식",
+     "why": "분할을 세분하면 하합은 커지고 상합은 작아지므로",
      "note": "공통 세분에서 하합은 커지고 상합은 작아진다. 이 부등식의 엄밀한 증명이 뒤의 2.15, 2.16이다."
     },
     {
      "t": "s",
      "claim": "$\\underline{\\int_a^b} f\\,dx - \\varepsilon \\lt \\overline{\\int_a^b} f\\,dx + \\varepsilon$",
-     "why": "①–③을 이어 붙임"
+     "why": "①–③을 이어 붙이면"
     },
     {
      "t": "s",
      "claim": "$\\underline{\\int_a^b} f\\,dx \\le \\overline{\\int_a^b} f\\,dx$",
-     "why": "$\\varepsilon$ 임의",
+     "why": "$\\varepsilon > 0$이 임의이므로",
      "note": "모든 $\\varepsilon > 0$에 대해 $x \\lt y + 2\\varepsilon$이면 $x \\le y$이다."
     }
    ],
@@ -65,18 +65,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "모든 구간에서 $M_i = 1$, $m_i = 0$",
-     "why": "유리수·무리수의 조밀성",
+     "why": "길이가 양수인 구간에는 유리수와 무리수가 모두 있으므로",
      "note": "길이가 양수인 구간에는 유리수와 무리수가 모두 들어 있다. 길이가 0인 구간은 $\\Delta x_i = 0$이라 합에 영향이 없다."
     },
     {
      "t": "s",
      "claim": "$U(P,f) = \\sum \\Delta x_i = b-a,\\quad L(P,f) = 0$",
-     "why": "망원합"
+     "why": "①이고, $\\Delta x_i$들의 합은 처음과 끝의 차 $b-a$이므로"
     },
     {
      "t": "s",
      "claim": "$\\overline{\\int_a^b} = b-a \\ne 0 = \\underline{\\int_a^b} \\Rightarrow$ 적분불가능",
-     "why": "정의 2.6"
+     "why": "상적분과 하적분이 다르면 적분가능하지 않으므로"
     }
    ],
    "boxes": [
@@ -100,25 +100,25 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$[0,1]$: 0을 포함하는 구간의 $M_{i_0}=\\infty \\Rightarrow U(P,f)=\\infty$",
-     "why": "$x\\to 0^+$에서 $f\\to\\infty$",
+     "why": "$x\\to 0^+$일 때 $f(x)\\to\\infty$이므로",
      "note": "따라서 $\\overline{\\int_0^1} f\\,dx$가 $\\mathbb{R}$에 없어서 적분불가능하다."
     },
     {
      "t": "s",
      "claim": "$[\\delta,1+\\delta]$: 등분할 $P_n$을 잡는다",
-     "why": "$x_k=\\delta+k/n$",
+     "why": "분점 $x_k=\\delta+k/n$이 $\\delta$에서 $1+\\delta$까지 증가하므로",
      "note": "$f$가 감소하므로 $M_i=f(x_{i-1})$, $m_i=f(x_i)$다."
     },
     {
      "t": "s",
      "claim": "$U(P_n)-L(P_n) \\le \\dfrac{2}{\\delta^3}\\cdot\\dfrac{1}{n}$",
-     "why": "교재의 부등식 계산",
+     "why": "제곱의 차를 인수분해하고 분모를 모두 $n\\delta$로 줄여 위로 누르면",
      "note": "교재는 $\\frac{n}{n\\delta+i-1}$ 꼴 항들을 $\\frac{1}{\\delta}$ 꼴로 위에서 누른다."
     },
     {
      "t": "s",
      "claim": "$0 \\le \\overline{\\int} - \\underline{\\int} \\le U(P_n)-L(P_n) \\to 0 \\Rightarrow$ 적분가능",
-     "why": "따름정리 2.5, $n\\to\\infty$"
+     "why": "$L(P_n)\\le\\underline{\\int}\\le\\overline{\\int}\\le U(P_n)$이고 ③의 상계가 0으로 가므로"
     }
    ],
    "boxes": [
@@ -142,23 +142,23 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "임의의 분할에서 $x_{i_0-1}=0\\lt x_{i_0}$인 첫 구간 $[0,x_{i_0}]$이 있다",
-     "why": "분할의 정의"
+     "why": "분점이 $x_0=0$에서 시작해 $x_n=1\\gt 0$까지 증가하므로"
     },
     {
      "t": "s",
      "claim": "$M_{i_0}=\\infty$",
-     "why": "$f(1/k^2)=k$",
+     "why": "$f(1/k^2)=k$이므로",
      "note": "$k\\ge 1/\\sqrt{x_{i_0}}$이면 $1/k^2\\in(0,x_{i_0}]$이고 $f(1/k^2)=k$. 그래서 $M_{i_0}\\ge k$가 모든 큰 $k$에서 성립한다."
     },
     {
      "t": "s",
      "claim": "$U(P,f)\\ge M_{i_0}\\Delta x_{i_0}=\\infty$",
-     "why": "$f\\ge 0$이라 다른 항은 모두 $\\ge 0$"
+     "why": "$f\\ge 0$이라 다른 항은 모두 $\\ge 0$이므로"
     },
     {
      "t": "s",
      "claim": "$\\overline{\\int_0^1} f\\,dx=\\infty\\notin\\mathbb{R}\\Rightarrow$ 적분불가능",
-     "why": "정의 2.6"
+     "why": "상적분이 실수가 아니면 적분가능하지 않으므로"
     }
    ],
    "answer": "적분불가능",
@@ -183,13 +183,13 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "위로 비유계이거나 아래로 비유계이다",
-     "why": "대우",
+     "why": "위아래로 모두 유계이면 $|f|\\lt M$인 $M$이 생겨 가정에 어긋나므로",
      "note": "둘 다 유계이면($M_2\\le f\\le M_1$) $M:=\\max\\{|M_1|,|M_2|\\}+1$로 $|f|\\lt M$이 되어 가정에 모순이다."
     },
     {
      "t": "s",
      "claim": "(경우 1) 어떤 $i_0$에서 $M_{i_0}=\\infty$",
-     "why": "귀류법",
+     "why": "모든 $M_i$가 유한이면 그 최댓값이 $f$의 상계가 되어 모순이므로",
      "note": "모든 $M_i\\lt\\infty$이면 $[a,b]=\\bigcup[x_{i-1},x_i]$이므로 $\\max M_i$가 $f$의 상계가 된다. 모순이다."
     },
     {
@@ -238,18 +238,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$w_1=\\inf_{[x_{i_0-1},x^*]} f\\ge m_{i_0}$, $w_2=\\inf_{[x^*,x_{i_0}]} f\\ge m_{i_0}$",
-     "why": "부분집합의 inf"
+     "why": "부분집합의 inf는 원래 집합의 inf 이상이므로"
     },
     {
      "t": "s",
      "claim": "$m_{i_0}\\times(\\text{조각})\\le w\\times(\\text{조각})$",
-     "why": "$\\alpha$ 단조증가 $\\to$ 조각 $\\ge 0$",
+     "why": "$\\alpha$가 단조증가라 $\\Delta\\alpha$ 조각이 $\\ge 0$이므로",
      "note": "$\\Delta\\alpha$ 조각이 음수가 아니라서 부등호 방향이 유지된다. 이 증명에서 $\\alpha$의 단조성이 쓰이는 유일한 곳이다."
     },
     {
      "t": "s",
      "claim": "$L(P,f,\\alpha)\\le L(P^*,f,\\alpha)$",
-     "why": "식 (2.11), (2.12)"
+     "why": "①처럼 $i_0$번째 항만 바뀌고 ③에서 그 항이 줄지 않으므로"
     },
     {
      "t": "h",
@@ -280,18 +280,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$W_1=\\sup_{[x_{i_0-1},x^*]} f\\le M_{i_0}$, $W_2=\\sup_{[x^*,x_{i_0}]} f\\le M_{i_0}$",
-     "why": "부분집합의 sup"
+     "why": "부분집합의 sup은 원래 집합의 sup 이하이므로"
     },
     {
      "t": "s",
      "claim": "$M_{i_0}\\Delta\\alpha_{i_0}\\ge W_2\\big(\\alpha(x_{i_0})-\\alpha(x^*)\\big)+W_1\\big(\\alpha(x^*)-\\alpha(x_{i_0-1})\\big)$",
-     "why": "$\\Delta\\alpha$ 조각 $\\ge 0$",
+     "why": "①이고 $\\Delta\\alpha$ 조각이 $\\ge 0$이므로",
      "note": "따라서 점 하나 추가하면 $U(P^*)\\le U(P)$."
     },
     {
      "t": "s",
      "claim": "점 $k$개: 사슬 $P_0^*\\subset\\cdots\\subset P_k^*$로 반복",
-     "why": "2.15의 경우 2와 동일"
+     "why": "점을 하나씩 추가할 때마다 상합이 줄어들므로"
     }
    ],
    "key": "2.15의 거울상이다. 달라지는 곳은 한 군데뿐이다: <b>작은 집합의 sup은 큰 집합의 sup 이하</b>."
@@ -309,25 +309,25 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$L(P)\\le\\underline{\\int_a^b},\\ \\overline{\\int_a^b}\\le U(P)$",
-     "why": "sup·inf의 정의",
+     "why": "sup은 상계이고 inf는 하계이므로",
      "note": "그래서 (2.14)만 보이면 된다."
     },
     {
      "t": "s",
      "claim": "임의의 $P_1,P_2$에 대해 $L(P_1)\\le U(P_2)$",
-     "why": "공통 세분 $P^*$, 2.15, (2.8), 2.16",
+     "why": "공통 세분에서 하합은 커지고 상합은 작아지며 하합은 상합 이하이므로",
      "note": "$L(P_1)\\le L(P^*)\\le U(P^*)\\le U(P_2)$. 이것이 (2.16)이다."
     },
     {
      "t": "s",
      "claim": "$P_2$를 고정하고 $P_1$에 대해 sup: $\\underline{\\int_a^b}\\le U(P_2)$",
-     "why": "sup은 최소상계",
+     "why": "sup은 최소상계이므로",
      "note": "$U(P_2)$가 모든 하합의 상계이므로."
     },
     {
      "t": "s",
      "claim": "$P_2$에 대해 inf: $\\underline{\\int_a^b}\\le\\overline{\\int_a^b}$",
-     "why": "inf는 최대하계",
+     "why": "inf는 최대하계이므로",
      "note": "$\\underline{\\int_a^b}$가 모든 상합의 하계이므로."
     }
    ],
@@ -350,12 +350,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$U(P)-L(P)\\lt\\varepsilon$인 $P$를 잡는다",
-     "why": "가정"
+     "why": "가정에서 그런 분할이 존재하므로"
     },
     {
      "t": "s",
      "claim": "$0\\le\\overline{\\int_a^b}-\\underline{\\int_a^b}\\le U(P)-L(P)\\lt\\varepsilon$",
-     "why": "따름정리 2.18, 식 (2.15)"
+     "why": "하적분은 상적분 이하이고 둘 다 $L(P)$와 $U(P)$ 사이에 있으므로"
     },
     {
      "t": "s",
@@ -368,17 +368,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\int f\\,d\\alpha=\\overline{\\int_a^b}=\\underline{\\int_a^b}$",
-     "why": "적분가능의 정의"
+     "why": "상적분과 하적분이 같을 때 적분가능이므로"
     },
     {
      "t": "s",
      "claim": "$U(P_2)\\lt\\int f\\,d\\alpha+\\frac{\\varepsilon}{2}$, $\\int f\\,d\\alpha-\\frac{\\varepsilon}{2}\\lt L(P_1)$인 $P_1,P_2$",
-     "why": "inf·sup의 $\\varepsilon$-특징"
+     "why": "상합들의 inf, 하합들의 sup에 $\\varepsilon/2$ 이내로 다가가는 상합·하합이 있으므로"
     },
     {
      "t": "s",
      "claim": "$P=P_1\\cup P_2$에서 $U(P)\\le U(P_2)\\lt\\int+\\frac{\\varepsilon}{2}\\lt L(P_1)+\\varepsilon\\le L(P)+\\varepsilon$",
-     "why": "2.15, 2.16"
+     "why": "공통 세분에서는 상합이 작아지고 하합이 커지므로"
     }
    ],
    "key": "상적분과 하적분은 항상 $L(P)$와 $U(P)$ 사이에 끼어 있다. 그래서 <b>$U-L$을 작게 만들 수 있는 것</b>과 <b>두 적분이 같은 것</b>은 같은 말이다.",
@@ -403,19 +403,19 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "(i) $L(P)\\le L(P^*)\\le U(P^*)\\le U(P)$",
-     "why": "2.15, 2.16",
+     "why": "세분하면 하합은 커지고 상합은 작아지며 하합은 상합 이하이므로",
      "note": "그래서 $U(P^*)-L(P^*)\\le U(P)-L(P)\\lt\\varepsilon$."
     },
     {
      "t": "s",
      "claim": "(ii) $|f(s_i)-f(t_i)|\\le M_i-m_i$",
-     "why": "$f(s_i),f(t_i)\\in[m_i,M_i]$",
+     "why": "$f(s_i)$, $f(t_i)$가 모두 $[m_i,M_i]$ 안에 있으므로",
      "note": "같은 구간 $[m_i,M_i]$ 안의 두 수의 차는 그 구간의 길이 이하다. 더하면 $\\le U-L\\lt\\varepsilon$."
     },
     {
      "t": "s",
      "claim": "(iii) $\\sum f(t_i)\\Delta\\alpha_i$와 $\\int f\\,d\\alpha$가 둘 다 $[L(P),U(P)]$ 안에 있다",
-     "why": "$m_i\\le f(t_i)\\le M_i$, 2.18",
+     "why": "$m_i\\le f(t_i)\\le M_i$이고 적분값은 항상 $L(P)$와 $U(P)$ 사이에 있으므로",
      "note": "같은 구간 안의 두 수의 차는 구간 길이 $U-L\\lt\\varepsilon$ 이하다."
     }
    ],
@@ -494,33 +494,33 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "각 $c$마다 $\\delta_c$: $|x-c|\\lt\\delta_c\\Rightarrow|f(x)-f(c)|\\lt\\varepsilon/2$",
-     "why": "$f$가 $c$에서 연속"
+     "why": "$f$가 $c$에서 연속이므로"
     },
     {
      "t": "s",
      "claim": "반지름을 절반으로 줄인 구간들 $(c-\\delta_c/2,\\ c+\\delta_c/2)$이 $[a,b]$를 덮는다",
-     "why": "열린 덮개"
+     "why": "각 $c$가 자기 구간의 중심이라 그 구간에 속하므로"
     },
     {
      "t": "s",
      "claim": "유한개 $c_1,\\dots,c_n$으로 덮인다",
-     "why": "하이네-보렐: $[a,b]$는 콤팩트"
+     "why": "$[a,b]$는 콤팩트라 열린 덮개가 유한 부분덮개를 가지므로"
     },
     {
      "t": "s",
      "claim": "$\\delta:=\\frac{1}{2}\\min\\{\\delta_{c_1},\\dots,\\delta_{c_n}\\}\\gt 0$",
-     "why": "유한개의 최솟값"
+     "why": "유한개의 양수 중 최솟값은 양수이므로"
     },
     {
      "t": "s",
      "claim": "$|x-y|\\lt\\delta$이면 $x,y$가 같은 $c_{i_0}$의 $\\delta_{c_{i_0}}$-근방에 있다",
-     "why": "③, 삼각부등식",
+     "why": "③과, 삼각부등식에 의해",
      "note": "$x$는 어떤 $c_{i_0}$의 $\\delta_{c_{i_0}}/2$ 안에 있고, $|y-c_{i_0}|\\le|y-x|+|x-c_{i_0}|\\lt\\delta_{c_{i_0}}/2+\\delta_{c_{i_0}}/2=\\delta_{c_{i_0}}$."
     },
     {
      "t": "s",
      "claim": "$|f(x)-f(y)|\\le|f(x)-f(c_{i_0})|+|f(c_{i_0})-f(y)|\\lt\\varepsilon$",
-     "why": "①, 삼각부등식"
+     "why": "①과, 삼각부등식에 의해"
     }
    ],
    "key": "점마다 $\\delta_c$가 있다(연속). 그 구간들로 $[a,b]$를 덮고 <b>유한개만 골라</b> 최솟값을 취하면 공통의 $\\delta$가 된다. 유한개라서 최솟값이 양수다.",
@@ -554,12 +554,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "덮개 $\\{(c-\\delta_c/2,\\ c+\\delta_c/2):c\\in K\\}$",
-     "why": "각 $c\\in K$가 자기 구간에 속함"
+     "why": "각 $c\\in K$가 자기 구간에 속하므로"
     },
     {
      "t": "s",
      "claim": "유한 부분덮개",
-     "why": "콤팩트성의 정의 (주의 2.23)"
+     "why": "콤팩트집합의 모든 열린 덮개는 유한 부분덮개를 가지므로"
     },
     {
      "t": "s",
@@ -588,12 +588,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(\\alpha(b)-\\alpha(a))\\eta \\lt \\varepsilon$인 $\\eta>0$을 잡는다",
-     "why": "목표에서 역산"
+     "why": "$\\eta=\\varepsilon/(\\alpha(b)-\\alpha(a)+1)$로 두면 되므로"
     },
     {
      "t": "s",
      "claim": "$|x-y| \\lt \\delta \\Rightarrow |f(x)-f(y)| \\lt \\eta$",
-     "why": "2.24: 균등연속"
+     "why": "닫힌 구간 위의 연속함수는 균등연속이므로"
     },
     {
      "t": "s",
@@ -602,18 +602,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "모든 $i$에서 $M_i-m_i \\le \\eta$",
-     "why": "②, 구간 길이 $\\lt \\delta$",
+     "why": "②와, 각 구간의 길이가 $\\delta$보다 작으므로",
      "note": "구간 안의 두 점 차가 항상 $\\lt \\eta$이면 sup에서 inf를 뺀 값은 $\\le \\eta$다(엄격한 부등호는 sup을 취하면 $\\le$가 된다)."
     },
     {
      "t": "s",
      "claim": "$U-L=\\sum (M_i-m_i)\\Delta\\alpha_i \\le \\eta\\sum\\Delta\\alpha_i=\\eta(\\alpha(b)-\\alpha(a)) \\lt \\varepsilon$",
-     "why": "망원합, ①"
+     "why": "④와 ①, 그리고 $\\Delta\\alpha_i$들의 합이 처음과 끝의 차이므로"
     },
     {
      "t": "s",
      "claim": "적분가능",
-     "why": "판정법 2.19"
+     "why": "모든 $\\varepsilon$에 대해 $U-L\\lt\\varepsilon$인 분할이 있으면 적분가능이므로"
     }
    ],
    "key": "균등연속이라서 $x$축을 충분히 잘게 등분하면 <b>모든 구간에서 진동 $M_i-m_i$가 동시에 작아진다</b>. 그러면 $U-L \\le (\\text{진동}) \\times \\sum \\Delta\\alpha_i$이고, 뒤의 합은 망원합 $\\alpha(b)-\\alpha(a)$다."
@@ -631,12 +631,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\alpha(b)=\\alpha(a)$이면 자명",
-     "why": "모든 $\\Delta\\alpha_i=0$이라 $U=L=0$"
+     "why": "모든 $\\Delta\\alpha_i=0$이라 $U=L=0$이므로"
     },
     {
      "t": "s",
      "claim": "$\\alpha(x_i)=\\alpha(a)+i\\cdot\\frac{\\alpha(b)-\\alpha(a)}{n}$인 $x_i$를 고른다",
-     "why": "중간값 정리 1.51, $\\alpha$ 연속",
+     "why": "연속함수는 중간값 정리에 의해 모든 중간값을 가지므로",
      "note": "$\\alpha$값이 순증가하고 $\\alpha$가 단조증가이므로 $x_0 \\lt x_1 \\lt \\cdots \\lt x_n$ 순서가 자동으로 맞는다."
     },
     {
@@ -646,17 +646,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$M_i=f(x_i),\\quad m_i=f(x_{i-1})$",
-     "why": "$f$ 단조증가"
+     "why": "$f$가 단조증가이면 구간에서 sup은 오른쪽 끝값, inf는 왼쪽 끝값이므로"
     },
     {
      "t": "s",
      "claim": "$U-L=\\frac{\\alpha(b)-\\alpha(a)}{n}\\sum\\bigl(f(x_i)-f(x_{i-1})\\bigr)=\\frac{(\\alpha(b)-\\alpha(a))(f(b)-f(a))}{n}$",
-     "why": "망원합"
+     "why": "$f(x_i)-f(x_{i-1})$들의 합은 처음과 끝의 차로 줄어들므로"
     },
     {
      "t": "s",
      "claim": "$n$을 크게 하면 $\\lt \\varepsilon \\Rightarrow$ 적분가능",
-     "why": "판정법 2.19"
+     "why": "모든 $\\varepsilon$에 대해 $U-L\\lt\\varepsilon$인 분할이 있으면 적분가능이므로"
     }
    ],
    "key": "2.26은 $x$축을 등분했다. 여기서는 <b>$\\alpha$의 값을 등분</b>해서 모든 $\\Delta\\alpha_i$를 같게 만든다. 그러면 $f$의 단조성으로 $U-L$이 망원합이 된다.",
@@ -681,28 +681,28 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$U(P,f)-L(P,f) \\lt \\varepsilon$인 $P$",
-     "why": "판정법 2.19"
+     "why": "적분가능이면 $U-L \\lt \\varepsilon$인 분할이 있으므로"
     },
     {
      "t": "s",
      "claim": "$\\sup(-f)=-m_i,\\quad \\inf(-f)=-M_i$ (각 구간)",
-     "why": "sup·inf의 $\\varepsilon$-특징",
+     "why": "부호를 바꾸면 상계와 하계가 서로 뒤바뀌므로",
      "note": "$-m_i$는 상계이고($f \\ge m_i \\Rightarrow -f \\le -m_i$), $f(y) \\lt m_i+\\varepsilon'$인 $y$가 있으니 $-f(y) \\gt -m_i-\\varepsilon'$. EX 2.36(iii)에서 $d=-1$인 경우와 같다."
     },
     {
      "t": "s",
      "claim": "$U(P,-f)=-L(P,f),\\quad L(P,-f)=-U(P,f)$",
-     "why": "②"
+     "why": "②에서 $\\sup(-f)=-m_i$, $\\inf(-f)=-M_i$이므로"
     },
     {
      "t": "s",
      "claim": "$U(P,-f)-L(P,-f)=U(P,f)-L(P,f) \\lt \\varepsilon \\Rightarrow$ 적분가능",
-     "why": "판정법"
+     "why": "$U-L \\lt \\varepsilon$인 분할이 있으면 적분가능이므로"
     },
     {
      "t": "s",
      "claim": "$\\int(-f)=\\inf_P U(P,-f)=\\inf_P(-L(P,f))=-\\sup_P L(P,f)=-\\int f$",
-     "why": "$\\inf(-A)=-\\sup A$"
+     "why": "$\\inf(-A)=-\\sup A$이므로"
     }
    ],
    "key": "부호를 바꾸면 <b>sup과 inf가 자리를 바꾼다</b>. 그래서 $U$와 $L$이 자리를 바꾸고, $U-L$은 그대로다."
@@ -720,18 +720,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$g:=-f$는 단조증가",
-     "why": "정의 1.43",
+     "why": "$f$가 단조감소이면 $-f$는 단조증가이므로",
      "note": "$x \\lt y \\Rightarrow f(x) \\ge f(y) \\Rightarrow g(x) \\le g(y)$."
     },
     {
      "t": "s",
      "claim": "$g$는 적분가능",
-     "why": "정리 2.27"
+     "why": "연속인 적분자에 대해 단조증가함수는 적분가능이므로"
     },
     {
      "t": "s",
      "claim": "$f=-g$는 적분가능",
-     "why": "EX 2.28"
+     "why": "적분가능 함수의 부호를 바꾼 함수도 적분가능이므로"
     }
    ]
   },
@@ -748,18 +748,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$M_i-m_i \\le M-m$",
-     "why": "$[a_{i-1},a_i] \\subset [a\\vee c,\\,b\\wedge d]$",
+     "why": "$[a_{i-1},a_i]$가 $[a\\vee c,\\,b\\wedge d]$에 포함되므로",
      "note": "작은 구간의 진동은 큰 구간의 진동 이하다."
     },
     {
      "t": "s",
      "claim": "$\\sum\\Delta\\alpha_i=\\alpha(a_n)-\\alpha(a_0) \\le \\alpha(b\\wedge d)-\\alpha(a\\vee c)$",
-     "why": "망원합, $\\alpha$ 단조증가"
+     "why": "차들의 합은 처음과 끝의 차로 줄어들고 $\\alpha$가 단조증가이므로"
     },
     {
      "t": "s",
      "claim": "곱해서 결론",
-     "why": "$\\Delta\\alpha_i \\ge 0$"
+     "why": "①에 $\\Delta\\alpha_i\\ge 0$을 곱해 더하고 ②를 쓰면"
     }
    ],
    "key": "여러 작은 구간을 <b>큰 구간 하나로 덮어서 한꺼번에</b> 누른다. 2.32에서 불연속점 근처의 “나쁜 구간들”을 처리하는 도구다."
@@ -781,18 +781,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$|x-c_j| \\le \\delta_j \\Rightarrow |\\alpha(x)-\\alpha(c_j)| \\lt \\varepsilon$",
-     "why": "$\\alpha$가 $c_j$에서 연속"
+     "why": "$\\alpha$가 $c_j$에서 연속이므로"
     },
     {
      "t": "s",
      "claim": "$K:=[a,b]\\setminus\\bigcup_j(c_j-\\delta_j/2,\\ c_j+\\delta_j/2)$는 콤팩트, $f$는 $K$에서 균등연속",
-     "why": "하이네-보렐, EX 2.25",
+     "why": "$K$는 닫힌 유계집합이라 콤팩트이고, 콤팩트집합 위의 연속함수는 균등연속이므로",
      "note": "$|x-y| \\lt \\delta\\ (x,y\\in K)$이면 $|f(x)-f(y)| \\lt \\varepsilon$."
     },
     {
      "t": "s",
      "claim": "$\\frac{b-a}{n} \\lt \\min\\{\\delta,\\delta_1/2,\\dots,\\delta_k/2\\}$인 등분점에 $c_j$들을 더한 분할 $P=\\{z_0,\\dots,z_{n+k}\\}$",
-     "why": "식 (2.29), (2.30)"
+     "why": "$n$을 크게 잡을 수 있고, 점을 더하면 구간이 짧아지기만 하므로"
     },
     {
      "t": "h",
@@ -801,7 +801,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$M_i-m_i \\le \\varepsilon$",
-     "why": "②, 구간 길이 $\\lt \\delta$"
+     "why": "②와, 각 구간의 길이가 $\\delta$보다 작으므로"
     },
     {
      "t": "h",
@@ -810,13 +810,13 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "어떤 $j$에 대해 $[z_{i-1},z_i] \\subset (c_j-\\delta_j,\\ c_j+\\delta_j)$",
-     "why": "식 (2.30)",
+     "why": "어떤 $c_j$의 $\\delta_j/2$-근방과 만나고 길이가 $\\delta_j/2$ 미만이므로",
      "note": "구간이 $(c_j-\\delta_j/2,\\ c_j+\\delta_j/2)$와 만나고 길이가 $\\delta_j/2$보다 짧기 때문이다."
     },
     {
      "t": "s",
      "claim": "$c_j$별로 묶으면 기여 $\\le (M_{c_j}-m_{c_j})\\Delta\\alpha_{c_j} \\le 2M\\cdot 2\\varepsilon$",
-     "why": "보조정리 2.31, ①",
+     "why": "작은 구간들의 합을 $c_j$의 $\\delta_j$-근방 전체의 진동$\\times\\Delta\\alpha$로 누르고 ①을 쓰면",
      "note": "$M:=\\sup|f|$이므로 진동 $\\le 2M$. ①에서 $c_j$ 좌우로 각각 $\\alpha$ 변화 $\\lt \\varepsilon$이라 $\\Delta\\alpha_{c_j} \\lt 2\\varepsilon$."
     },
     {
@@ -826,12 +826,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$U-L \\le \\varepsilon\\sum_{B_1}\\Delta\\alpha_i+4kM\\varepsilon \\le \\varepsilon\\bigl(\\alpha(b)-\\alpha(a)+4kM\\bigr)$",
-     "why": "식 (2.31)"
+     "why": "$B_1$은 ④, $B_2$는 ⑥으로 누르고 $\\sum_{B_1}\\Delta\\alpha_i\\le\\alpha(b)-\\alpha(a)$이므로"
     },
     {
      "t": "s",
      "claim": "괄호 안은 $\\varepsilon$과 무관한 상수 $\\Rightarrow$ 적분가능",
-     "why": "EX 2.33, 판정법"
+     "why": "$C$가 $\\varepsilon$과 무관하면 $\\varepsilon$ 대신 $\\varepsilon/(C+1)$로 시작해 $U-L\\lt\\varepsilon$을 얻으므로"
     }
    ],
    "key": "<b>기법 C</b>(좋은/나쁜 구간). 불연속점 근처에서는 $f$의 진동이 커도 $\\alpha$가 거의 변하지 않으니($\\alpha$ 연속) 기여가 작다. 나머지 영역 $K$에서는 $f$가 균등연속이라 진동이 작다.",
@@ -856,17 +856,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$C:=\\alpha(b)-\\alpha(a)+4kM \\ge 0$은 $f,\\alpha,k$에만 의존",
-     "why": "$\\varepsilon$, $P$와 무관"
+     "why": "$\\alpha(b)\\ge\\alpha(a)$이고 $k$, $M$은 $\\varepsilon$, $P$보다 먼저 정해지므로"
     },
     {
      "t": "s",
      "claim": "목표 $\\varepsilon'>0$이 주어지면 $\\varepsilon:=\\varepsilon'/(C+1)$로 증명을 실행",
-     "why": "$C+1>0$이라 $C=0$이어도 정의됨"
+     "why": "$C+1>0$이라 $C=0$이어도 나눌 수 있으므로"
     },
     {
      "t": "s",
      "claim": "$U-L \\le \\varepsilon C=\\frac{C}{C+1}\\varepsilon' \\lt \\varepsilon'$",
-     "why": "$\\frac{C}{C+1} \\lt 1$"
+     "why": "$\\frac{C}{C+1} \\lt 1$이므로"
     },
     {
      "t": "s",
@@ -899,22 +899,22 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$M:=\\sup|f|$. $M=0$이면 자명",
-     "why": "$f\\equiv 0$"
+     "why": "$M=0$이면 $f\\equiv 0$이므로"
     },
     {
      "t": "s",
      "claim": "(a) $p\\notin A$: $M_I-m_I \\le \\varepsilon$",
-     "why": "$f$가 $p$에서 연속"
+     "why": "$f$가 $p$에서 연속이면 $p$ 근처에서 진동이 작으므로"
     },
     {
      "t": "s",
      "claim": "(b) $p\\in A$: $\\Delta\\alpha_I \\lt \\varepsilon$",
-     "why": "$\\alpha$가 $p$에서 연속"
+     "why": "$\\alpha$가 $p$에서 연속이면 $p$ 근처에서 $\\alpha$의 변화가 작으므로"
     },
     {
      "t": "s",
      "claim": "어느 경우든 $(M_I-m_I)\\Delta\\alpha_I \\le \\varepsilon(\\alpha(b)-\\alpha(a)+2M)$",
-     "why": "경우 a는 $\\Delta\\alpha_I \\le \\alpha(b)-\\alpha(a)$, 경우 b는 진동 $\\le 2M$"
+     "why": "경우 a에서는 $\\Delta\\alpha_I \\le \\alpha(b)-\\alpha(a)$이고, 경우 b에서는 진동이 $2M$ 이하이므로"
     },
     {
      "t": "h",
@@ -923,17 +923,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$K'=[a,b]\\setminus(p-\\eta,p+\\eta)$는 콤팩트",
-     "why": "닫힌 유계집합, 하이네-보렐"
+     "why": "닫힌 유계집합은 하이네-보렐 정리에 의해 콤팩트이므로"
     },
     {
      "t": "s",
      "claim": "각 $q\\in K'$는 $A$의 극한점이 아니므로 $V_q\\cap A\\subset\\{q\\}$인 열린 구간 $V_q$가 있다",
-     "why": "극한점이 $p$ 하나뿐"
+     "why": "$A$의 극한점이 $p$ 하나뿐이므로"
     },
     {
      "t": "s",
      "claim": "유한 부분덮개 $\\Rightarrow A\\cap K'\\subset\\{q_1,\\dots,q_m\\}$",
-     "why": "콤팩트성"
+     "why": "$K'$의 열린 덮개 $\\{V_q\\}$는 유한 부분덮개를 가지므로"
     },
     {
      "t": "h",
@@ -942,17 +942,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$J_1=[a,p-\\eta],\\ J_2=[p+\\eta,b]$에서 $U-L \\lt \\varepsilon$인 분할 $P_1,P_2$",
-     "why": "정리 2.32 (불연속점 없으면 2.26), 판정법"
+     "why": "⑦과, 불연속점이 유한개이고 거기서 $\\alpha$가 연속이면 적분가능하므로"
     },
     {
      "t": "s",
      "claim": "$P=P_1\\cup\\{I\\text{의 끝점}\\}\\cup P_2$: $U-L \\lt \\varepsilon+\\varepsilon(\\alpha(b)-\\alpha(a)+2M)+\\varepsilon$",
-     "why": "합을 $J_1,I,J_2$로 분해"
+     "why": "$U-L$은 $J_1,I,J_2$ 위의 합으로 쪼개지므로"
     },
     {
      "t": "s",
      "claim": "$=\\varepsilon C,\\quad C=2+\\alpha(b)-\\alpha(a)+2M \\Rightarrow$ 적분가능",
-     "why": "EX 2.33의 논법"
+     "why": "$C$가 $\\varepsilon$과 무관하면 $\\varepsilon$ 대신 $\\varepsilon/(C+1)$로 시작해 $U-L\\lt\\varepsilon$을 얻으므로"
     }
    ],
    "key": "극한점 $p$ 근처를 작은 구간 $I$ 하나로 막는다. $I$ 바깥에는 불연속점이 <b>유한개</b>뿐이라서 2.32를 쓸 수 있다.",
@@ -977,22 +977,22 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\delta \\lt \\varepsilon$이고 $|s-t| \\lt \\delta \\Rightarrow |\\phi(s)-\\phi(t)| \\lt \\varepsilon$",
-     "why": "$\\phi$ 균등연속 (2.24)"
+     "why": "$\\phi$는 닫힌 구간 위의 연속함수라 균등연속이므로"
     },
     {
      "t": "s",
      "claim": "$U(P,f)-L(P,f) \\lt \\delta^2$인 $P$",
-     "why": "판정법을 $\\delta^2$에 적용"
+     "why": "적분가능하면 어떤 양수보다도 $U-L$이 작은 분할이 있으므로"
     },
     {
      "t": "s",
      "claim": "$B_1=\\{i: M_i^f-m_i^f \\lt \\delta\\}$에서 $M_i^h-m_i^h \\le \\varepsilon$",
-     "why": "①"
+     "why": "구간 안 두 점의 $f$ 값 차가 $\\delta$ 미만이라 ①이 적용되므로"
     },
     {
      "t": "s",
      "claim": "$B_2$에서 $\\delta\\sum_{B_2}\\Delta\\alpha_i \\le \\sum_{B_2}(M_i^f-m_i^f)\\Delta\\alpha_i \\lt \\delta^2 \\Rightarrow \\sum_{B_2}\\Delta\\alpha_i \\lt \\delta$",
-     "why": "②"
+     "why": "②에서 $U-L \\lt \\delta^2$이므로"
     },
     {
      "t": "s",
@@ -1001,12 +1001,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$U(P,h)-L(P,h) \\le \\varepsilon\\sum_{B_1}\\Delta\\alpha_i+2K\\sum_{B_2}\\Delta\\alpha_i \\le \\varepsilon(\\alpha(b)-\\alpha(a)+2K)$",
-     "why": "③–⑤, $\\delta \\lt \\varepsilon$"
+     "why": "③–⑤를 합치고 $\\delta \\lt \\varepsilon$이므로"
     },
     {
      "t": "s",
      "claim": "적분가능",
-     "why": "EX 2.33의 논법, 판정법"
+     "why": "$C$가 $\\varepsilon$과 무관하면 $\\varepsilon$ 대신 $\\varepsilon/(C+1)$로 시작해 $U-L\\lt\\varepsilon$을 얻으므로"
     }
    ],
    "key": "<b>기법 C</b>. $f$의 진동이 작은 구간($B_1$)에서는 $\\phi$의 균등연속성으로 $h$의 진동도 작다. $f$의 진동이 큰 구간($B_2$)은 <b>$\\Delta\\alpha$의 총합이 작다</b>. 진동 $\\ge\\delta$인 구간들이 $U-L \\lt \\delta^2$에 기여하니, 그 $\\Delta\\alpha$ 합은 $\\delta$보다 작을 수밖에 없다.",
@@ -1044,17 +1044,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$s+b$는 $A+b$의 상계",
-     "why": "$a \\le s \\Rightarrow a+b \\le s+b$"
+     "why": "$a \\le s$이면 $a+b \\le s+b$이므로"
     },
     {
      "t": "s",
      "claim": "$s-\\varepsilon \\lt y\\in A \\Rightarrow (s+b)-\\varepsilon \\lt y+b\\in A+b$",
-     "why": "sup의 $\\varepsilon$-특징"
+     "why": "$s$보다 $\\varepsilon$ 작은 값보다 큰 원소가 $A$에 있으므로"
     },
     {
      "t": "s",
      "claim": "$\\sup(A+b)=s+b$",
-     "why": "$\\varepsilon$-특징의 역"
+     "why": "$s+b$는 상계이고 그보다 $\\varepsilon$ 작은 값보다 큰 원소가 있으므로"
     },
     {
      "t": "h",
@@ -1067,12 +1067,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$dm$은 $dA$의 상계",
-     "why": "$a \\ge m \\Rightarrow da \\le dm$ (음수 곱 $\\to$ 부등호 반대)"
+     "why": "$a \\ge m$이면 음수 $d$를 곱할 때 부등호가 반대가 되어 $da \\le dm$이므로"
     },
     {
      "t": "s",
      "claim": "$y \\lt m+\\frac{\\varepsilon}{-d}$인 $y\\in A \\Rightarrow dy \\gt dm-\\varepsilon$",
-     "why": "inf의 $\\varepsilon$-특징을 $\\varepsilon/(-d)$로"
+     "why": "inf보다 $\\varepsilon/(-d)$ 큰 값보다 작은 원소가 있으므로"
     },
     {
      "t": "s",
@@ -1113,28 +1113,28 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f_1,f_2$ 각각 $U-L \\lt \\varepsilon/2$인 $P_1,P_2$",
-     "why": "판정법"
+     "why": "적분가능하면 모든 $\\varepsilon$에 대해 $U-L\\lt\\varepsilon$인 분할이 있으므로"
     },
     {
      "t": "s",
      "claim": "공통 세분 $P^*$에서도 둘 다 $\\lt\\varepsilon/2$",
-     "why": "2.20(i)"
+     "why": "$U-L \\lt \\varepsilon/2$인 분할을 세분해도 $U-L$은 $\\varepsilon/2$보다 작으므로"
     },
     {
      "t": "s",
      "claim": "$M_i^{f_1+f_2} \\le M_i^{f_1}+M_i^{f_2},\\quad m_i^{f_1}+m_i^{f_2} \\le m_i^{f_1+f_2}$",
-     "why": "식 (2.41)",
+     "why": "합의 sup은 sup의 합 이하이고 합의 inf는 inf의 합 이상이므로",
      "note": "합의 sup은 sup의 합 이하다(두 함수가 같은 점에서 최대가 된다는 보장이 없다)."
     },
     {
      "t": "s",
      "claim": "$U(P^*,f_1+f_2)-L(P^*,f_1+f_2) \\le (f_1\\text{의 차})+(f_2\\text{의 차}) \\lt \\varepsilon \\Rightarrow$ 적분가능",
-     "why": "판정법"
+     "why": "모든 $\\varepsilon$에 대해 $U-L\\lt\\varepsilon$인 분할이 있으면 적분가능이므로"
     },
     {
      "t": "s",
      "claim": "값: $\\int(f_1+f_2) \\le U(P^*,f_1+f_2) \\le U(P_1,f_1)+U(P_2,f_2)$",
-     "why": "③, 2.16",
+     "why": "③에서 합의 상합이 상합의 합 이하이고, 세분하면 상합이 작아지므로",
      "note": "우변은 $P_1$과 $P_2$에 대해 따로 inf를 취할 수 있다. 그러면 $\\le \\int f_1+\\int f_2$. 하합으로 같은 일을 하면 $\\ge$. 따라서 등호."
     },
     {
@@ -1144,12 +1144,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$c>0$: $U(P,cf)=cU(P,f),\\ L(P,cf)=cL(P,f) \\Rightarrow \\overline{\\int}cf=c\\overline{\\int}f,\\ \\underline{\\int}cf=c\\underline{\\int}f$",
-     "why": "EX 2.36(ii)(v)"
+     "why": "$c>0$이면 곱한 집합의 sup과 inf는 각각 $c$배이므로"
     },
     {
      "t": "s",
      "claim": "$c \\lt 0$: $U(P,cf)=cL(P,f) \\Rightarrow \\overline{\\int}cf=c\\underline{\\int}f,\\ \\underline{\\int}cf=c\\overline{\\int}f$",
-     "why": "EX 2.36(iii)(vi)",
+     "why": "$c \\lt 0$이면 곱할 때 sup과 inf가 서로 바뀌므로",
      "note": "$U$와 $L$이 자리를 바꾸지만 $f$가 적분가능하므로 둘이 같아서 결과는 $c\\int f$."
     }
    ]
@@ -1171,23 +1171,23 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$U-L \\lt \\varepsilon$인 $P$에 $c$를 추가한 $P'=P\\cup\\{c\\}$",
-     "why": "2.20(i): 여전히 $\\lt\\varepsilon$"
+     "why": "점을 더한 분할은 세분이라 $U-L$이 여전히 $\\varepsilon$보다 작으므로"
     },
     {
      "t": "s",
      "claim": "$P_1=P'\\cap[a,c],\\ P_2=P'\\cap[c,b]$: $U(P')=U(P_1)+U(P_2)$, $L$도 같음",
-     "why": "합을 $c$에서 쪼갬"
+     "why": "상합과 하합은 $[a,c]$와 $[c,b]$ 위의 합으로 쪼개지므로"
     },
     {
      "t": "s",
      "claim": "$[U(P_1)-L(P_1)]+[U(P_2)-L(P_2)] \\lt \\varepsilon$, 각 항 $\\ge 0 \\Rightarrow$ 각각 $\\lt \\varepsilon$",
-     "why": "식 2.8",
+     "why": "상합은 하합 이상이므로",
      "note": "따라서 $[a,c]$, $[c,b]$에서 각각 적분가능하다(판정법)."
     },
     {
      "t": "s",
      "claim": "$\\int_a^c+\\int_c^b$와 $\\int_a^b$가 모두 $[L(P'),U(P')]$ 안에 있다 $\\Rightarrow$ 차 $\\lt \\varepsilon$",
-     "why": "2.18을 세 구간에 적용"
+     "why": "적분값은 항상 하합과 상합 사이에 있으므로"
     },
     {
      "t": "h",
@@ -1196,7 +1196,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f_1 \\le f_2 \\Rightarrow m_i^{f_1} \\le m_i^{f_2} \\Rightarrow L(P,f_1) \\le L(P,f_2)$",
-     "why": "inf의 성질, $\\Delta\\alpha_i \\ge 0$",
+     "why": "$f_1 \\le f_2$이면 구간의 inf도 $m_i^{f_1} \\le m_i^{f_2}$이고 $\\Delta\\alpha_i \\ge 0$이므로",
      "note": "sup을 취하면 $\\underline{\\int}f_1 \\le \\underline{\\int}f_2$. 둘 다 적분가능이니 $\\int f_1 \\le \\int f_2$."
     },
     {
@@ -1206,7 +1206,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\int_a^b M\\,d\\alpha=M(\\alpha(b)-\\alpha(a))$",
-     "why": "상수함수: $U=L=M\\sum\\Delta\\alpha_i$, 망원합"
+     "why": "상수함수에서는 $U=L=M\\sum\\Delta\\alpha_i$이고 합은 처음과 끝의 차로 줄어들므로"
     },
     {
      "t": "s",
@@ -1234,12 +1234,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$c_1f_1,\\ c_2f_2$ 적분가능, $\\int c_jf_j=c_j\\int f_j$",
-     "why": "2.37(ii)"
+     "why": "스칼라배 함수도 적분가능이고 값이 $c$배가 되므로"
     },
     {
      "t": "s",
      "claim": "합 $c_1f_1+c_2f_2$ 적분가능, 값은 두 적분의 합",
-     "why": "2.37(i)"
+     "why": "적분가능 함수의 합도 적분가능이고 값이 두 적분의 합이 되므로"
     }
    ]
   },
@@ -1264,17 +1264,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$U(P,f,\\alpha_1+\\alpha_2)=U(P,f,\\alpha_1)+U(P,f,\\alpha_2)$, $L$도 같다",
-     "why": "$\\Delta(\\alpha_1+\\alpha_2)_i=\\Delta\\alpha_{1,i}+\\Delta\\alpha_{2,i}$"
+     "why": "$\\Delta(\\alpha_1+\\alpha_2)_i=\\Delta\\alpha_{1,i}+\\Delta\\alpha_{2,i}$이므로"
     },
     {
      "t": "s",
      "claim": "$P_1,P_2$ ($U-L \\lt \\varepsilon/2$)의 공통 세분 $P^*$에서 $U-L \\lt \\varepsilon$",
-     "why": "2.15, 2.16, 판정법"
+     "why": "②로 $U-L$이 두 적분자의 $U-L$의 합이고, 세분해도 각각 $\\varepsilon/2$ 미만이므로"
     },
     {
      "t": "s",
      "claim": "값은 2.37(i)의 ⑤와 같은 방식",
-     "why": "inf·sup을 $P_1,P_2$에 따로"
+     "why": "$P_1,P_2$에 대해 따로 inf와 sup을 취할 수 있으므로"
     },
     {
      "t": "h",
@@ -1283,17 +1283,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$U(P,f,c\\alpha)=cU(P,f,\\alpha)$, $L$도 같음",
-     "why": "$\\Delta(c\\alpha)_i=c\\Delta\\alpha_i$"
+     "why": "$\\Delta(c\\alpha)_i=c\\Delta\\alpha_i$이므로"
     },
     {
      "t": "s",
      "claim": "$U-L \\lt \\varepsilon/c$인 $P$를 잡으면 $c\\alpha$에 대해 $U-L \\lt \\varepsilon$",
-     "why": "판정법"
+     "why": "$f$가 $\\alpha$에 관하여 적분가능하고 ⑤로 $U-L$이 $c$배가 되므로"
     },
     {
      "t": "s",
      "claim": "값: $\\inf_P cU(P,f,\\alpha)=c\\inf_P U(P,f,\\alpha)$",
-     "why": "EX 2.36(v)"
+     "why": "양수 $c$를 곱한 집합의 inf는 inf의 $c$배이므로"
     }
    ],
    "key": "2.37이 $f$에 대한 선형성이었다면 이건 $\\alpha$에 대한 선형성이다. 오히려 더 쉽다. $M_i,m_i$가 <b>$\\alpha$와 무관</b>해서 상합이 부등식 없이 등식으로 바로 쪼개진다."
@@ -1315,18 +1315,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f+g,\\ f-g$ 적분가능",
-     "why": "2.37(i)(ii)"
+     "why": "적분가능 함수의 합과 스칼라배는 적분가능이므로"
     },
     {
      "t": "s",
      "claim": "$(f\\pm g)^2$ 적분가능",
-     "why": "2.35, $\\phi(t)=t^2$",
+     "why": "적분가능 함수에 연속함수 $t^2$를 합성하면 적분가능이므로",
      "note": "$f\\pm g$가 유계이므로 어떤 $[m,M]$ 안에 값이 있고, $t^2$은 거기서 연속이다."
     },
     {
      "t": "s",
      "claim": "$fg=\\frac14[(f+g)^2-(f-g)^2]$ 적분가능",
-     "why": "2.37(i)(ii)"
+     "why": "적분가능 함수의 합과 스칼라배는 적분가능이므로"
     },
     {
      "t": "h",
@@ -1335,17 +1335,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$|f|=\\phi\\circ f,\\ \\phi(t)=|t|$ 적분가능",
-     "why": "2.35"
+     "why": "적분가능 함수에 연속함수 $|t|$를 합성하면 적분가능이므로"
     },
     {
      "t": "s",
      "claim": "$c\\int f=|\\int f|$가 되도록 $c=\\pm1$을 고른다",
-     "why": "부호 선택"
+     "why": "$\\int f \\ge 0$이면 $c=1$, 아니면 $c=-1$로 두면 되므로"
     },
     {
      "t": "s",
      "claim": "$|\\int f|=c\\int f=\\int cf \\le \\int|f|$",
-     "why": "2.37(ii), $cf \\le |f|$에 2.37(v)"
+     "why": "스칼라배는 적분 안으로 들어가고 $cf \\le |f|$이면 적분도 $\\le$이므로"
     }
    ],
    "key": "곱을 직접 다루지 않고 <b>제곱의 차로 바꾼다</b>: $fg=\\frac14[(f+g)^2-(f-g)^2]$. 제곱과 절댓값은 연속함수 $\\phi$와의 합성이라 2.35가 해결한다."
@@ -1363,12 +1363,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$[0,1],\\ \\alpha(x)=x,\\ f\\equiv1$: 적분가능",
-     "why": "모든 분할에서 $U=L=1$"
+     "why": "모든 분할에서 $U=L=1$이므로"
     },
     {
      "t": "s",
      "claim": "$g=$ 예제 2.7의 함수(무리수 1, 유리수 0): 유계, 적분불가능",
-     "why": "예제 2.7, 판정법",
+     "why": "모든 분할에서 $U-L=1$이라 $U-L\\lt\\varepsilon$을 만들 수 없으므로",
      "note": "모든 분할에서 $U(P,g)-L(P,g)=1$이라 $\\varepsilon \\lt 1$을 만족시킬 수 없다."
     },
     {
@@ -1398,22 +1398,22 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "등분할 $P_n$에서 $s \\in [x_{k-1},x_k)$인 $k$가 하나 있다",
-     "why": "$s \\in (a,b)$"
+     "why": "$s \\in (a,b)$이므로"
     },
     {
      "t": "s",
      "claim": "$\\Delta\\alpha_k = 1$, 나머지 $\\Delta\\alpha_i = 0$",
-     "why": "$\\Delta\\alpha_i = I_{[x_{i-1},x_i)}(s)$"
+     "why": "$\\Delta\\alpha_i=I_{[x_{i-1},x_i)}(s)$이고 $s$는 한 구간에만 있으므로"
     },
     {
      "t": "s",
      "claim": "$U(P_n) = M_k$, $L(P_n) = m_k$",
-     "why": "식 (2.43), (2.44)"
+     "why": "$\\Delta\\alpha_k$ 하나만 1이라 상합·하합에 $M_k$, $m_k$ 한 항만 남으므로"
     },
     {
      "t": "s",
      "claim": "$|x-s| \\lt \\delta \\Rightarrow |f(x)-f(s)| \\lt \\varepsilon/3$",
-     "why": "$f$가 $s$에서 연속"
+     "why": "$f$가 $s$에서 연속이므로"
     },
     {
      "t": "s",
@@ -1422,12 +1422,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$M_{k_0} - m_{k_0} \\le 2\\varepsilon/3 \\lt \\varepsilon \\Rightarrow$ 적분가능",
-     "why": "삼각부등식, 판정법"
+     "why": "⑤의 구간에서 ④와 삼각부등식을 쓰고, 모든 $\\varepsilon$에 대해 $U-L\\lt\\varepsilon$이면 적분가능이므로"
     },
     {
      "t": "s",
      "claim": "$f(s)-\\varepsilon \\lt L \\le \\int f\\,d\\alpha \\le U \\lt f(s)+\\varepsilon \\Rightarrow \\int f\\,d\\alpha = f(s)$",
-     "why": "식 (2.47), (2.48), $\\varepsilon$ 임의"
+     "why": "$M_{k_0} \\lt f(s)+\\varepsilon$, $m_{k_0} \\gt f(s)-\\varepsilon$이고 $\\varepsilon \\gt 0$이 임의이므로"
     }
    ],
    "key": "$\\alpha$는 $s$에서 한 번 1만큼 뛰고 나머지에서는 평평하다. 그래서 상합·하합에서 <b>$s$가 든 구간 하나만 살아남고</b>, 그 구간을 작게 하면 $f$의 연속성으로 $M_k, m_k$가 둘 다 $f(s)$에 붙는다.",
@@ -1452,22 +1452,22 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$S_k = \\sum_{n\\le k} |b_n|$은 단조증가",
-     "why": "$S_{k+1}-S_k = |b_{k+1}| \\ge 0$"
+     "why": "$S_{k+1}-S_k = |b_{k+1}| \\ge 0$이므로"
     },
     {
      "t": "s",
      "claim": "$S_k \\le T_k \\le A = \\sum a_n$",
-     "why": "$|b_n| \\le a_n$, $T_k$는 증가하며 $A$로 수렴"
+     "why": "$|b_n| \\le a_n$이고 $T_k$는 증가하며 $A$로 수렴하므로"
     },
     {
      "t": "s",
      "claim": "$S := \\sup_k S_k$가 존재",
-     "why": "완비성 공리 (주의 1.49)"
+     "why": "위로 유계인 비어 있지 않은 실수 집합은 상한을 가지므로"
     },
     {
      "t": "s",
      "claim": "$S - \\varepsilon \\lt S_K \\le S_k \\le S\\ (k \\ge K) \\Rightarrow S_k \\to S$",
-     "why": "sup의 $\\varepsilon$-특징, 단조성"
+     "why": "sup보다 $\\varepsilon$ 작은 값보다 큰 원소가 있고 $S_k$가 단조증가이므로"
     }
    ],
    "boxes": [
@@ -1495,18 +1495,18 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\alpha$는 잘 정의되고 단조증가, $\\sum c_n f(s_n)$은 절대수렴",
-     "why": "EX 2.46: $0 \\le c_n I \\le c_n$, $|c_n f(s_n)| \\le M c_n$",
+     "why": "$0\\le c_nI\\le c_n$, $|c_nf(s_n)|\\le Mc_n$에 비교판정법을 쓰면",
      "note": "$M = \\sup|f| \\lt \\infty$는 연속함수가 콤팩트 집합에서 유계라서다."
     },
     {
      "t": "s",
      "claim": "$f$는 $\\alpha$에 관하여 적분가능",
-     "why": "정리 2.26"
+     "why": "연속함수는 단조증가 적분자에 관하여 적분가능하므로"
     },
     {
      "t": "s",
      "claim": "$\\sum_{n>N} c_n \\lt \\varepsilon$인 $N$",
-     "why": "식 (2.49), 꼬리가 0으로"
+     "why": "$\\sum c_n$이 수렴하면 꼬리 $\\sum_{n>N} c_n$이 0으로 가므로"
     },
     {
      "t": "h",
@@ -1515,22 +1515,22 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\alpha = \\alpha_1 + \\alpha_2,\\quad \\alpha_1 = \\sum_{n\\le N},\\quad \\alpha_2 = \\sum_{n>N}$",
-     "why": "둘 다 단조증가, 2.26으로 적분가능"
+     "why": "$\\alpha_1$, $\\alpha_2$가 단조증가이고 연속함수는 단조증가 적분자에 관하여 적분가능하므로"
     },
     {
      "t": "s",
      "claim": "$\\left|\\int f\\,d\\alpha_2\\right| \\le M(\\alpha_2(b)-\\alpha_2(a)) \\lt M\\varepsilon$",
-     "why": "2.37(iv), $\\alpha_2(b)-\\alpha_2(a) = \\sum_{n>N} c_n$"
+     "why": "적분의 절댓값은 $\\sup|f|\\times$(적분자 증가량) 이하이고, $\\alpha_2$의 증가량은 ③의 꼬리이므로"
     },
     {
      "t": "s",
      "claim": "$\\int f\\,d\\alpha_1 = \\sum_{n\\le N} c_n f(s_n)$",
-     "why": "2.40(i)(ii), 2.45"
+     "why": "적분자의 합과 상수배에 대해 적분이 선형이고, 단일 단위계단에 대한 적분은 $f(s_n)$이므로"
     },
     {
      "t": "s",
      "claim": "$\\left|\\int f\\,d\\alpha - \\sum c_n f(s_n)\\right| = \\left|\\int f\\,d\\alpha_2 - \\sum_{n>N} c_n f(s_n)\\right| \\le 2M\\varepsilon$",
-     "why": "2.40(i), 삼각부등식"
+     "why": "적분자에 대해 적분이 더해지므로 ⑥을 빼고, ⑤와 삼각부등식을 쓰면"
     },
     {
      "t": "s",
@@ -1552,17 +1552,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\overline{\\int_a^b} \\le \\inf_{P^*\\supset P} U(P^*)$",
-     "why": "더 작은 집합 위의 inf가 더 크다"
+     "why": "부분집합 위의 inf는 전체 위의 inf 이상이므로"
     },
     {
      "t": "s",
      "claim": "임의의 $P_1$: $\\inf_{P^*\\supset P} U(P^*) \\le U(P_1 \\cup P) \\le U(P_1)$",
-     "why": "$P_1 \\cup P \\supset P$, 2.16"
+     "why": "$P_1 \\cup P \\supset P$이고, 세분하면 상합이 작아지므로"
     },
     {
      "t": "s",
      "claim": "$P_1$에 대해 inf $\\Rightarrow \\inf_{P^*\\supset P} U(P^*) \\le \\overline{\\int_a^b}$",
-     "why": "inf는 최대하계"
+     "why": "inf는 하계 중 가장 큰 값이므로"
     }
    ],
    "key": "상적분을 계산할 때 <b>어떤 분할 $P$에서 시작해 그 세분만 봐도 된다</b>. 어떤 분할이든 $P$와 합치면 상합이 더 작아지기 때문이다."
@@ -1580,42 +1580,42 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$U(P,\\alpha') - L(P,\\alpha') \\lt \\varepsilon$인 $P$",
-     "why": "$\\alpha'$ 리만적분가능, 판정법"
+     "why": "$\\alpha'$이 리만적분가능이면 $U-L \\lt \\varepsilon$인 분할이 있으므로"
     },
     {
      "t": "s",
      "claim": "$\\Delta\\alpha_i = \\alpha'(t_i)\\Delta x_i$, $t_i \\in [x_{i-1},x_i]$",
-     "why": "평균값 정리"
+     "why": "평균값 정리에 의해"
     },
     {
      "t": "s",
      "claim": "모든 $s_i$에 대해 $\\sum|\\alpha'(s_i)-\\alpha'(t_i)|\\Delta x_i \\lt \\varepsilon$",
-     "why": "2.20(ii)"
+     "why": "같은 구간의 두 함숫값의 차는 $M_i-m_i$ 이하라 합이 ①의 $U-L$ 이하이므로"
     },
     {
      "t": "s",
      "claim": "$\\left|\\sum f(s_i)\\Delta\\alpha_i - \\sum f(s_i)\\alpha'(s_i)\\Delta x_i\\right| \\lt M\\varepsilon$",
-     "why": "식 (2.52), $M = \\sup|f|$"
+     "why": "$|f(s_i)| \\le M$이고 $\\sum|\\alpha'(t_i)-\\alpha'(s_i)|\\Delta x_i \\lt \\varepsilon$이므로"
     },
     {
      "t": "s",
      "claim": "$\\sum f(s_i)\\Delta\\alpha_i \\le U(P,f\\alpha') + M\\varepsilon$ (모든 선택 $s_i$)",
-     "why": "식 (2.53)"
+     "why": "$\\sum f(s_i)\\alpha'(s_i)\\Delta x_i \\le U(P,f\\alpha')$이고 ④에서 두 합의 차가 $\\lt M\\varepsilon$이므로"
     },
     {
      "t": "s",
      "claim": "$U(P,f,\\alpha) \\le U(P,f\\alpha') + M\\varepsilon$ 그리고 $U(P,f\\alpha') \\le U(P,f,\\alpha) + M\\varepsilon$",
-     "why": "식 2.54는 EX 2.51, 식 2.55는 EX 2.52"
+     "why": "구간마다 $f$ 또는 $f\\alpha'$의 sup에 가까운 점을 골라 ⑤, ④에 넣으면"
     },
     {
      "t": "s",
      "claim": "$P$의 모든 세분 $P^*$에서도 ⑥이 성립",
-     "why": "2.20(i): $\\alpha'$의 $U-L$은 세분해도 $\\lt \\varepsilon$"
+     "why": "$P$에서 $U-L \\lt \\varepsilon$이면 그 세분에서도 $U-L \\lt \\varepsilon$이므로"
     },
     {
      "t": "s",
      "claim": "세분에 대해 inf $\\Rightarrow \\overline{\\int_a^b} f\\,d\\alpha \\le \\overline{\\int_a^b} f\\alpha' + M\\varepsilon$, 반대도 같다",
-     "why": "보조정리 2.48"
+     "why": "상적분은 $P$의 세분들에 대한 상합의 inf와 같으므로"
     },
     {
      "t": "s",
@@ -1648,23 +1648,23 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "하적분판 2.48: $\\underline{\\int_a^b} = \\sup\\{L(P^*) : P^* \\supset P\\}$",
-     "why": "2.48의 증명에서 inf$\\to$sup, 2.16$\\to$2.15",
+     "why": "세분하면 하합이 커져서 $P$의 세분들만 봐도 sup이 같으므로",
      "note": "$\\sup_{P^*\\supset P} L(P^*) \\le \\underline{\\int_a^b}$는 자명하고, 임의의 $P_1$에 대해 $L(P_1) \\le L(P_1\\cup P) \\le \\sup_{P^*\\supset P} L(P^*)$."
     },
     {
      "t": "s",
      "claim": "$\\sum f(s_i)\\Delta\\alpha_i \\ge \\sum f(s_i)\\alpha'(s_i)\\Delta x_i - M\\varepsilon \\ge L(P,f\\alpha') - M\\varepsilon$",
-     "why": "식 (2.52)를 아래쪽으로"
+     "why": "두 합의 차가 $M\\varepsilon$ 미만이고 리만합은 하합 이상이므로"
     },
     {
      "t": "s",
      "claim": "$s_i$에 대해 inf $\\Rightarrow L(P,f,\\alpha) \\ge L(P,f\\alpha') - M\\varepsilon$, 대칭으로 $L(P,f\\alpha') \\ge L(P,f,\\alpha) - M\\varepsilon$",
-     "why": "$\\Delta\\alpha_i \\ge 0$이라 inf가 항별로 분배"
+     "why": "$\\Delta\\alpha_i \\ge 0$이라 각 항을 따로 inf로 낮출 수 있으므로"
     },
     {
      "t": "s",
      "claim": "세분에 대해 sup, $\\varepsilon \\to 0$",
-     "why": "①"
+     "why": "①에서 하적분이 세분들의 하합의 sup과 같으므로"
     }
    ]
   },
@@ -1681,7 +1681,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\varepsilon' \\gt 0$을 잡는다. $\\Delta\\alpha_i \\gt 0$인 구간에서 $f(s_i^*) \\gt M_i - \\dfrac{\\varepsilon'}{n\\Delta\\alpha_i}$인 $s_i^*$",
-     "why": "sup의 $\\varepsilon$-특징",
+     "why": "$M_i$보다 작은 수보다 큰 $f$의 값이 구간 안에 있으므로",
      "note": "그러면 $f(s_i^*)\\Delta\\alpha_i \\gt M_i\\Delta\\alpha_i - \\varepsilon'/n$. $\\Delta\\alpha_i = 0$이면 아무 점이나 골라도 이 부등식이 성립한다."
     },
     {
@@ -1695,7 +1695,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\varepsilon' \\to 0 \\Rightarrow$ (2.54)",
-     "why": "$\\varepsilon'$ 임의"
+     "why": "$\\varepsilon' \\gt 0$이 임의이므로"
     }
    ],
    "key": "기법 E. 각 구간에서 $f$의 sup에 충분히 가까운 점을 <b>따로따로</b> 고르면 $\\sum f(s_i^*)\\Delta\\alpha_i$가 $U(P,f,\\alpha)$에 얼마든지 가까워진다. 구간마다 선택이 독립이라 가능하다.",
@@ -1720,12 +1720,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\sum f(s_i)\\alpha'(s_i)\\Delta x_i \\le \\sum f(s_i)\\Delta\\alpha_i + M\\varepsilon$",
-     "why": "식 (2.52)"
+     "why": "두 합의 차의 절댓값이 $M\\varepsilon$ 미만이므로"
     },
     {
      "t": "s",
      "claim": "$\\sum f(s_i)\\Delta\\alpha_i \\le \\sum M_i\\Delta\\alpha_i = U(P,f,\\alpha)$",
-     "why": "$f(s_i) \\le M_i$, $\\Delta\\alpha_i \\ge 0$"
+     "why": "$f(s_i) \\le M_i$이고 $\\Delta\\alpha_i \\ge 0$이므로"
     },
     {
      "t": "s",
@@ -1734,7 +1734,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "EX 2.51과 같은 방법으로 $f\\alpha'$의 sup에 가까운 점을 고르면 (2.55)",
-     "why": "기법 E"
+     "why": "$f\\alpha'$의 sup에 충분히 가까운 점을 구간마다 따로 고를 수 있으므로"
     }
    ]
   },
@@ -1751,17 +1751,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\overline{\\int} f\\,d\\alpha = \\overline{\\int} f\\alpha'$, $\\underline{\\int} f\\,d\\alpha = \\underline{\\int} f\\alpha'$",
-     "why": "보조정리 2.49"
+     "why": "미분가능한 적분자에 대해 $f\\,d\\alpha$의 상·하적분은 $f\\alpha'$의 상·하적분과 같으므로"
     },
     {
      "t": "s",
      "claim": "$f\\alpha'$은 유계, 네 값 모두 $\\mathbb{R}$에 존재",
-     "why": "EX 2.10: $\\alpha'$ 적분가능 $\\Rightarrow$ 유계, 2.18"
+     "why": "$\\alpha'$이 리만 적분가능하면 유계이고, 유계함수의 상·하적분은 실수이므로"
     },
     {
      "t": "s",
      "claim": "$f$가 $\\alpha$에 관하여 적분가능 $\\iff \\overline{\\int} f\\,d\\alpha = \\underline{\\int} f\\,d\\alpha \\iff \\overline{\\int} f\\alpha' = \\underline{\\int} f\\alpha' \\iff f\\alpha'$ 리만 적분가능",
-     "why": "정의 2.12, ①, 정의 2.6"
+     "why": "두 적분가능성 모두 상·하적분이 같다는 뜻이고 ①이 성립하므로"
     }
    ]
   },
@@ -1778,12 +1778,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "양쪽 모두 적분가능",
-     "why": "정리 2.53"
+     "why": "$f$가 $\\alpha$에 관하여 적분가능한 것은 $f\\alpha'$이 리만 적분가능한 것과 같으므로"
     },
     {
      "t": "s",
      "claim": "$\\int f\\,d\\alpha = \\overline{\\int} f\\,d\\alpha = \\overline{\\int} f\\alpha'\\,dx = \\int f\\alpha'\\,dx$",
-     "why": "정의 2.12, 2.49(i), 정의 2.6"
+     "why": "적분가능하면 적분값은 상적분이고 $f\\,d\\alpha$와 $f\\alpha'$의 상적분이 같으므로"
     }
    ],
    "boxes": [
@@ -1807,22 +1807,22 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\varphi$는 전단사, 역함수 $\\varphi^{-1}$ 존재",
-     "why": "순증가(단사) + 위로(전사)"
+     "why": "순증가라 단사이고, $[A,B]$를 $[a,b]$ 위로 보내 전사이므로"
     },
     {
      "t": "s",
      "claim": "$[a,b]$의 분할 $P \\leftrightarrow [A,B]$의 분할 $Q$, $y_i = \\varphi^{-1}(x_i)$",
-     "why": "일대일 대응"
+     "why": "$\\varphi$가 순증가 전단사라 분할점을 순서대로 옮기므로"
     },
     {
      "t": "s",
      "claim": "$\\Delta\\alpha_i = \\alpha(\\varphi(y_i)) - \\alpha(\\varphi(y_{i-1})) = \\Delta\\beta_i$",
-     "why": "$\\beta$의 정의"
+     "why": "$\\beta = \\alpha \\circ \\varphi$이므로"
     },
     {
      "t": "s",
      "claim": "$M_i^f = M_i^g$, $m_i^f = m_i^g$",
-     "why": "$\\varphi$가 $[y_{i-1},y_i]$를 $[x_{i-1},x_i]$ 위로 보냄",
+     "why": "$\\varphi$가 $[y_{i-1},y_i]$를 $[x_{i-1},x_i]$ 위로 보내므로",
      "note": "두 구간에서 함숫값들의 집합 $\\{g(y)\\}$와 $\\{f(x)\\}$가 같다."
     },
     {
@@ -1832,7 +1832,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$U-L \\lt \\varepsilon$이 그대로 옮겨짐 $\\Rightarrow$ $g$ 적분가능, inf도 같음 $\\Rightarrow$ 값이 같다",
-     "why": "판정법, 대응이 전단사"
+     "why": "대응이 전단사라 분할이 짝지어지고, $U-L \\lt \\varepsilon$인 분할이 있으면 적분가능이므로"
     }
    ],
    "key": "$\\varphi$가 분할을 <b>일대일로 옮기고</b>, 대응하는 구간에서 $\\Delta\\alpha$와 sup·inf가 그대로 보존된다. 그러면 모든 상합·하합이 짝지어 같아진다."
@@ -1850,17 +1850,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\alpha(x) = x$로 두면 $\\beta = \\varphi$, $g = f\\circ\\varphi$",
-     "why": "미분가능 $\\Rightarrow$ 연속이라 2.57의 가정 충족"
+     "why": "$\\varphi$가 미분가능하면 연속이라 순증가 연속 치환의 가정을 충족하므로"
     },
     {
      "t": "s",
      "claim": "$\\int_A^B g\\,d\\varphi = \\int_a^b f\\,dx$",
-     "why": "정리 2.57"
+     "why": "순증가 연속 치환에 대해 적분값이 보존되므로"
     },
     {
      "t": "s",
      "claim": "$\\int_A^B g\\,d\\varphi = \\int_A^B g\\varphi'\\,dy$",
-     "why": "따름정리 2.54: $\\varphi$ 증가·미분가능, $\\varphi'$ 적분가능, $g$는 $\\varphi$에 관하여 적분가능"
+     "why": "도함수가 적분가능한 증가 미분가능 적분자는 $d\\varphi$를 $\\varphi'\\,dy$로 바꿀 수 있으므로"
     }
    ],
    "boxes": [
@@ -1889,12 +1889,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$|f| \\le M\\ (M \\gt 0)$",
-     "why": "EX 2.10: 적분가능 $\\Rightarrow$ 유계"
+     "why": "리만 적분가능한 함수는 유계이므로"
     },
     {
      "t": "s",
      "claim": "$|F(y)-F(x)| = \\left|\\int_x^y f\\right| \\le M(y-x)$",
-     "why": "2.37(iii) 구간 가산성, (iv)"
+     "why": "적분은 구간에 대해 더해지고, $|f|\\le M$이면 $|\\int f|\\le M\\times$(길이)이므로"
     },
     {
      "t": "s",
@@ -1927,17 +1927,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f$는 유계가 아니다",
-     "why": "$f(1/k) = k \\to \\infty$"
+     "why": "$f(1/k) = k \\to \\infty$이므로"
     },
     {
      "t": "s",
      "claim": "모든 $\\Delta\\alpha_i = 0 \\Rightarrow U(P) = L(P) = 0$",
-     "why": "관례 $\\infty\\cdot 0 := 0$"
+     "why": "$\\infty\\cdot 0 := 0$으로 약속했으므로"
     },
     {
      "t": "s",
      "claim": "상적분 = 하적분 $= 0 \\Rightarrow$ 적분가능, $\\int f\\,d\\alpha = 0$",
-     "why": "정의 2.12"
+     "why": "상적분과 하적분이 같으면 적분가능이므로"
     }
    ],
    "key": "EX 2.10의 논증(“sup이 $\\infty$인 구간 때문에 상합이 발산”)은 그 구간의 $\\Delta\\alpha_i \\gt 0$일 때만 통한다. <b>$\\alpha$가 평평하면</b> $f$가 아무리 커도 기여가 0이다.",
@@ -1963,22 +1963,22 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$|t-x_0| \\lt \\delta \\Rightarrow |f(t)-f(x_0)| \\lt \\varepsilon/2$",
-     "why": "$f$가 $x_0$에서 연속"
+     "why": "$f$가 $x_0$에서 연속이므로"
     },
     {
      "t": "s",
      "claim": "$f(x_0) = \\dfrac{1}{y-x_0}\\int_{x_0}^y f(x_0)\\,dt$",
-     "why": "상수의 적분 (EX 2.38 ⑥)"
+     "why": "상수 $c$에 대해 $\\int_{x_0}^y c\\,dt = c(y-x_0)$이므로"
     },
     {
      "t": "s",
      "claim": "$\\dfrac{F(y)-F(x_0)}{y-x_0} - f(x_0) = \\dfrac{1}{y-x_0}\\int_{x_0}^y \\big(f(t)-f(x_0)\\big)\\,dt$",
-     "why": "2.37(iii) 구간 가산성, 선형성"
+     "why": "적분은 구간에 대해 더해지고 선형이므로"
     },
     {
      "t": "s",
      "claim": "$|\\cdot| \\le \\dfrac{1}{y-x_0}\\cdot\\dfrac{\\varepsilon}{2}(y-x_0) = \\dfrac{\\varepsilon}{2} \\lt \\varepsilon$",
-     "why": "2.37(iv)"
+     "why": "$[x_0,y]$에서 ①이 성립하고, $|g|\\le M$이면 $|\\int g|\\le M\\times$(길이)이므로"
     },
     {
      "t": "h",
@@ -1987,12 +1987,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$x \\lt x_0$: $\\dfrac{F(x)-F(x_0)}{x-x_0} = \\dfrac{F(x_0)-F(x)}{x_0-x} = \\dfrac{1}{x_0-x}\\int_x^{x_0} f$",
-     "why": "2.37(iii)"
+     "why": "적분은 구간에 대해 더해지므로"
     },
     {
      "t": "s",
      "claim": "같은 방법으로 $\\left|\\cdot - f(x_0)\\right| \\le \\varepsilon/2 \\lt \\varepsilon \\Rightarrow F'(x_0) = f(x_0)$",
-     "why": "2.37(iv), 식 (2.58)"
+     "why": "$[x,x_0]$에서도 ①이 성립하고, $|g|\\le M$이면 $|\\int g|\\le M\\times$(길이)이므로"
     }
    ],
    "key": "차분몫은 $[x_0,y]$에서 $f$의 <b>평균</b>이다. 평균과 $f(x_0)$의 차는 $f(t)-f(x_0)$의 평균이고, 연속성으로 그 차가 작다."
@@ -2010,7 +2010,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$t \\in [x,x_0]$이면 $t \\in (x_0-\\delta, x_0+\\delta) \\Rightarrow |f(t)-f(x_0)| \\lt \\varepsilon/2$",
-     "why": "식 2.57"
+     "why": "$x$가 $x_0$에서 $\\delta$ 안에 있으면 $|f(x)-f(x_0)| \\lt \\varepsilon/2$이도록 $\\delta$를 잡았으므로"
     },
     {
      "t": "s",
@@ -2032,13 +2032,13 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$F(x) := \\int_a^x f(t)\\,dt$는 잘 정의된다",
-     "why": "2.26 ($\\alpha(t) = t$), 주의 2.13",
+     "why": "연속함수는 적분가능하고 $\\alpha(t) = t$이면 리만-스틸체스 적분은 리만 적분이므로",
      "note": "$f$는 각 $[a,x]$에서 연속이므로 리만 적분가능하다."
     },
     {
      "t": "s",
      "claim": "모든 $x_0$에서 $F'(x_0) = f(x_0)$",
-     "why": "정리 2.61",
+     "why": "$f$가 $x_0$에서 연속이면 $F'(x_0) = f(x_0)$이므로",
      "note": "$f$가 모든 점에서 연속이므로. 끝점에서는 한쪽 미분계수다(2.61 증명이 이미 한쪽 구간에서 논증한다)."
     }
    ],
@@ -2057,27 +2057,27 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$U(P,f)-L(P,f) \\lt \\varepsilon$인 $P$",
-     "why": "$f$ 적분가능, 판정법"
+     "why": "$f$가 적분가능이면 $U-L \\lt \\varepsilon$인 분할이 있으므로"
     },
     {
      "t": "s",
      "claim": "$F(x_i)-F(x_{i-1}) = f(\\tilde t_i)\\Delta x_i$, $\\tilde t_i \\in [x_{i-1},x_i]$",
-     "why": "평균값 정리, $F' = f$"
+     "why": "$F' = f$이고 평균값 정리에 의해"
     },
     {
      "t": "s",
      "claim": "$\\sum f(\\tilde t_i)\\Delta x_i = F(b)-F(a)$",
-     "why": "망원합"
+     "why": "차들의 합은 처음과 끝의 차로 줄어들므로"
     },
     {
      "t": "s",
      "claim": "$\\left|\\sum f(t_i)\\Delta x_i - \\int_a^b f\\right| \\lt \\varepsilon$ (모든 $t_i$)",
-     "why": "2.20(iii)"
+     "why": "$U-L \\lt \\varepsilon$인 분할에서는 어느 점을 골라도 리만합이 적분에 $\\varepsilon$ 이내이므로"
     },
     {
      "t": "s",
      "claim": "$t_i = \\tilde t_i$로 두면 $\\left|F(b)-F(a)-\\int_a^b f\\right| \\lt \\varepsilon \\Rightarrow$ 등식",
-     "why": "$\\varepsilon$ 임의"
+     "why": "$\\varepsilon \\gt 0$이 임의이므로"
     }
    ],
    "key": "평균값 정리로 $F(b)-F(a)$를 <b>특별한 리만합</b>으로 쓴다. 리만합은 어느 점을 고르든 적분에 $\\varepsilon$만큼 가깝다(2.20(iii)).",
@@ -2102,27 +2102,27 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$H = FG,\\quad H' = F'G + FG'$",
-     "why": "곱의 미분법"
+     "why": "곱의 미분법에 의해"
     },
     {
      "t": "s",
      "claim": "$F$, $G$는 리만 적분가능",
-     "why": "미분가능 $\\Rightarrow$ 연속, 정리 2.26"
+     "why": "미분가능하면 연속이고, 연속함수는 적분가능하므로"
     },
     {
      "t": "s",
      "claim": "$F'G$, $FG'$, $H'$은 리만 적분가능",
-     "why": "2.42(i): 적분가능 함수끼리의 곱, 2.37(i)"
+     "why": "적분가능한 함수끼리의 곱과 합은 적분가능이므로"
     },
     {
      "t": "s",
      "claim": "$\\int_a^b (F'G + FG')\\,dx = H(b)-H(a)$",
-     "why": "미적분학의 기본정리 2.64"
+     "why": "미적분학의 기본정리에 의해"
     },
     {
      "t": "s",
      "claim": "선형성으로 정리",
-     "why": "2.37(i)(ii)"
+     "why": "적분의 합과 상수배에 대한 선형성에 의해"
     }
    ],
    "boxes": [
@@ -2146,7 +2146,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$x \\ne 0$이면 $f_n(x) \\to 0$, $x = 0$이면 $f_n(0) = 1$",
-     "why": "$|1+nx| \\to \\infty$"
+     "why": "$x \\ne 0$이면 $|1+nx| \\to \\infty$이므로"
     },
     {
      "t": "s",
@@ -2155,12 +2155,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "각 $f_n$은 0에서 연속 $\\Rightarrow \\lim_n \\lim_{x\\to 0} f_n(x) = 1 \\ne 0 = \\lim_{x\\to 0} \\lim_n f_n(x)$",
-     "why": "0 근처에서 $1+nx \\ne 0$"
+     "why": "$0$ 가까이에서는 $1+nx \\ne 0$이라 $f_n(x) = 1/(1+nx)$이고 이는 연속이므로"
     },
     {
      "t": "s",
      "claim": "$f$는 0에서 미분불가능, 각 $f_n$은 미분가능",
-     "why": "불연속 $\\Rightarrow$ 미분불가능"
+     "why": "미분가능하면 연속이므로"
     }
    ]
   },
@@ -2177,7 +2177,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$|f_n(x)| \\le 1/\\sqrt n \\to 0 \\Rightarrow f \\equiv 0,\\ f' \\equiv 0$",
-     "why": "$|\\sin| \\le 1$"
+     "why": "$|\\sin| \\le 1$이므로"
     },
     {
      "t": "s",
@@ -2206,12 +2206,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f_n \\to 0$ (모든 $x$) $\\Rightarrow f \\equiv 0$, $f'(0) = 0$",
-     "why": "$x \\ne 0$이면 분모 $\\to \\infty$"
+     "why": "$x \\ne 0$이면 분모가 $\\infty$로 가므로"
     },
     {
      "t": "s",
      "claim": "$f_n'(x) = \\dfrac{1-nx^2}{(1+nx^2)^2}$",
-     "why": "몫의 미분법"
+     "why": "몫의 미분법에 의해"
     },
     {
      "t": "s",
@@ -2249,17 +2249,17 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$0 \\le a \\lt 1$이면 $n^2 a^n \\to 0$",
-     "why": "로피탈 두 번"
+     "why": "$x^2/a^{-x}$에 로피탈의 정리를 두 번 쓰면 분자가 상수가 되므로"
     },
     {
      "t": "s",
      "claim": "$x \\in (0,1]$: $f_n(x) = x\\cdot n^2(1-x^2)^n \\to 0$,  $x = 0$: $f_n(0) = 0 \\Rightarrow f \\equiv 0$",
-     "why": "$a = 1-x^2 \\in [0,1)$"
+     "why": "$a = 1-x^2 \\in [0,1)$이므로"
     },
     {
      "t": "s",
      "claim": "$\\int_0^1 f_n = n^2\\int_0^1 x(1-x^2)^n\\,dx = \\dfrac{n^2}{2(n+1)}$",
-     "why": "치환 $u = 1-x^2$"
+     "why": "$u = 1-x^2$으로 치환하면 $\\int_0^1 x(1-x^2)^n\\,dx = \\dfrac{1}{2(n+1)}$이므로"
     },
     {
      "t": "s",
@@ -2272,7 +2272,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "같은 방법으로 $f \\equiv 0$, $\\int_0^1 f_n = \\dfrac{n}{2n+2} \\to \\dfrac{1}{2} \\ne 0$",
-     "why": "$na^n \\to 0$"
+     "why": "$0 \\le a \\lt 1$이면 $na^n \\to 0$이므로"
     }
    ],
    "boxes": [
@@ -2300,12 +2300,12 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$x \\in E$, $\\varepsilon \\gt 0$을 고정하고 $\\sup_E |f_n-f| \\lt \\varepsilon\\ (n \\ge N)$인 $N$을 잡는다",
-     "why": "정의 3.7"
+     "why": "균등수렴은 $n \\ge N$에서 $\\sup_E |f_n-f| \\lt \\varepsilon$인 $N$이 있다는 뜻이므로"
     },
     {
      "t": "s",
      "claim": "$|f_n(x)-f(x)| \\le \\sup_E |f_n-f| \\lt \\varepsilon$",
-     "why": "한 점의 값 $\\le$ sup"
+     "why": "한 점에서의 값은 sup 이하이므로"
     },
     {
      "t": "h",
@@ -2314,7 +2314,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$f(x) = 0\\ (0 \\le x \\lt 1)$, $f(1) = 1$",
-     "why": "$0 \\le x \\lt 1$이면 $x^n \\to 0$"
+     "why": "$0 \\le x \\lt 1$이면 $x^n \\to 0$이므로"
     },
     {
      "t": "s",
@@ -2324,7 +2324,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "균등수렴 아님",
-     "why": "정리 3.9"
+     "why": "균등수렴이면 한 $N$ 이후 모든 $x$에서 오차가 $\\varepsilon$ 미만이어야 하는데 ④가 이를 깨므로"
     }
    ],
    "boxes": [
@@ -2348,7 +2348,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$(\\Rightarrow)$ $|f_n(x)-f(x)| \\le \\sup_E |f_n-f| \\lt \\varepsilon$",
-     "why": "한 점의 값 $\\le$ sup"
+     "why": "한 점에서의 값은 sup 이하이므로"
     },
     {
      "t": "s",
@@ -2357,7 +2357,7 @@ window.FLASH_DATA = {
     {
      "t": "s",
      "claim": "$\\sup_E |f_n-f| \\le \\varepsilon/2 \\lt \\varepsilon$",
-     "why": "sup은 상계 중 최소"
+     "why": "sup은 상계 중 가장 작은 값이므로"
     }
    ],
    "boxes": [

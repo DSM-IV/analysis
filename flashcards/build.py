@@ -25,6 +25,8 @@ SUBJECTS = {
     "settheory": {"title": "집합론", "scope": "기말범위 · 3.77–4.77"},
 }
 
+# 근거(why)에는 '정리 4.8', '2.24', '식 (2.1)' 같은 인용 번호를 쓰지 않는다 — 그 단계가 쓰는 명제를 한 문장으로.
+WHY_NUM = re.compile(r"\d+\.\d+|\(\d+\)|(정의|정리|보조정리|따름정리|주의|공리|연습문제|예제|표기법|식)\s*\d")
 ALLOWED_TAG = re.compile(r"</?(?:b|strong|em|i|br|sub|sup|span|u|table|thead|tbody|tr|td|th)(?:\s[^<>]*)?/?>", re.I)
 
 
@@ -223,6 +225,8 @@ def build(subject, check_only=False, only=None):
             for fld, v in j.items():
                 if fld != "t":
                     check_text(v, f"{w} body[{k}].{fld}", errs)
+            if j.get("why") and WHY_NUM.search(re.sub(r"\$[^$]*\$", "", j["why"])):
+                errs.append(f"{w} body[{k}].why: 근거에 번호 금지 — 쓰는 명제를 한 문장으로: {j['why'][:50]}")
             if j["t"] == "s":
                 n_steps += 1
             body.append(j)
