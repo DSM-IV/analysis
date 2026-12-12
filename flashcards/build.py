@@ -22,7 +22,7 @@ import fc  # noqa: E402
 
 SUBJECTS = {
     "analysis2": {"title": "해석학2", "scope": "기말범위 · 단원 04–07 (2.4–3.9)"},
-    "settheory": {"title": "집합론", "scope": "기말범위 · 3.77–4.77"},
+    "settheory": {"title": "집합론", "scope": "기말범위 · 3.66–4.77"},
 }
 
 # 근거(why)에는 '정리 4.8', '2.24', '식 (2.1)' 같은 인용 번호를 쓰지 않는다 — 그 단계가 쓰는 명제를 한 문장으로.
@@ -142,6 +142,8 @@ def check_text(text, where, errs):
                     break
         if depth != 0:
             errs.append(f"{where}: 수식 중괄호 짝 안 맞음: ${m[:60]}$")
+        if len(re.findall(r"\\left\b", m)) != len(re.findall(r"\\right\b", m)):
+            errs.append(f"{where}: \\left / \\right 짝이 한 수식 안에서 안 맞음 (한국어는 \\text{{…}}로 안에 넣기): ${m[:60]}$")
     plain = re.sub(r"\$\$.*?\$\$|\$.*?\$", "", text, flags=re.S)
     plain = ALLOWED_TAG.sub("", plain)
     if "<" in plain:
